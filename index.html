@@ -180,7 +180,12 @@
         </div>
 
         <!-- Theme & Export -->
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <label
+            class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 text-[11px] rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="filtersToggle" class="rounded" />
+            <span>Config</span>
+          </label>
           <button type="button" id="btnTheme"
             class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">
             Blueprint Mode
@@ -195,27 +200,15 @@
           </a>
           <button type="button" id="btnDownloadSvg"
             class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 transition">
-            Download PNG
+            Download
           </button>
           <a href="pricing.html"
             class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-amber-700 bg-amber-600 text-white hover:bg-amber-700 transition">
             Pricing
           </a>
-          <button type="button" id="btnDownloadSvg"
-            class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 transition">
-            Show Filters
-          </button>
-          <label
-            class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
-            <input type="checkbox" id="filtersToggle" class="rounded" />
-            <span>Filters</span>
-          </label>
         </div>
 
       </div>
-
-
-
 
       <!-- Row 2: Layer Toggles & Live Synchronized Grid Sliders -->
       <div class="flex flex-wrap items-center justify-between gap-2.5 hidden" id="filters">
@@ -305,27 +298,29 @@
           <button type="button" id="btnReset"
             class="text-[10px] font-semibold px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Reset</button>
         </div>
+
+        <!-- Row 3: Live Structural Span & Stair Headroom HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="hudBay12" class="subtle-box px-2 py-0.5 rounded border">Bay 1–2: 13'8"</span>
+            <span id="hudBay23" class="subtle-box px-2 py-0.5 rounded border">Bay 2–3: 13'6"</span>
+            <span id="hudBay34" class="subtle-box px-2 py-0.5 rounded border">Bay 3–4: 10'6"</span>
+            <span id="hudStairBadge"
+              class="px-2 py-0.5 rounded border font-semibold bg-sky-50 border-sky-300 text-sky-900">
+              1F 11'6": E→W 19R (11+8) • 10" Tread • 6'2" Clr • OK
+            </span>
+            <span id="hudCantileverBadge"
+              class="px-2 py-0.5 rounded border font-semibold bg-emerald-50 border-emerald-300 text-emerald-800">
+              Cantilever: 6'6" • OK
+            </span>
+          </div>
+          <div id="pillarInspector" class="subtle-box px-2.5 py-0.5 rounded border muted-text truncate max-w-full">
+            Hover any pillar (A1–C4) to sync-highlight across all 3 floors
+          </div>
+        </div>
       </div>
 
-      <!-- Row 3: Live Structural Span & Stair Headroom HUD -->
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span id="hudBay12" class="subtle-box px-2 py-0.5 rounded border">Bay 1–2: 13'8"</span>
-          <span id="hudBay23" class="subtle-box px-2 py-0.5 rounded border">Bay 2–3: 13'6"</span>
-          <span id="hudBay34" class="subtle-box px-2 py-0.5 rounded border">Bay 3–4: 10'6"</span>
-          <span id="hudStairBadge"
-            class="px-2 py-0.5 rounded border font-semibold bg-sky-50 border-sky-300 text-sky-900">
-            1F 11'6": E→W 19R (11+8) • 10" Tread • 6'2" Clr • OK
-          </span>
-          <span id="hudCantileverBadge"
-            class="px-2 py-0.5 rounded border font-semibold bg-emerald-50 border-emerald-300 text-emerald-800">
-            Cantilever: 6'6" • OK
-          </span>
-        </div>
-        <div id="pillarInspector" class="subtle-box px-2.5 py-0.5 rounded border muted-text truncate max-w-full">
-          Hover any pillar (A1–C4) to sync-highlight across all 3 floors
-        </div>
-      </div>
+
 
     </div>
 

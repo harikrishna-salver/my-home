@@ -179,25 +179,6 @@
           </div>
         </div>
 
-        <!-- View Switcher -->
-        <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Floor View">
-          <button type="button" data-view="all"
-            class="view-btn active px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">All
-            Floors</button>
-          <button type="button" data-view="gf"
-            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Ground (Main)</button>
-          <button type="button" data-view="f1"
-            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">1st (2B+2B)</button>
-          <button type="button" data-view="f2"
-            class="view-btn hidden px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">2F</button>
-          <button type="button" data-view="split"
-            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Stair &amp; Bath
-            Split</button>
-          <button type="button" data-view="sec"
-            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Stair Section
-            A–A</button>
-        </div>
-
         <!-- Theme & Export -->
         <div class="flex items-center gap-1.5">
           <button type="button" id="btnTheme"
@@ -220,11 +201,44 @@
             class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-amber-700 bg-amber-600 text-white hover:bg-amber-700 transition">
             Pricing
           </a>
+          <button type="button" id="btnDownloadSvg"
+            class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 transition">
+            Show Filters
+          </button>
+          <label
+            class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="filtersToggle" class="rounded" />
+            <span>Filters</span>
+          </label>
         </div>
+
       </div>
 
+
+
+
       <!-- Row 2: Layer Toggles & Live Synchronized Grid Sliders -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 hidden" id="filters">
+
+        <!-- View Switcher -->
+        <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Floor View">
+          <button type="button" data-view="all"
+            class="view-btn active px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">All
+            Floors</button>
+          <button type="button" data-view="gf"
+            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Ground (Main)</button>
+          <button type="button" data-view="f1"
+            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">1st (2B+2B)</button>
+          <button type="button" data-view="f2"
+            class="view-btn hidden px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">2F</button>
+          <button type="button" data-view="split"
+            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Stair &amp; Bath
+            Split</button>
+          <button type="button" data-view="sec"
+            class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Stair Section
+            A–A</button>
+        </div>
+
         <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
           <label
             class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
@@ -312,7 +326,9 @@
           Hover any pillar (A1–C4) to sync-highlight across all 3 floors
         </div>
       </div>
+
     </div>
+
   </header>
 
   <!-- Main CAD Canvas Workspace -->
@@ -2505,6 +2521,26 @@
         state.blueprint = !state.blueprint;
         renderAll();
       });
+
+      function toggleFilters() {
+        const filters = document.getElementById('filters')
+        if (filters.style.display === 'none') {
+          filters.style.display = '';
+        } else {
+          filters.style.display = 'none';
+        }
+      }
+
+      const filtersCheckbox = document.getElementById('filtersToggle')
+
+      function toggleFilters() {
+        const contentBox = document.getElementById('filters');
+        // Adds 'hidden' when unchecked, removes 'hidden' when checked
+        contentBox.classList.toggle('hidden', !filtersCheckbox.checked);
+      }
+
+      // Listen for checkbox state changes
+      filtersCheckbox.addEventListener('change', toggleFilters);
 
       document.getElementById('btnDownloadSvg').addEventListener('click', downloadSvg);
 

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Architectural Viewer — v9 G+1 Duplex + 1BHK (28'8" × 47'0")</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #e2e8f0; }
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .glass { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.45); }
+    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .pill:not(.active) { background: rgba(248, 250, 252, 0.9); color: #0f172a; border-color: #cbd5e1; }
+  </style>
+</head>
+
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- Top Header -->
+  <div class="glass fixed top-3 left-3 right-3 z-20 rounded-xl shadow-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-red-700 text-white font-mono-tech text-xs font-bold flex items-center justify-center shadow-sm">3D</div>
+      <div>
+        <h1 class="text-sm font-bold text-slate-900 leading-tight">East-Facing G+1 Duplex + 1BHK — v9 (Interactive 3D)</h1>
+        <p class="text-[11px] font-mono-tech text-slate-600">28'8" × 47'0" Plot • GF 11'6" • 1F 10'6" • Mumty + 9'×9' Store + Ext. Canopy • NE L-Sit-Out • 2×1000L OHT • 6' Solar</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+      <button data-layer="all" class="pill layer-btn active px-2.5 py-1 rounded-md border transition">All Levels</button>
+      <button data-layer="gf" class="pill layer-btn px-2.5 py-1 rounded-md border transition">GF Only</button>
+      <button data-layer="f1" class="pill layer-btn px-2.5 py-1 rounded-md border transition">GF + 1F</button>
+      <button data-layer="roof" class="pill layer-btn px-2.5 py-1 rounded-md border transition">Cutaway Roof</button>
+      <button id="btnTour" class="px-2.5 py-1 rounded-md border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 transition">▶ Walkthrough</button>
+      <button id="btnRecord" class="px-2.5 py-1 rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">⏺ Record Video</button>
+      <a href="index.html" class="px-2.5 py-1 rounded-md border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 transition">← 2D Plan</a>
+    </div>
+  </div>
+
+  <!-- Tour Caption Banner -->
+  <div id="tourCaption" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-30 glass rounded-full px-4 py-1.5 text-xs font-semibold text-slate-900 shadow-lg whitespace-nowrap"></div>
+
+  <!-- Bottom Control Dock -->
+  <div class="glass fixed bottom-3 left-3 right-3 z-20 rounded-xl shadow-md px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="font-semibold text-slate-700 mr-1">Camera:</span>
+      <button data-cam="ne" class="pill cam-btn active px-2 py-1 rounded border font-medium">NE Front</button>
+      <button data-cam="se" class="pill cam-btn px-2 py-1 rounded border font-medium">SE Stair</button>
+      <button data-cam="sw" class="pill cam-btn px-2 py-1 rounded border font-medium">SW Rear</button>
+      <button data-cam="top" class="pill cam-btn px-2 py-1 rounded border font-medium">Top-Down</button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex items-center gap-1.5 font-semibold text-slate-700">
+        <span>Explode Floors:</span>
+        <input id="explodeSlider" type="range" min="0" max="12" step="0.5" value="0" class="w-24 accent-red-700 cursor-pointer" />
+      </label>
+      <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+        <input id="chkRoofSlab" type="checkbox" checked class="accent-red-700" />
+        <span>Roof Slab</span>
+      </label>
+      <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+        <input id="chkNight" type="checkbox" class="accent-indigo-600" />
+        <span>Evening</span>
+      </label>
+    </div>
+
+    <div class="hidden xl:block text-[10px] font-mono-tech text-slate-500">
+      Drag: Rotate • Scroll: Zoom • Right-Drag: Pan
+    </div>
+  </div>
+
+  <!-- Legend Chip -->
+  <div class="glass fixed left-3 top-20 z-10 rounded-lg px-2.5 py-2 text-[10px] text-slate-700 space-y-1 shadow-sm hidden sm:block">
+    <div class="font-bold text-slate-900">Compass &amp; Color Key</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#d97706] inline-block"></span> External RCC Stair (A4–B4, GF→Roof)</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#b45309] inline-block"></span> Internal E→W Stair &amp; Mumty</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#1e3a8a] inline-block"></span> 3.3 kW Solar (6×550W, 6' High)</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0f172a] inline-block"></span> 2×1000L OHT (SW Stand)</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#10b981] inline-block"></span> Sit-Out / Balcony / Planters</div>
+    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#94a3b8] inline-block"></span> 9'×9' Store + NE L-Sit-Out + Canopy</div>
+  </div>
+
+  <!-- Fallback error notice if CDN fails offline -->
+  <div id="errBox" class="hidden fixed inset-0 z-50 bg-slate-900/80 text-white flex items-center justify-center p-6 text-center">
+    <div class="max-w-md space-y-2">
+      <div class="text-lg font-bold">3D Library Could Not Load</div>
+      <div class="text-xs text-slate-300">Open this file with internet access so Three.js loads from CDN, or view the static render <code>blender_hero_v8_5.png</code> in the same folder.</div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Coordinate mapping from 2D CAD (feet):
+    // 2D X (0..28.667, South -> North) => Three Z (+14.333 .. -14.333)
+    // 2D Y (0..47.0, West  -> East ) => Three X (-23.5  .. +23.5 )
+    const cx = 14.333, cy = 23.5;
+    const tx = y => y - cy;     // East (+X)
+    const tz = x => cx - x;     // South (+Z) / North (-Z)
+
+    const GF_H = 11.5;          // 11'6" F2F
+    const F1_H = 10.5;          // 10'6" F2F
+    const SLAB_T = 0.5;
+    const PLOT_W = 28.667, PLOT_H = 47.0;  // 28'8" × 47'0" (+2" North setback!)
+    const FRONT_EDGE = 46.5;
+
+    // v9 Grid defaults (synced 100% with index.html)
+    const r2 = 16.5, r3 = 28.5, r4 = 40.0;
+    const f1EntryY = FRONT_EDGE - 12.0;    // 34.5 (NE Sit-Out 11'6"×12'0")
+    const gfKitEndY = r4 - 2.5;            // 37.5 (2'6" open vent gap behind Ext. Stair)
+    const bhkHallEndY = r4 - 1.0;          // 39.0 (1F NE Front Balcony 11'6"×7'6")
+
+    // Internal E→W 19R (11+8) U-Stair metrics (synced with getUStairMetrics in index.html)
+    const innerWestY = 2.75;
+    const hidingCenterY = r2 + 2.75;       // 19.25
+    const hidingInnerY = r2 + 2.625;       // 19.125
+    const hidingEastY = r2 + 2.875;        // 19.375
+    const stairX0 = 19.35, stairW = 5.9;
+    const hidingStartX = stairX0 + 1.13;   // 20.48
+    const rearLandD = 2.667;
+    const rearLandY1 = innerWestY + rearLandD;
+    const pBathDepth = 7.5;                // 4'10"×7'6" stacked WNW bath
+    const pBathBotY = innerWestY + pBathDepth; // 10.25
+
+    let scene, camera, renderer, controls, sunLight, hemiLight, ambientLight;
+    let gfGroup, f1Group, roofGroup, roofSlabMesh;
+    let isNight = false;
+
+    try {
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xdbeafe);
+      scene.fog = new THREE.Fog(0xdbeafe, 90, 210);
+
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 400);
+      camera.position.set(52, 34, -46); // NE Front Hero view
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      document.getElementById('canvas-wrap').appendChild(renderer.domElement);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.target.set(0, 10, 0);
+      controls.maxPolarAngle = Math.PI / 2 - 0.03;
+      controls.minDistance = 16;
+      controls.maxDistance = 140;
+
+      // Lighting
+      hemiLight = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.72);
+      scene.add(hemiLight);
+      ambientLight = new THREE.AmbientLight(0xffffff, 0.25);
+      scene.add(ambientLight);
+      sunLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
+      sunLight.position.set(55, 72, 35);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.camera.near = 10;
+      sunLight.shadow.camera.far = 200;
+      const sc = 42;
+      sunLight.shadow.camera.left = -sc; sunLight.shadow.camera.right = sc;
+      sunLight.shadow.camera.top = sc; sunLight.shadow.camera.bottom = -sc;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      // Materials
+      const M = {
+        ground: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.95 }),
+        road: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 }),
+        plot: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 }),
+        wallExt: new THREE.MeshStandardMaterial({ color: 0xf8f5ef, roughness: 0.85 }),
+        wallAccent: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.78 }),
+        wallInt: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.9 }),
+        slab: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.82 }),
+        porch: new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.8 }),
+        wet: new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.65 }),
+        stair: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.75 }),
+        wood: new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.6 }),
+        louver: new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 }),
+        glass: new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48, roughness: 0.15, metalness: 0.25 }),
+        rail: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 }),
+        solar: new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.25, metalness: 0.6 }),
+        solarFrame: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35, metalness: 0.7 }),
+        tank: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.15 }),
+        store: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.8 }),
+        sheetRoof: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.65, metalness: 0.2 }),
+        mumty: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.82 }),
+        plant: new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.85 }),
+        parapet: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 }),
+        bedSheet: new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.8 }),
+        bedSheetGreen: new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.8 }),
+        pillow: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.9 }),
+        sofa: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.88 }),
+        granite: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.2 }),
+        intStair: new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.65 }),
+        bench: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.75 }),
+        wm: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.4, metalness: 0.25 }),
+      };
+
+      const addBox = (parent, x2d, y2d, wX, dY, yBase, h, mat, shadow = true) => {
+        const geo = new THREE.BoxGeometry(dY, h, wX);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(tx(y2d + dY / 2), yBase + h / 2, tz(x2d + wX / 2));
+        mesh.castShadow = shadow;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
+
+      const addWallSeg = (parent, x1, y1, x2, y2, thick, yBase, h, mat) => {
+        const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+        const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+        const w = (maxX - minX) || thick;
+        const d = (maxY - minY) || thick;
+        const ox = (maxX === minX) ? x1 - thick / 2 : minX;
+        const oy = (maxY === minY) ? y1 - thick / 2 : minY;
+        return addBox(parent, ox, oy, w, d, yBase, h, mat);
+      };
+
+      const addBed3D = (parent, x, y, wX, dY, yBase, matSheet = M.bedSheet, headSide = 'south') => {
+        addBox(parent, x, y, wX, dY, yBase, 1.1, M.wood);
+        addBox(parent, x + 0.15, y + 0.15, wX - 0.3, dY - 0.3, yBase + 1.1, 0.75, matSheet);
+        if (headSide === 'west') {
+          addBox(parent, x + 0.35, y + 0.25, wX - 0.7, 1.1, yBase + 1.85, 0.35, M.pillow);
+        } else {
+          addBox(parent, x + 0.25, y + 0.35, 1.1, dY - 0.7, yBase + 1.85, 0.35, M.pillow);
+        }
+      };
+
+      const addSofa3D = (parent, x, y, wX, dY, yBase, backDir = 'east') => {
+        addBox(parent, x, y, wX, dY, yBase, 1.5, M.sofa);
+        if (backDir === 'west') {
+          addBox(parent, x, y, wX, 0.45, yBase + 1.5, 1.3, M.sofa);
+        } else if (backDir === 'east') {
+          addBox(parent, x, y + dY - 0.45, wX, 0.45, yBase + 1.5, 1.3, M.sofa);
+        } else {
+          addBox(parent, x, y, 0.45, dY, yBase + 1.5, 1.3, M.sofa);
+        }
+      };
+
+      const addCounter3D = (parent, x, y, wX, dY, yBase) => {
+        addBox(parent, x, y, wX, dY, yBase, 2.7, M.wallExt);
+        addBox(parent, x, y, wX, dY, yBase + 2.7, 0.18, M.granite);
+      };
+
+      // External Dog-Leg RCC Staircase (A4–B4: x 2.75..13.75, y r4+0.35..FRONT_EDGE-0.35)
+      const addExtStair = (parent, yBase, height) => {
+        const x0 = 2.75, w = 11.0, y0 = r4 + 0.35, d = FRONT_EDGE - r4 - 0.7;
+        const landW = 2.6;
+        const runW = w - landW - 0.25;
+        const halfD = d / 2 - 0.12;
+        const treads = 8;
+        // Mid landing at South side (x0 .. x0+landW)
+        addBox(parent, x0, y0, landW, d, yBase, height * 0.5, M.stair);
+        for (let i = 0; i < treads; i++) {
+          const sw = runW / treads;
+          // Lower flight (North half, climbing East -> South)
+          const sh1 = (height * 0.5) * ((i + 1) / treads);
+          const sx1 = x0 + landW + (treads - 1 - i) * sw;
+          addBox(parent, sx1, y0 + halfD + 0.24, sw, halfD, yBase, sh1, M.stair);
+          // Upper flight (South half, climbing South -> East)
+          const sh2 = height * 0.5 + (height * 0.5) * ((i + 1) / treads);
+          const sx2 = x0 + landW + i * sw;
+          addBox(parent, sx2, y0, sw, halfD, yBase, sh2, M.stair);
+        }
+      };
+
+      // Internal E→W 19R (11+8) U-Staircase (x 19.35..25.25)
+      const addInternalUStair = (parent, yBase, height) => {
+        const halfW = stairW / 2 - 0.12;
+        const landTopH = height * (11 / 19);
+        const f1Len = Math.min(8.333, Math.max(6.0, hidingInnerY - innerWestY - rearLandD - 3.5));
+        const stepD1 = f1Len / 10;
+        const stepD2 = stepD1;
+        // West flat turn landing (2'8" deep)
+        addBox(parent, stairX0, innerWestY, stairW, rearLandD, yBase, landTopH, M.intStair);
+        // Flight 1 (South flight: 10 treads, E -> W)
+        for (let i = 0; i < 10; i++) {
+          const sh = landTopH * ((i + 1) / 10);
+          const sy = rearLandY1 + (9 - i) * stepD1;
+          addBox(parent, stairX0, sy, halfW, stepD1, yBase, sh, M.intStair);
+        }
+        // Flight 2 (North flight: 7 treads, W -> E)
+        for (let i = 0; i < 7; i++) {
+          const sh = landTopH + (height - landTopH) * ((i + 1) / 7);
+          const sy = rearLandY1 + i * stepD2;
+          addBox(parent, stairX0 + halfW + 0.24, sy, halfW, stepD2, yBase, sh, M.intStair);
+        }
+      };
+
+      // World Ground & 30' East Road (front road)
+      const worldFloor = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), M.ground);
+      worldFloor.rotation.x = -Math.PI / 2;
+      worldFloor.position.y = -0.35;
+      worldFloor.receiveShadow = true;
+      scene.add(worldFloor);
+
+      const road = new THREE.Mesh(new THREE.BoxGeometry(30, 0.25, 160), M.road);
+      road.position.set(tx(PLOT_H + 15), -0.22, 0);
+      road.receiveShadow = true;
+      scene.add(road);
+
+      // Plot Base + Compound Wall
+      addBox(scene, 0, 0, PLOT_W, PLOT_H, -0.3, 0.3, M.plot, false);
+      const cwH = 5.0;
+      addWallSeg(scene, 0, 0, PLOT_W, 0, 0.5, 0, cwH, M.wallAccent);        // West rear
+      addWallSeg(scene, 0, 0, 0, PLOT_H, 0.5, 0, cwH, M.wallAccent);        // South
+      addWallSeg(scene, PLOT_W, 0, PLOT_W, PLOT_H, 0.5, 0, cwH, M.wallAccent); // North
+      addWallSeg(scene, 0, PLOT_H, 13.0, PLOT_H, 0.5, 0, cwH, M.wallAccent); // Front S
+      addWallSeg(scene, 25.0, PLOT_H, PLOT_W, PLOT_H, 0.5, 0, cwH, M.wallAccent); // Front N
+      addBox(scene, 13.2, PLOT_H - 0.15, 11.6, 0.2, 0.1, 4.6, M.rail);       // Sliding Gate
+
+      // ================================================================
+      // 1. GROUND FLOOR — MAIN FAMILY HOME (v8.5: 11'6" F2F)
+      // ================================================================
+      gfGroup = new THREE.Group();
+      scene.add(gfGroup);
+      const gfPlinth = 1.5;
+      const wH = GF_H - SLAB_T;
+
+      addBox(gfGroup, 2.0, 2.0, 24.0, FRONT_EDGE - 2.0, 0, gfPlinth, M.slab);
+      addBox(gfGroup, 14.0, f1EntryY, 12.0, FRONT_EDGE - f1EntryY, gfPlinth, 0.08, M.porch, false); // NE Sit-Out 11'6"×12'0"
+      addBox(gfGroup, 14.0, innerWestY, stairX0 - 14.0, pBathDepth, gfPlinth, 0.08, M.wet, false); // Parents' Bath (WNW)
+      addBox(gfGroup, 14.0, pBathBotY, stairX0 - 14.0, r2 - pBathBotY, gfPlinth, 0.08, M.wet, false); // Guest Bath (WNW)
+
+      // GF Exterior Walls
+      addWallSeg(gfGroup, 2.375, 2.375, 25.625, 2.375, 0.75, gfPlinth, wH, M.wallExt); // West
+      addWallSeg(gfGroup, 2.375, 2.375, 2.375, FRONT_EDGE, 0.75, gfPlinth, wH, M.wallExt); // South
+      addWallSeg(gfGroup, 25.625, 2.375, 25.625, f1EntryY, 0.75, gfPlinth, wH, M.wallExt); // North
+      addWallSeg(gfGroup, 2.375, gfKitEndY, 14.0, gfKitEndY, 0.65, gfPlinth, wH, M.wallExt); // Kitchen East wall (2'6" vent gap)
+      addWallSeg(gfGroup, 14.0, f1EntryY, 20.35, f1EntryY, 0.65, gfPlinth, wH, M.wallExt); // Main Door wall S
+      addWallSeg(gfGroup, 23.75, f1EntryY, 25.625, f1EntryY, 0.65, gfPlinth, wH, M.wallExt); // Main Door wall N
+      addBox(gfGroup, 20.35, f1EntryY - 0.15, 3.4, 0.3, gfPlinth, 7.5, M.wood); // Main Door (3'4" dbl)
+      // Sit-Out columns & rail accents
+      addBox(gfGroup, 25.3, FRONT_EDGE - 0.7, 0.7, 0.7, gfPlinth, wH, M.wallAccent);
+      addBox(gfGroup, 14.0, FRONT_EDGE - 0.7, 0.7, 0.7, gfPlinth, wH, M.wallAccent);
+      addBox(gfGroup, 14.0, FRONT_EDGE - 0.15, 11.6, 0.18, gfPlinth, 3.0, M.rail);
+      addBox(gfGroup, 25.625, f1EntryY, 0.18, FRONT_EDGE - f1EntryY, gfPlinth, 3.0, M.rail);
+
+      // GF Windows & Doors
+      addBox(gfGroup, 2.0, 6.0, 0.2, 5.0, gfPlinth + 3.0, 4.0, M.glass);             // Parents' Bed S (5'×4')
+      addBox(gfGroup, 2.0, r2 + 3.8, 0.2, 4.0, gfPlinth + 3.0, 5.0, M.glass);        // Work/Family S (4'×5')
+      addBox(gfGroup, 10.3, gfKitEndY + 0.1, 2.5, 0.2, gfPlinth + 3.5, 2.0, M.glass); // Kitchen Sink E (2'6"×2')
+      addBox(gfGroup, 25.6, r3 - 4.08, 0.2, 3.58, gfPlinth + 3.0, 4.0, M.glass);     // Living N (3'7"×4')
+      addBox(gfGroup, 25.6, 3.2, 0.22, 3.0, gfPlinth + 6.0, 3.0, M.glass);           // v9: GF High Stair Window N (3'0"×3'0" @ NW landing!)
+      addBox(gfGroup, 16.0, 2.0, 2.2, 0.2, gfPlinth + 5.0, 2.0, M.glass);            // Parents' Bath W vent
+      addBox(gfGroup, 25.48, r3 + 1.25, 0.3, 3.0, gfPlinth, 7.0, M.wood);            // Living N double door
+      addBox(gfGroup, 2.22, r3 - 3.3, 0.3, 2.5, gfPlinth, 7.0, M.wood);              // Kitchen S utility door
+
+      // GF Sit-Out Chairs + Table + Planter
+      addBox(gfGroup, 15.6, f1EntryY + 4.7, 2.1, 2.1, gfPlinth, 2.0, M.wood);
+      addBox(gfGroup, 22.3, f1EntryY + 4.7, 2.1, 2.1, gfPlinth, 2.0, M.wood);
+      addBox(gfGroup, 19.05, f1EntryY + 4.8, 1.9, 1.9, gfPlinth, 1.7, M.granite);
+      addBox(gfGroup, 24.4, 44.5, 1.3, 1.3, gfPlinth, 2.2, M.plant);
+
+      // GF Interior Walls
+      addWallSeg(gfGroup, 14.0, 2.375, 14.0, r2, 0.45, gfPlinth, wH * 0.88, M.wallInt);          // B-spine baths
+      addWallSeg(gfGroup, stairX0, 2.375, stairX0, r2, 0.45, gfPlinth, wH * 0.88, M.wallInt);    // Baths / Stair wall
+      addWallSeg(gfGroup, 14.0, pBathBotY, stairX0, pBathBotY, 0.4, gfPlinth, wH * 0.88, M.wallInt); // Bath divider
+      addWallSeg(gfGroup, 14.0, r2, stairX0, r2, 0.45, gfPlinth, wH * 0.88, M.wallInt);          // Guest Bath East wall
+      addWallSeg(gfGroup, 2.375, r2, 10.4, r2, 0.45, gfPlinth, wH * 0.88, M.wallInt);            // Parents' Bed Row 2
+      addWallSeg(gfGroup, 14.0, r3, 14.0, gfKitEndY, 0.5, gfPlinth, wH * 0.88, M.wallInt);       // Kitchen / Pooja spine
+      addWallSeg(gfGroup, 18.4, r3, 18.4, f1EntryY, 0.45, gfPlinth, wH * 0.88, M.wallInt);       // Pooja 4'×6'
+      addWallSeg(gfGroup, 14.0, r3, 15.2, r3, 0.45, gfPlinth, wH * 0.88, M.wallInt);
+      addWallSeg(gfGroup, 17.2, r3, 18.4, r3, 0.45, gfPlinth, wH * 0.88, M.wallInt);
+
+      // 3" Teak Wood Louver Screen hiding internal stair
+      for (let wx = hidingStartX; wx < 25.2; wx += 0.55) {
+        addBox(gfGroup, wx, hidingCenterY - 0.125, 0.18, 0.25, gfPlinth, wH * 0.9, M.louver);
+      }
+
+      // GF Furniture
+      addBed3D(gfGroup, 3.4, 5.65, 6.5, 6.0, gfPlinth);                              // Parents' King Bed (SW)
+      addBox(gfGroup, 2.6, 12.15, 1.85, 4.0, gfPlinth, 6.8, M.wood);                 // 4' Wardrobe on S wall
+      addBox(gfGroup, 3.0, 2.65, 10.0, 1.5, gfPlinth, 6.5, M.wallExt);               // 10'×1'6" West wall Shelf
+      addBox(gfGroup, 19.8, 3.15, 2.2, 1.7, gfPlinth, 3.2, M.wallAccent);            // Inverter + Battery under NW landing
+      // Exact L-Desk (tail 1'7"×3'1" + main 4'×2')
+      addBox(gfGroup, 3.3, r2 + 0.23, 3.08, 1.58, gfPlinth, 2.5, M.wood);
+      addBox(gfGroup, 5.65, r2 + 1.78, 2.0, 4.0, gfPlinth, 2.5, M.wood);
+      // Living Sofa backing Wood Screen + Coffee Table + L-TV 65"
+      addSofa3D(gfGroup, 14.5, hidingEastY + 0.35, 5.8, 1.9, gfPlinth, 'west');
+      addBox(gfGroup, 15.95, hidingEastY + 3.2, 2.9, 1.7, gfPlinth, 1.4, M.wood);
+      addBox(gfGroup, 24.25, hidingEastY, 1.0, 5.0, gfPlinth, 4.8, M.louver);
+      addBox(gfGroup, 24.88, hidingEastY + 0.18, 0.28, 4.65, gfPlinth + 2.8, 2.7, M.granite); // 65" TV
+      // SE Kitchen U-Counter + Fridge
+      addCounter3D(gfGroup, 2.6, r3 + 0.6, 1.9, gfKitEndY - r3 - 1.2, gfPlinth);     // South leg
+      addCounter3D(gfGroup, 2.6, gfKitEndY - 2.35, 10.8, 1.85, gfPlinth);            // East leg
+      addCounter3D(gfGroup, 4.5, r3 + 0.6, 3.2, 1.75, gfPlinth);                     // Return U-leg
+      addBox(gfGroup, 11.7, r3 + 0.4, 1.92, 1.92, gfPlinth, 5.6, M.wallAccent);      // Fridge
+
+      // GF Stairs
+      addInternalUStair(gfGroup, gfPlinth, GF_H);
+      addExtStair(gfGroup, gfPlinth, GF_H);
+
+      // ================================================================
+      // 2. FIRST FLOOR — DUPLEX BEDS + FULL 1BHK (v8.5: 10'6" F2F)
+      // ================================================================
+      f1Group = new THREE.Group();
+      scene.add(f1Group);
+      const f1Y = gfPlinth + GF_H;
+      const wH1 = F1_H - SLAB_T;
+
+      addBox(f1Group, 2.0, 2.0, 24.0, FRONT_EDGE - 2.0, f1Y - SLAB_T, SLAB_T, M.slab);
+      addBox(f1Group, 14.0, bhkHallEndY, 12.0, FRONT_EDGE - bhkHallEndY, f1Y, 0.08, M.porch, false); // NE Front Balcony 11'6"×7'6"
+      addBox(f1Group, 14.0, innerWestY, stairX0 - 14.0, pBathDepth, f1Y, 0.08, M.wet, false); // Duplex Bath (WNW)
+      addBox(f1Group, 2.4, r2, 7.6, 4.0, f1Y, 0.08, M.wet, false);                            // 1BHK Bath (SSW 7'6"×4')
+
+      // 1F Exterior Walls
+      addWallSeg(f1Group, 2.375, 2.375, 25.625, 2.375, 0.75, f1Y, wH1, M.wallExt); // West
+      addWallSeg(f1Group, 2.375, 2.375, 2.375, r4, 0.75, f1Y, wH1, M.wallExt);     // South
+      addWallSeg(f1Group, 25.625, 2.375, 25.625, bhkHallEndY, 0.75, f1Y, wH1, M.wallExt); // North
+      addWallSeg(f1Group, 2.375, r4, 14.0, r4, 0.65, f1Y, wH1, M.wallExt);         // SE Kitchen/Pooja front wall
+      addWallSeg(f1Group, 14.0, bhkHallEndY, 21.6, bhkHallEndY, 0.65, f1Y, wH1, M.wallExt); // 1BHK Hall front wall S
+      addWallSeg(f1Group, 24.6, bhkHallEndY, 25.625, bhkHallEndY, 0.65, f1Y, wH1, M.wallExt); // 1BHK Hall front wall N
+      addBox(f1Group, 21.6, bhkHallEndY - 0.15, 3.0, 0.3, f1Y, 7.0, M.wood);       // 1BHK Main Door (3'0" dbl, N corner)
+
+      // 1F Internal Partition Walls
+      addWallSeg(f1Group, 2.375, r2, 14.6, r2, 0.55, f1Y, wH1 * 0.92, M.wallInt);
+      addWallSeg(f1Group, 17.6, r2, 25.625, r2, 0.55, f1Y, wH1 * 0.92, M.wallInt);
+      addWallSeg(f1Group, 14.0, 2.375, 14.0, pBathBotY - 2.35, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, 14.0, pBathBotY, stairX0, pBathBotY, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, stairX0, 2.375, stairX0, r2, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, 14.0, r2, 14.0, r3, 0.55, f1Y, wH1 * 0.92, M.wallInt);   // Solid spine separating 1BHK from Duplex Bed 2
+      addWallSeg(f1Group, 2.375, r2 + 4.0, 10.0, r2 + 4.0, 0.4, f1Y, wH1 * 0.88, M.wallInt);
+      addWallSeg(f1Group, 10.0, r2, 10.0, r2 + 1.6, 0.4, f1Y, wH1 * 0.88, M.wallInt);
+      addWallSeg(f1Group, 2.375, r3, 10.8, r3, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, 14.0, r3, 14.8, r3, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, 17.8, r3, 25.625, r3, 0.45, f1Y, wH1 * 0.9, M.wallInt);
+      addWallSeg(f1Group, 10.6, r4 - 5.0, 10.6, r4, 0.45, f1Y, wH1 * 0.88, M.wallInt); // 1BHK Pooja
+      addWallSeg(f1Group, 14.0, r4 - 5.0, 14.0, r4, 0.45, f1Y, wH1 * 0.88, M.wallInt);
+
+      // 1F Windows
+      addBox(f1Group, 2.0, 6.0, 0.2, 5.0, f1Y + 3.0, 4.0, M.glass);                // Duplex Bed 1 S (5'×4')
+      addBox(f1Group, 16.0, 2.0, 2.2, 0.2, f1Y + 5.0, 2.0, M.glass);               // Duplex Bath W vent
+      addBox(f1Group, 2.0, r2 + 1.1, 0.2, 2.3, f1Y + 5.0, 2.0, M.glass);           // 1BHK Bath S vent
+      addBox(f1Group, 7.45, r4 + 0.1, 2.5, 0.2, f1Y + 3.5, 2.0, M.glass);          // 1BHK Kitchen Sink E (2'6"×2')
+      addBox(f1Group, 25.6, r2 + 3.75, 0.2, 5.0, f1Y + 3.0, 4.0, M.glass);         // Duplex Bed 2 N (5'×4')
+      const hallWinMidY = (r3 + bhkHallEndY) / 2;
+      addBox(f1Group, 25.6, hallWinMidY - 2.0, 0.2, 4.0, f1Y + 3.0, 4.0, M.glass); // 1BHK Hall N (4'×4')
+
+      // 1F NE Balcony Glass Railing & Planter
+      addBox(f1Group, 14.0, FRONT_EDGE - 0.15, 12.0, 0.15, f1Y, 3.4, M.glass, false);
+      addBox(f1Group, 25.85, bhkHallEndY, 0.15, FRONT_EDGE - bhkHallEndY, f1Y, 3.4, M.glass, false);
+      addBox(f1Group, 14.0, FRONT_EDGE - 0.2, 12.0, 0.25, f1Y + 3.4, 0.18, M.rail);
+      addBox(f1Group, 25.8, bhkHallEndY, 0.25, FRONT_EDGE - bhkHallEndY, f1Y + 3.4, 0.18, M.rail);
+      addBox(f1Group, 17.8, 43.8, 6.8, 1.8, f1Y, 1.8, M.plant);
+
+      // 1F Furniture
+      addBed3D(f1Group, 3.4, 5.65, 6.5, 6.0, f1Y);                                 // Duplex Bed 1 (SW)
+      addBox(f1Group, 2.6, 12.15, 1.85, 4.0, f1Y, 6.5, M.wood);                    // Bed 1 WR 4'
+      addBox(f1Group, 3.0, 2.65, 10.0, 1.5, f1Y, 6.2, M.wallExt);                  // Bed 1 Shelf 10'×1'6"
+      addBox(f1Group, 14.4, pBathBotY + 0.2, 2.0, 1.25, f1Y, 2.8, M.wallInt);      // Foyer Basin
+      addBox(f1Group, 16.95, pBathBotY + 0.25, 2.2, 2.2, f1Y, 2.9, M.wm);          // WM (relocated indoors to 1F Foyer!)
+      addBed3D(f1Group, 18.6, r2 + 0.45, 6.0, 6.5, f1Y, M.bedSheet, 'west');       // Duplex Bed 2 (B2-C3, Head W)
+      addBox(f1Group, 18.0, r3 - 1.85, 7.35, 1.5, f1Y, 5.5, M.wallExt);            // Bed 2 Shelf 7'4"×1'6"
+      addBed3D(f1Group, 2.9, r2 + 4.25, 6.0, 4.0, f1Y, M.bedSheetGreen);           // 1BHK Single 6'×4'
+      addBox(f1Group, 2.9, r3 - 3.25, 1.8, 3.0, f1Y, 6.5, M.wood);                 // 1BHK WR 3'
+      addBox(f1Group, 6.45, r3 - 1.75, 4.05, 1.5, f1Y, 5.2, M.wallExt);            // 1BHK Shelf 4'×1'6"
+      addCounter3D(f1Group, 2.6, r3 + 0.6, 1.8, r4 - r3 - 5.15, f1Y);              // SE Kitchen South leg
+      addCounter3D(f1Group, 2.6, r4 - 2.05, 7.6, 1.8, f1Y);                        // SE Kitchen East leg
+      addBox(f1Group, 8.1, r3 + 0.4, 2.2, 2.2, f1Y, 5.4, M.wallAccent);            // 1BHK Fridge
+      addSofa3D(f1Group, 14.8, bhkHallEndY - 2.65, 5.5, 2.2, f1Y, 'east');         // 1BHK Hall Sofa backing East wall
+      addBox(f1Group, 16.3, bhkHallEndY - 4.95, 2.5, 1.5, f1Y, 1.4, M.wood);       // Tea Table
+      addBox(f1Group, 19.6, r3 + 0.35, 2.5, 0.35, f1Y + 2.8, 1.8, M.granite);      // 32" TV
+
+      // 1F Stairs (both internal & external continue UP to Roof!)
+      addInternalUStair(f1Group, f1Y, F1_H);
+      addExtStair(f1Group, f1Y, F1_H);
+
+      // ================================================================
+      // 3. LEVEL 02 ROOF (v8.5: Mumty, 9'×9' Sheet Store, SE L-Sit-Out, 2×1000L OHT, 3.3kW Solar)
+      // ================================================================
+      roofGroup = new THREE.Group();
+      scene.add(roofGroup);
+      const rfY = f1Y + F1_H;
+
+      // Extended Roof Slab split cleanly around A4–B4 external stair cutout (x=2.65..13.55, y=40.35..45.85)
+      roofSlabMesh = new THREE.Group();
+      roofGroup.add(roofSlabMesh);
+      addBox(roofSlabMesh, 2.0, 2.0, 24.0, 38.35, rfY - SLAB_T, SLAB_T, M.slab);
+      addBox(roofSlabMesh, 13.55, 40.35, 12.45, FRONT_EDGE - 40.35, rfY - SLAB_T, SLAB_T, M.slab);
+      addBox(roofSlabMesh, 2.0, 40.35, 0.65, FRONT_EDGE - 40.35, rfY - SLAB_T, SLAB_T, M.slab);
+      addBox(roofSlabMesh, 2.65, 45.85, 10.9, FRONT_EDGE - 45.85, rfY - SLAB_T, SLAB_T, M.slab);
+
+      // v9: External Stair 4" RCC Rain Canopy / Headroom Box (3-side walls, open exit facing North onto terrace — NO door/lock!)
+      const extCanH = 7.8;
+      addWallSeg(roofGroup, 2.375, r4, 2.375, FRONT_EDGE, 0.5, rfY, extCanH, M.mumty);            // South outer wall
+      addWallSeg(roofGroup, 2.375, FRONT_EDGE - 0.3, 13.85, FRONT_EDGE - 0.3, 0.5, rfY, extCanH, M.mumty); // East outer wall
+      addWallSeg(roofGroup, 2.375, r4, 13.85, r4, 0.5, rfY, extCanH, M.mumty);                    // West inner wall
+      addWallSeg(roofGroup, 13.6, 43.4, 13.6, FRONT_EDGE - 0.3, 0.45, rfY, extCanH, M.mumty);    // North return (leaves open terrace exit!)
+      const extCanRoof = addBox(roofGroup, 2.15, r4 - 0.2, 12.0, FRONT_EDGE - r4 + 0.4, rfY + extCanH, 0.34, M.wallAccent); // 4" thin RCC sloped canopy
+      extCanRoof.rotation.x = 0.025;
+
+      // Parapet Walls (3'6" high around full extended roof)
+      const pH = 3.5;
+      addWallSeg(roofGroup, 2.375, 2.375, 25.625, 2.375, 0.65, rfY, pH, M.parapet);
+      addWallSeg(roofGroup, 2.375, 2.375, 2.375, FRONT_EDGE, 0.65, rfY, pH, M.parapet);
+      addWallSeg(roofGroup, 25.625, 2.375, 25.625, FRONT_EDGE, 0.65, rfY, pH, M.parapet);
+      addWallSeg(roofGroup, 2.375, FRONT_EDGE, 25.625, FRONT_EDGE, 0.65, rfY, pH, M.parapet);
+
+      // Internal E→W Stair Mumty (6'0"×9'0", RCC, x=19.35..25.625, y=2.375..11.4)
+      const stBotY = 11.4;
+      const mumtyH = 8.8;
+      addWallSeg(roofGroup, 19.35, 2.375, 19.35, stBotY, 0.5, rfY, mumtyH, M.mumty);
+      addWallSeg(roofGroup, 19.35, 2.375, 25.625, 2.375, 0.5, rfY, mumtyH, M.mumty);
+      addWallSeg(roofGroup, 25.625, 2.375, 25.625, stBotY, 0.5, rfY, mumtyH, M.mumty);
+      addWallSeg(roofGroup, 19.35, stBotY, 20.8, stBotY, 0.5, rfY, mumtyH, M.mumty);
+      addWallSeg(roofGroup, 23.8, stBotY, 25.625, stBotY, 0.5, rfY, mumtyH, M.mumty);
+      addBox(roofGroup, 20.8, stBotY - 0.15, 3.0, 0.25, rfY, 6.8, M.wood);        // 3'0" Mumty Exit Door
+      addBox(roofGroup, 19.05, 2.05, 6.9, 9.75, rfY + mumtyH, 0.48, M.wallAccent); // RCC Mumty Roof overhang
+
+      // 9'0"×9'0" Dry Store Room (x=10.35..19.35, y=2.375..11.4, Sloped Fibre-Cement Sheet Roof!)
+      const storeX0 = 10.35, storeW = 9.0, storeH = 7.8;
+      addWallSeg(roofGroup, storeX0, 2.375, storeX0, stBotY, 0.5, rfY, storeH, M.store);
+      addWallSeg(roofGroup, storeX0, 2.375, 19.35, 2.375, 0.5, rfY, storeH, M.store);
+      addWallSeg(roofGroup, storeX0, stBotY, 10.65, stBotY, 0.5, rfY, storeH, M.store);
+      addWallSeg(roofGroup, 13.15, stBotY, 19.35, stBotY, 0.5, rfY, storeH, M.store);
+      addBox(roofGroup, 10.65, stBotY - 0.12, 2.5, 0.25, rfY, 6.6, M.wood);       // 2'6" Store Door
+      // Sloped fibre-cement sheet roof pitched slightly East
+      const sheetRoof = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.25, 9.6), M.sheetRoof);
+      sheetRoof.position.set(tx(2.375 + 4.7), rfY + storeH + 0.35, tz(storeX0 + storeW / 2));
+      sheetRoof.rotation.z = -0.09; // Gentle slope toward East
+      sheetRoof.castShadow = true;
+      sheetRoof.receiveShadow = true;
+      roofGroup.add(sheetRoof);
+
+      // SW Raised Stand + 2×1000L OHT Tanks
+      addBox(roofGroup, 3.2, 3.2, 6.6, 5.8, rfY, 4.0, M.wallAccent);
+      const tankGeo = new THREE.CylinderGeometry(1.5, 1.5, 4.0, 20);
+      const t1 = new THREE.Mesh(tankGeo, M.tank);
+      t1.position.set(tx(6.1), rfY + 6.0, tz(5.05));
+      t1.castShadow = true; roofGroup.add(t1);
+      const t2 = new THREE.Mesh(tankGeo, M.tank);
+      t2.position.set(tx(6.1), rfY + 6.0, tz(8.05));
+      t2.castShadow = true; roofGroup.add(t2);
+
+      // 3.3 kW Solar Array (6×550W, 2×3 landscape, raised 6'0" walkable headroom above roof, tilted 14° South!)
+      const solarRowsY = [18.0, 21.45, 24.9];
+      const solarColsX = [3.4, 8.3];
+      for (const ry of solarRowsY) {
+        for (const cxp of solarColsX) {
+          const panel = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.14, 4.4), M.solar);
+          panel.position.set(tx(ry + 1.5), rfY + 6.45, tz(cxp + 2.2));
+          panel.rotation.x = 0.24; // ~14° South tilt
+          panel.castShadow = true;
+          roofGroup.add(panel);
+          // 4 cross-braced galvanized HDG legs (6'0" South low / 6'10" North tall)
+          for (const ly of [ry + 0.45, ry + 2.55]) {
+            addBox(roofGroup, cxp + 0.45, ly, 0.18, 0.18, rfY, 6.0, M.solarFrame);
+            addBox(roofGroup, cxp + 3.95, ly, 0.18, 0.18, rfY, 6.85, M.solarFrame);
+          }
+        }
+      }
+
+      // v9: NE L-Shape Built-In Cement Sit-Out Bench + Lightweight Pergola (centered inside B3–C3–C4–B4, 1'9" clear to R3 & R4!)
+      const sitY0 = r4 - 9.75; // 30'3"
+      const sitY1 = r4 - 1.75; // 38'3"
+      addBox(roofGroup, 23.1, sitY0, 1.9, 8.0, rfY, 1.6, M.bench);          // North bench leg (8'0"×1'11")
+      addBox(roofGroup, 17.0, sitY1 - 1.9, 8.0, 1.9, rfY, 1.6, M.bench);    // East bench leg (8'0"×1'11")
+      const pergH = 7.8;
+      [[17.0, sitY0], [24.3, sitY0], [17.0, sitY1 - 0.7], [24.3, sitY1 - 0.7]].forEach(([px, py]) => {
+        addBox(roofGroup, px, py, 0.7, 0.7, rfY, pergH, M.wallAccent);
+      });
+      // Perimeter pergola beams + lightweight MS louvers
+      addBox(roofGroup, 17.0, sitY0, 8.0, 0.45, rfY + pergH, 0.45, M.rail);
+      addBox(roofGroup, 17.0, sitY1 - 0.45, 8.0, 0.45, rfY + pergH, 0.45, M.rail);
+      addBox(roofGroup, 17.0, sitY0, 0.45, 8.0, rfY + pergH, 0.45, M.rail);
+      addBox(roofGroup, 24.55, sitY0, 0.45, 8.0, rfY + pergH, 0.45, M.rail);
+      for (let py = sitY0 + 1.4; py < sitY1 - 0.8; py += 1.45) {
+        addBox(roofGroup, 17.0, py, 8.0, 0.18, rfY + pergH + 0.15, 0.28, M.louver);
+      }
+
+      // UI Bindings
+      const camPresets = {
+        ne:  { pos: [52, 34, -46], target: [0, 10, 0] },
+        se:  { pos: [54, 30, 46],  target: [0, 10, 0] },
+        sw:  { pos: [-54, 32, 42], target: [0, 10, 0] },
+        top: { pos: [0, 76, 2],    target: [0, 10, 0] }
+      };
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const c = camPresets[btn.dataset.cam];
+          camera.position.set(...c.pos);
+          controls.target.set(...c.target);
+        });
+      });
+
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const l = btn.dataset.layer;
+          gfGroup.visible = true;
+          f1Group.visible = (l !== 'gf');
+          roofGroup.visible = (l === 'all' || l === 'roof');
+          roofSlabMesh.visible = (l === 'all') && document.getElementById('chkRoofSlab').checked;
+        });
+      });
+
+      document.getElementById('chkRoofSlab').addEventListener('change', e => {
+        roofSlabMesh.visible = e.target.checked;
+      });
+
+      document.getElementById('explodeSlider').addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        f1Group.position.y = v;
+        roofGroup.position.y = v * 2;
+      });
+
+      document.getElementById('chkNight').addEventListener('change', e => {
+        isNight = e.target.checked;
+        scene.background.setHex(isNight ? 0x0f172a : 0xdbeafe);
+        scene.fog.color.setHex(isNight ? 0x0f172a : 0xdbeafe);
+        sunLight.intensity = isNight ? 0.35 : 1.35;
+        sunLight.color.setHex(isNight ? 0x93c5fd : 0xfff7ed);
+        hemiLight.intensity = isNight ? 0.25 : 0.72;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // ================================================================
+      // 4. TRUE EYE-LEVEL 14-STOP WALKTHROUGH + .WEBM VIDEO RECORDER
+      // ================================================================
+      const eGF = gfPlinth + 5.5;
+      const eF1 = f1Y + 5.5;
+      const eRF = rfY + 5.5;
+      const pt = (x2d, y2d, h) => [tx(y2d), h, tz(x2d)];
+      const tourStops = [
+        { pos: [58, 28, -46],           target: [0, 9, 0],                layer: 'all', label: '1/14 • NE Front Approach (30\' East Road)' },
+        { pos: pt(20.0, 50.0, eGF+1),   target: pt(20.0, 35.0, eGF),      layer: 'all', label: '2/14 • Main Gate → GF NE Sit-Out (11\'6"×12\'0")' },
+        { pos: pt(22.0, 33.5, eGF),     target: pt(18.0, 22.0, eGF-0.5),  layer: 'gf',  label: '3/14 • Main Door → GF Living Hall & 65" L-TV' },
+        { pos: pt(17.5, 22.5, eGF),     target: pt(5.5, 20.5, eGF-1.2),   layer: 'gf',  label: '4/14 • GF L-Desk & Open Work / Family Bay' },
+        { pos: pt(14.5, 29.0, eGF),     target: pt(6.0, 34.5, eGF-1.2),   layer: 'gf',  label: '5/14 • GF SE Kitchen & 4\'×6\' Pooja (2\'6" Vent Gap)' },
+        { pos: pt(12.2, 16.0, eGF),     target: pt(6.5, 7.5, eGF-1.5),    layer: 'gf',  label: '6/14 • GF Parents\' SW Suite + 2 WNW Stacked Baths' },
+        { pos: pt(21.0, 12.0, eGF+2),   target: pt(21.0, 4.0, eF1-2.0),   layer: 'all', label: '7/14 • Internal E→W Stair & Inverter Corner' },
+        { pos: pt(12.0, 15.8, eF1),     target: pt(6.5, 7.5, eF1-1.5),    layer: 'f1',  label: '8/14 • 1F Duplex Bed 1 (SW) + Foyer WM' },
+        { pos: pt(16.0, 18.0, eF1),     target: pt(21.5, 22.5, eF1-1.2),  layer: 'f1',  label: '9/14 • 1F Duplex Bed 2 (B2–C3, Head West)' },
+        { pos: pt(21.5, 42.5, eF1),     target: pt(19.5, 33.5, eF1-1.2),  layer: 'f1',  label: '10/14 • 1F NE Balcony (7\'6") & 1BHK Hall' },
+        { pos: pt(15.5, 34.5, eF1),     target: pt(5.5, 35.5, eF1-1.5),   layer: 'f1',  label: '11/14 • 1F SE Kitchen (7\'10"×11\'6") & Pooja' },
+        { pos: pt(12.2, 27.5, eF1),     target: pt(5.5, 22.5, eF1-1.5),   layer: 'f1',  label: '12/14 • 1F 1BHK Single Bed (6\'×4\') & SSW Bath' },
+        { pos: pt(21.5, 36.0, eRF+4),   target: pt(10.0, 14.0, eRF),      layer: 'all', label: '13/14 • Roof: Mumty, 9\'×9\' Store, SE L-Sit-Out, OHT & Solar' },
+        { pos: [54, 34, -46],           target: [0, 10, 0],               layer: 'all', label: '14/14 • v8.5 G+1 Duplex + 1BHK — Hero View' }
+      ];
+
+      let tourActive = false, tourStart = 0, recorder = null, recChunks = [];
+      const stopDurMs = 2800;
+      const tourCaption = document.getElementById('tourCaption');
+      const btnTour = document.getElementById('btnTour');
+      const btnRecord = document.getElementById('btnRecord');
+
+      const setLayerMode = (l) => {
+        document.querySelectorAll('.layer-btn').forEach(b => b.classList.toggle('active', b.dataset.layer === l));
+        gfGroup.visible = true;
+        f1Group.visible = (l !== 'gf');
+        roofGroup.visible = (l === 'all' || l === 'roof');
+        roofSlabMesh.visible = (l === 'all') && document.getElementById('chkRoofSlab').checked;
+      };
+
+      const stopTour = () => {
+        tourActive = false;
+        btnTour.textContent = '▶ Walkthrough';
+        tourCaption.classList.add('hidden');
+        if (recorder && recorder.state === 'recording') {
+          recorder.stop();
+        }
+        btnRecord.textContent = '⏺ Record Video';
+        btnRecord.disabled = false;
+      };
+
+      const startTour = (recordVideo = false) => {
+        if (tourActive) { stopTour(); return; }
+        f1Group.position.y = 0; roofGroup.position.y = 0;
+        document.getElementById('explodeSlider').value = '0';
+        tourActive = true;
+        tourStart = performance.now();
+        btnTour.textContent = '■ Stop Tour';
+        tourCaption.classList.remove('hidden');
+
+        if (recordVideo && typeof MediaRecorder !== 'undefined') {
+          try {
+            const stream = renderer.domElement.captureStream(30);
+            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+            recChunks = [];
+            recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+            recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+            recorder.onstop = () => {
+              const blob = new Blob(recChunks, { type: 'video/webm' });
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = 'house-v8-5-walkthrough.webm';
+              a.click();
+              URL.revokeObjectURL(a.href);
+            };
+            recorder.start();
+            btnRecord.textContent = '⏺ Recording...';
+            btnRecord.disabled = true;
+          } catch (e) {
+            console.warn('Video recording unavailable:', e);
+          }
+        }
+      };
+
+      btnTour.addEventListener('click', () => startTour(false));
+      btnRecord.addEventListener('click', () => startTour(true));
+
+      const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+      const animate = (now) => {
+        requestAnimationFrame(animate);
+        if (tourActive) {
+          const elapsed = (now || performance.now()) - tourStart;
+          const totalMs = stopDurMs * (tourStops.length - 1);
+          if (elapsed >= totalMs + 1000) {
+            stopTour();
+          } else {
+            const clamped = Math.min(elapsed, totalMs - 1);
+            const idx = Math.floor(clamped / stopDurMs);
+            const t = easeInOut((clamped % stopDurMs) / stopDurMs);
+            const a = tourStops[idx], b = tourStops[idx + 1];
+            camera.position.set(
+              a.pos[0] + (b.pos[0] - a.pos[0]) * t,
+              a.pos[1] + (b.pos[1] - a.pos[1]) * t,
+              a.pos[2] + (b.pos[2] - a.pos[2]) * t
+            );
+            controls.target.set(
+              a.target[0] + (b.target[0] - a.target[0]) * t,
+              a.target[1] + (b.target[1] - a.target[1]) * t,
+              a.target[2] + (b.target[2] - a.target[2]) * t
+            );
+            const activeStop = t < 0.5 ? a : b;
+            setLayerMode(activeStop.layer);
+            tourCaption.textContent = activeStop.label;
+          }
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      };
+      animate();
+    } catch (err) {
+      console.error(err);
+      document.getElementById('errBox').classList.remove('hidden');
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Gallery — Real Views — 28'8" × 47'0" Duplex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
+
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    #lightbox {
+      background: rgba(7, 17, 32, 0.92);
+    }
+
+    #lightboxImg {
+      max-width: min(1400px, 92vw);
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-red-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+          3D
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+            Real Views — 28'8" × 47'0"
+          </h1>
+          <p class="text-[11px] muted-text font-mono-tech">
+            v9 • G+1 (3BHK DUPLEX + 1BHK) • RENDERED ELEVATIONS &amp; FLOOR PLANS
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <a href="index.html"
+          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">
+          ← Floor Plan
+        </a>
+        <a href="pricing.html"
+          class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-amber-700 bg-amber-600 text-white hover:bg-amber-700 transition">
+          Pricing
+        </a>
+        <a href="3d-viewer.html"
+          class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">
+          3D View →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4">
+    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+  </main>
+
+  <div id="lightbox" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" id="lbClose"
+      class="absolute top-4 right-4 px-3 py-1.5 rounded-md bg-white/10 text-white text-xs font-semibold border border-white/20 hover:bg-white/20">
+      Close
+    </button>
+    <button type="button" id="lbPrev"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 text-white text-lg font-bold border border-white/20 hover:bg-white/20">
+      ‹
+    </button>
+    <button type="button" id="lbNext"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 text-white text-lg font-bold border border-white/20 hover:bg-white/20">
+      ›
+    </button>
+    <img id="lightboxImg" alt="" />
+    <div class="mt-3 text-center max-w-3xl">
+      <div id="lbTitle" class="text-sm font-bold text-white"></div>
+      <div id="lbCaption" class="text-[11px] text-slate-300 mt-0.5"></div>
+      <div id="lbCount" class="font-mono-tech text-[10px] text-slate-400 mt-1"></div>
+    </div>
+  </div>
+
+  <script>
+    const VIEWS = [
+      {
+        src: 'real-views/01_front_elevation_east.jpg',
+        title: 'Front Elevation — East',
+        caption: 'Street face: brick stair tower, car porch, first-floor balcony, and terrace pergola.'
+      },
+      {
+        src: 'real-views/05_terrace_ne_corner.jpg',
+        title: 'North-East Corner',
+        caption: 'Aerial view of the front, terrace pergola, solar array, and two overhead tanks.'
+      },
+      {
+        src: 'real-views/06_elevation_south.jpg',
+        title: 'South Elevation',
+        caption: 'Side wall with bedroom windows, ground-floor door, balcony edge, tank, and pergola.'
+      },
+      {
+        src: 'real-views/07_elevation_north.jpg',
+        title: 'North Elevation',
+        caption: 'Side wall with chevron entry door, living windows, balcony, and stair tower.'
+      },
+      {
+        src: 'real-views/02_top_ground_floor.png',
+        title: 'Ground Floor — Top View',
+        caption: 'Parents’ bedroom, two baths, living, kitchen, pooja, and the front porch stair.'
+      },
+      {
+        src: 'real-views/03_top_first_floor.png',
+        title: 'First Floor — Top View',
+        caption: 'Duplex bedrooms plus the outlined 1BHK, with the front balcony and external stair.'
+      },
+      {
+        src: 'real-views/04_top_roof.jpg',
+        title: 'Roof — Top View',
+        caption: 'Terrace with two overhead tanks, six solar panels, pergola, and stair headroom.'
+      }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbCount = document.getElementById('lbCount');
+    let index = 0;
+
+    VIEWS.forEach((view, i) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'surface-card rounded-xl border shadow-sm overflow-hidden text-left hover:shadow-md transition';
+      card.innerHTML = `
+        <img class="thumb" src="${view.src}" alt="${view.title}" />
+        <div class="px-3 py-2.5">
+          <div class="text-xs font-bold tracking-tight">${view.title}</div>
+          <p class="text-[11px] muted-text mt-0.5">${view.caption}</p>
+        </div>`;
+      card.addEventListener('click', () => openAt(i));
+      gallery.appendChild(card);
+    });
+
+    function openAt(i) {
+      index = (i + VIEWS.length) % VIEWS.length;
+      const view = VIEWS[index];
+      lightboxImg.src = view.src;
+      lightboxImg.alt = view.title;
+      lbTitle.textContent = view.title;
+      lbCaption.textContent = view.caption;
+      lbCount.textContent = `${index + 1} / ${VIEWS.length}`;
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLb() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => openAt(index - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openAt(index + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') openAt(index - 1);
+      if (e.key === 'ArrowRight') openAt(index + 1);
+    });
+  </script>
+</body>
+
+</html>

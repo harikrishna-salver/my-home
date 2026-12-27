@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Architectural Floor Plan CAD Viewer — 28'6" × 47'0" Duplex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.blueprint {
+      --bg-app: #071120;
+      --bg-surface: #0b192c;
+      --bg-subtle: #10233d;
+      --border-ui: #1e3a5f;
+      --text-ui: #e2e8f0;
+      --text-muted: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border-color: var(--border-ui);
+      color: var(--text-ui);
+    }
+
+    .subtle-box {
+      background: var(--bg-subtle);
+      border-color: var(--border-ui);
+    }
+
+    .cad-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .pillar-node {
+      cursor: pointer;
+      transition: filter 0.12s ease;
+    }
+
+    .pillar-node:hover .pillar-rect,
+    .pillar-node.pillar-active .pillar-rect {
+      stroke: #f59e0b !important;
+      stroke-width: 2.2 !important;
+      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.85));
+    }
+
+    .pillar-node.pillar-active .pillar-ring {
+      opacity: 1 !important;
+    }
+
+    input[type="range"] {
+      accent-color: #b91c1c;
+    }
+
+    body.blueprint input[type="range"] {
+      accent-color: #38bdf8;
+    }
+
+    .view-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    body.blueprint .view-btn.active {
+      background: #38bdf8;
+      color: #071120;
+      border-color: #38bdf8;
+    }
+
+    .view-btn:not(.active) {
+      background: var(--bg-subtle);
+      color: var(--text-ui);
+      border-color: var(--border-ui);
+    }
+
+    .toggle-chip {
+      background: var(--bg-subtle);
+      border-color: var(--border-ui);
+      color: var(--text-ui);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #floorGrid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .floor-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      #sectionCard {
+        break-inside: avoid;
+        margin-top: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Runtime Error Banner (Replaces alert/confirm) -->
+  <div id="errorBanner" class="hidden max-w-[1600px] mx-auto mt-3 px-4">
+    <div class="rounded-lg border border-red-400 bg-red-50 text-red-900 px-4 py-2.5 text-xs font-mono-tech flex items-start justify-between gap-3">
+      <div>
+        <div class="font-bold">Render Error Detected</div>
+        <div id="errorMsg" class="mt-0.5 break-all"></div>
+      </div>
+      <button type="button" onclick="document.getElementById('errorBanner').classList.add('hidden')" class="px-2 py-0.5 rounded bg-red-200 hover:bg-red-300 font-sans font-semibold">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Top Sticky CAD Toolbar -->
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2.5">
+
+      <!-- Row 1: Title, View Tabs, Export Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-red-700 text-white flex items-center justify-center font-mono-tech text-xs font-bold shadow-sm shrink-0">
+            2D
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+              East-Facing G+2 Duplex — 28'6" × 47'0"
+            </h1>
+            <p class="text-[11px] muted-text font-mono-tech">
+              LOCKED 12-PILLAR GRID (A1–C4) • GF 10'0" • 1F 11'6" (19R 11+8 U-STAIR) • 2F 10'6"
+            </p>
+          </div>
+        </div>
+
+        <!-- View Switcher -->
+        <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Floor View">
+          <button type="button" data-view="all" class="view-btn active px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">All 3 Floors</button>
+          <button type="button" data-view="gf" class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Ground</button>
+          <button type="button" data-view="f1" class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">1st (Duplex)</button>
+          <button type="button" data-view="f2" class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">2nd (Upper)</button>
+          <button type="button" data-view="sec" class="view-btn px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition">Stair Section A–A</button>
+        </div>
+
+        <!-- Theme & Export -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">
+            Blueprint Mode
+          </button>
+          <button type="button" id="btnDownloadSvg" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-sky-600 bg-sky-600 text-white hover:bg-sky-700 transition">
+            Download SVG
+          </button>
+          <button type="button" id="btnPrint" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">
+            Print / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Layer Toggles & Live Synchronized Grid Sliders -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkGrid" checked class="rounded" />
+            <span>12-Pillar Grid</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkCantilever" checked class="rounded" />
+            <span>Cantilever &amp; Beams</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkDimensions" checked class="rounded" />
+            <span>Dimensions</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkFurniture" checked class="rounded" />
+            <span>Furniture</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkPlumbing" class="rounded" />
+            <span>Plumbing Sync</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkSightline" class="rounded" />
+            <span>1F Privacy Sightline</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkCurlyPath" checked class="rounded" />
+            <span>1F Under-Stair Path</span>
+          </label>
+          <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+            <input type="checkbox" id="chkVastu" class="rounded" />
+            <span>Vastu Zones</span>
+          </label>
+        </div>
+
+        <!-- Synchronized Grid Sliders -->
+        <div class="subtle-box flex flex-wrap items-center gap-3 px-2.5 py-1.5 rounded-lg border">
+          <div class="flex items-center gap-1.5">
+            <label for="sliderR2" class="text-[11px] font-semibold whitespace-nowrap">Row 2:</label>
+            <input type="range" id="sliderR2" min="15.5" max="18.0" step="0.5" value="16.0" class="w-16 sm:w-20 h-1.5 cursor-pointer" />
+            <span id="valR2" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">16'0"</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="sliderR3" class="text-[11px] font-semibold whitespace-nowrap">Row 3:</label>
+            <input type="range" id="sliderR3" min="27.5" max="31.5" step="0.5" value="29.5" class="w-16 sm:w-20 h-1.5 cursor-pointer" />
+            <span id="valR3" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">29'6"</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="sliderR4" class="text-[11px] font-semibold whitespace-nowrap">Row 4:</label>
+            <input type="range" id="sliderR4" min="38.5" max="41.5" step="0.5" value="40.0" class="w-16 sm:w-20 h-1.5 cursor-pointer" />
+            <span id="valR4" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">40'0"</span>
+          </div>
+          <button type="button" id="btnReset" class="text-[10px] font-semibold px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Reset</button>
+        </div>
+      </div>
+
+      <!-- Row 3: Live Structural Span & Stair Headroom HUD -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="hudBay12" class="subtle-box px-2 py-0.5 rounded border">Bay 1–2: 13'8"</span>
+          <span id="hudBay23" class="subtle-box px-2 py-0.5 rounded border">Bay 2–3: 13'6"</span>
+          <span id="hudBay34" class="subtle-box px-2 py-0.5 rounded border">Bay 3–4: 10'6"</span>
+          <span id="hudStairBadge" class="px-2 py-0.5 rounded border font-semibold bg-sky-50 border-sky-300 text-sky-900">
+            1F 11'6": 19R (11+8) • 6'2" Clr • 9.5" Tread • OK
+          </span>
+          <span id="hudCantileverBadge" class="px-2 py-0.5 rounded border font-semibold bg-emerald-50 border-emerald-300 text-emerald-800">
+            Cantilever: 6'6" • OK
+          </span>
+        </div>
+        <div id="pillarInspector" class="subtle-box px-2.5 py-0.5 rounded border muted-text truncate max-w-full">
+          Hover any pillar (A1–C4) to sync-highlight across all 3 floors
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main CAD Canvas Workspace -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+
+    <!-- 3 Synchronized Floor Plans Grid -->
+    <div id="floorGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+
+      <!-- Ground Floor Card -->
+      <section id="card-gf" class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden flex flex-col">
+        <div class="subtle-box px-3.5 py-2.5 border-b flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold tracking-tight">GROUND FLOOR — PARKING &amp; 1BHK (10'0")</h2>
+            <p class="text-[11px] muted-text">Column-Free Parking • Open Back Utility • Stacked Toilet</p>
+          </div>
+          <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">LEVEL 00</span>
+        </div>
+        <div id="mount-gf" class="p-2 flex-1"></div>
+      </section>
+
+      <!-- First Floor Card (Hero Duplex Level) -->
+      <section id="card-f1" class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden flex flex-col ring-1 ring-red-500/20">
+        <div class="subtle-box px-3.5 py-2.5 border-b flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold tracking-tight">FIRST FLOOR — DUPLEX LOWER (11'6" F2F)</h2>
+            <p class="text-[11px] muted-text">Swapped Baths • 19R (11+8) U-Stair • Under-Landing Common Door</p>
+          </div>
+          <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-red-100 text-red-800">LEVEL 01</span>
+        </div>
+        <div id="mount-f1" class="p-2 flex-1"></div>
+      </section>
+
+      <!-- Second Floor Card -->
+      <section id="card-f2" class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden flex flex-col">
+        <div class="subtle-box px-3.5 py-2.5 border-b flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold tracking-tight">SECOND FLOOR — DUPLEX UPPER (10'6" F2F)</h2>
+            <p class="text-[11px] muted-text">2 Bedrooms • Stacked South Baths • Clean NW Foyer</p>
+          </div>
+          <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">LEVEL 02</span>
+        </div>
+        <div id="mount-f2" class="p-2 flex-1"></div>
+      </section>
+    </div>
+
+    <!-- Live Side Cutaway Section A-A for 1F Staircase & WNW Under-Landing Bath Door -->
+    <section id="sectionCard" class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">SECTION A–A — 1ST FLOOR UNEQUAL U-STAIR &amp; UNDER-LANDING DOOR CLEARANCE (11'6" F2F)</h2>
+          <p class="text-[11px] muted-text">True-to-scale vertical slice proving why your notebook curly path clears ~6'2" under the 6'8" flat mid-landing (no dropped beam!)</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">LIVE ELEVATION • ROW 2 SYNCED</span>
+      </div>
+      <div id="mount-sec" class="p-2.5 overflow-x-auto"></div>
+    </section>
+
+    <!-- Engineering Notes Strip -->
+    <section class="surface-card rounded-xl border shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70 text-xs no-print">
+      <div class="p-3">
+        <div class="text-[10px] uppercase tracking-wider muted-text font-semibold">Floor-to-Floor Heights</div>
+        <div class="font-mono-tech font-bold text-emerald-600 mt-0.5">GF 10'0" • 1F 11'6" • 2F 10'6"</div>
+        <div class="text-[10px] muted-text mt-0.5">Total ~32'0" (9.75m) slab-to-slab</div>
+      </div>
+      <div class="p-3">
+        <div class="text-[10px] uppercase tracking-wider muted-text font-semibold">1F Internal U-Stair (11+8)</div>
+        <div class="font-mono-tech font-bold text-sky-600 mt-0.5">19R × 7.26" • 6'8" Turn Top</div>
+        <div class="text-[10px] muted-text mt-0.5">~6'2" clear underneath (flush band only)</div>
+      </div>
+      <div class="p-3">
+        <div class="text-[10px] uppercase tracking-wider muted-text font-semibold">Flush C2 Wall Trick</div>
+        <div class="font-mono-tech font-bold text-red-600 mt-0.5">13'4.5" Clear @ Row 2 = 16'0"</div>
+        <div class="text-[10px] muted-text mt-0.5">6" hiding wall aligned to C2 East face</div>
+      </div>
+      <div class="p-3">
+        <div class="text-[10px] uppercase tracking-wider muted-text font-semibold">Site Structural Reminder</div>
+        <div class="font-mono-tech font-bold text-amber-600 mt-0.5">NO Drop Beam @ Landing Edge</div>
+        <div class="text-[10px] muted-text mt-0.5">Verify beam depths w/ local SE before casting</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. GLOBAL CONSTANTS & APPLICATION STATE
+    // =========================================================================
+    const PLOT_W = 28.5;       // 28'6" South -> North (X-axis)
+    const PLOT_H = 47.0;       // 47'0" West (Rear) -> East (Front Road) (Y-axis)
+    const FRONT_EDGE = 46.5;   // Built front cantilever edge (0'6" inside front plot line)
+    const SCALE = 10.6;        // SVG px per foot
+    const OX = 46;             // Left margin (px)
+    const OY = 44;             // Top margin (px)
+    const VB_W = 396;
+    const VB_H = 590;
+
+    // 12-Pillar Grid X coordinates (centerlines of 9" outer walls + 6" B-spine)
+    const COLS = [
+      { id: 'A', x: 2.375 },
+      { id: 'B', x: 14.0 },
+      { id: 'C', x: 25.625 }
+    ];
+
+    const state = {
+      view: 'all',          // 'all' | 'gf' | 'f1' | 'f2' | 'sec'
+      r2: 16.0,             // Row 2 centerline (ft)
+      r3: 29.5,             // Row 3 centerline (ft)
+      r4: 40.0,             // Row 4 centerline (ft)
+      showGrid: true,
+      showCantilever: true,
+      showDimensions: true,
+      showFurniture: true,
+      showPlumbing: false,
+      showSightline: false,
+      showCurlyPath: true,
+      showVastu: false,
+      blueprint: false,
+      activePillar: null
+    };
+
+    const PILLAR_NOTES = {
+      A1: 'SW Rear Corner • Heavy Master / Bed Zone (Vastu Nairuti)',
+      B1: 'West Spine • Inside Master / WNW Bath wall junction',
+      C1: 'NW Rear Corner • Stairwell outer anchor (2F Clean Foyer)',
+      A2: 'South Bay • Master / South Bath exterior edge',
+      B2: 'Stair Lobby Anchor • Open Dining sightline clear of B2',
+      C2: 'North Stair Anchor • 1F 6" Hiding Wall flush to East face',
+      A3: 'South Mid Bay • 1F Dining / Kitchen transition',
+      B3: 'Center Spine • Flush inside 1F Kitchen/Pooja & 2F Bed-2 wall (Zero orphan!)',
+      C3: 'North Mid Bay • Open 1F Living Hall North wall',
+      A4: 'SE Cantilever Anchor • Supports 6\'6" external stair projection',
+      B4: 'Front Spine Anchor • Supports balcony & parking beam (Row 5 removed)',
+      C4: 'NE Cantilever Anchor • Column-free front porch entry'
+    };
+
+    // =========================================================================
+    // 2. THEME PALETTES
+    // =========================================================================
+    function getPalette() {
+      if (state.blueprint) {
+        return {
+          canvasBg: '#091628',
+          plotBg: '#0c1f36',
+          plotBorder: '#38bdf8',
+          floorBg: '#0e2440',
+          wetBg: '#0d314d',
+          openBg: '#0b1e36',
+          terraceBg: '#122c4a',
+          parkingBg: '#0f2744',
+          wallOuter: '#e0f2fe',
+          wallInner: '#93c5fd',
+          wallAccent: '#fbbf24',
+          gridLine: 'rgba(56, 189, 248, 0.30)',
+          beamLine: '#fbbf24',
+          dimLine: '#7dd3fc',
+          dimText: '#bae6fd',
+          textPrimary: '#f0f9ff',
+          textMuted: '#93c5fd',
+          textSub: '#7dd3fc',
+          furnFill: 'rgba(56, 189, 248, 0.14)',
+          furnStroke: '#7dd3fc',
+          doorStroke: '#38bdf8',
+          doorArc: '#7dd3fc',
+          winGlass: '#38bdf8',
+          stairStroke: '#60a5fa',
+          stairArrow: '#fbbf24',
+          pillarFill: '#dc2626',
+          pillarStroke: '#fecaca',
+          pillarText: '#fde68a',
+          sectionConcrete: '#1e3a5f',
+          sectionStroke: '#bae6fd',
+          badgeBg: '#0f172a'
+        };
+      }
+      return {
+        canvasBg: '#f8fafc',
+        plotBg: '#f1f5f9',
+        plotBorder: '#64748b',
+        floorBg: '#ffffff',
+        wetBg: '#e0f2fe',
+        openBg: '#f1f5f9',
+        terraceBg: '#ecfdf5',
+        parkingBg: '#f8fafc',
+        wallOuter: '#0f172a',
+        wallInner: '#334155',
+        wallAccent: '#b45309',
+        gridLine: 'rgba(100, 116, 139, 0.32)',
+        beamLine: '#0284c7',
+        dimLine: '#64748b',
+        dimText: '#334155',
+        textPrimary: '#0f172a',
+        textMuted: '#475569',
+        textSub: '#64748b',
+        furnFill: '#f1f5f9',
+        furnStroke: '#64748b',
+        doorStroke: '#0284c7',
+        doorArc: '#0284c7',
+        winGlass: '#0284c7',
+        stairStroke: '#475569',
+        stairArrow: '#0369a1',
+        pillarFill: '#b91c1c',
+        pillarStroke: '#450a0a',
+        pillarText: '#991b1b',
+        sectionConcrete: '#cbd5e1',
+        sectionStroke: '#0f172a',
+        badgeBg: '#ffffff'
+      };
+    }
+
+    // =========================================================================
+    // 3. COORDINATE & SVG PRIMITIVE HELPERS
+    // =========================================================================
+    const sx = x => +(OX + x * SCALE).toFixed(2);
+    const sy = y => +(OY + y * SCALE).toFixed(2);
+    const sw = d => +(d * SCALE).toFixed(2);
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtFt(val) {
+      const totalIn = Math.round(val * 12);
+      const ft = Math.floor(totalIn / 12);
+      const inc = totalIn % 12;
+      return `${ft}'${inc}"`;
+    }
+
+    function rect(x, y, w, h, fill = 'none', stroke = 'none', strokeW = 1, dash = '') {
+      if (w <= 0 || h <= 0) return '';
+      const d = dash ? ` stroke-dasharray="${dash}"` : '';
+      return `<rect x="${sx(x)}" y="${sy(y)}" width="${sw(w)}" height="${sw(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${d} />`;
+    }
+
+    function line(x1, y1, x2, y2, stroke, strokeW = 1, dash = '') {
+      const d = dash ? ` stroke-dasharray="${dash}"` : '';
+      return `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linecap="round"${d} />`;
+    }
+
+    function wall(x1, y1, x2, y2, thickFt, color) {
+      return `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="${color}" stroke-width="${sw(thickFt)}" stroke-linecap="square" />`;
+    }
+
+    function text(x, y, str, fill, size = 6, weight = 600, anchor = 'middle', mono = false, rot = 0) {
+      const ff = mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif';
+      const tr = rot ? ` transform="rotate(${rot} ${sx(x)} ${sy(y)})"` : '';
+      return `<text x="${sx(x)}" y="${sy(y)}" fill="${fill}" font-size="${size}" font-weight="${weight}" font-family="${ff}" text-anchor="${anchor}" dominant-baseline="middle"${tr}>${esc(str)}</text>`;
+    }
+
+    function roomLabel(x, y, title, dim, p, note = '') {
+      let out = text(x, y - (note ? 0.85 : 0.48), title, p.textPrimary, 5.7, 700, 'middle', false);
+      out += text(x, y + (note ? 0.25 : 0.62), dim, p.textSub, 5.1, 600, 'middle', true);
+      if (note) {
+        out += text(x, y + 1.25, note, p.textMuted, 4.35, 500, 'middle', false);
+      }
+      return out;
+    }
+
+    function badgePill(x, y, label, bgFill, strokeCol, textCol, widthFt = 3.4, size = 4.1) {
+      const h = 1.05;
+      return `<rect x="${sx(x - widthFt / 2)}" y="${sy(y - h / 2)}" width="${sw(widthFt)}" height="${sw(h)}" rx="2.5" fill="${bgFill}" stroke="${strokeCol}" stroke-width="0.75" />`
+           + text(x, y + 0.04, label, textCol, size, 700, 'middle', true);
+    }
+
+    // Window symbol (horizontal or vertical)
+    function winSym(x1, y1, x2, y2, p) {
+      const horiz = Math.abs(y2 - y1) < 0.05;
+      const thick = 0.65;
+      if (horiz) {
+        const minX = Math.min(x1, x2), w = Math.abs(x2 - x1);
+        return rect(minX, y1 - thick / 2, w, thick, p.floorBg, p.wallOuter, 0.9)
+             + line(minX, y1, minX + w, y1, p.winGlass, 1.4);
+      }
+      const minY = Math.min(y1, y2), h = Math.abs(y2 - y1);
+      return rect(x1 - thick / 2, minY, thick, h, p.floorBg, p.wallOuter, 0.9)
+           + line(x1, minY, x1, minY + h, p.winGlass, 1.4);
+    }
+
+    // Door opening + shortest-arc 90° leaf swing (zero backwards arc bugs)
+    function doorArc(hx, hy, r, closedDeg, openDeg, p) {
+      const rad = d => (d * Math.PI) / 180;
+      const cx = hx + r * Math.cos(rad(closedDeg));
+      const cy = hy + r * Math.sin(rad(closedDeg));
+      const ox = hx + r * Math.cos(rad(openDeg));
+      const oy = hy + r * Math.sin(rad(openDeg));
+      const delta = ((openDeg - closedDeg + 540) % 360) - 180;
+      const sweep = delta >= 0 ? 1 : 0;
+      const maskW = Math.max(4, sw(0.62));
+      return `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(cx)}" y2="${sy(cy)}" stroke="${p.floorBg}" stroke-width="${maskW}" stroke-linecap="butt" />`
+           + `<path d="M ${sx(cx)} ${sy(cy)} A ${sw(r)} ${sw(r)} 0 0 ${sweep} ${sx(ox)} ${sy(oy)}" fill="none" stroke="${p.doorArc}" stroke-width="0.95" stroke-dasharray="2.5,2" />`
+           + `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(ox)}" y2="${sy(oy)}" stroke="${p.doorStroke}" stroke-width="1.35" stroke-linecap="round" />`;
+    }
+
+    // Furniture Helpers
+    function drawBed(x, y, w, h, p, headSide = 'left') {
+      let out = rect(x, y, w, h, p.furnFill, p.furnStroke, 0.85);
+      if (headSide === 'left') {
+        out += rect(x + 0.35, y + 0.5, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65);
+        out += rect(x + 0.35, y + h / 2 + 0.25, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65);
+        out += line(x + 2.0, y, x + 2.0, y + h, p.furnStroke, 0.6, '2,2');
+      } else {
+        out += rect(x + w - 1.35, y + 0.5, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65);
+        out += rect(x + w - 1.35, y + h / 2 + 0.25, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65);
+        out += line(x + w - 2.0, y, x + w - 2.0, y + h, p.furnStroke, 0.6, '2,2');
+      }
+      return out;
+    }
+
+    function drawDining(cx, cy, p) {
+      let out = rect(cx - 2.4, cy - 1.5, 4.8, 3.0, p.furnFill, p.furnStroke, 0.85);
+      for (const dx of [-1.6, 0, 1.6]) {
+        out += rect(cx + dx - 0.5, cy - 2.2, 1.0, 0.55, p.floorBg, p.furnStroke, 0.6);
+        out += rect(cx + dx - 0.5, cy + 1.65, 1.0, 0.55, p.floorBg, p.furnStroke, 0.6);
+      }
+      return out;
+    }
+
+    function drawSofaSet(cx, topY, p) {
+      // 3-seater backing stair hiding wall + coffee table + side accent seats
+      let out = rect(cx - 1.3, topY, 6.2, 2.3, p.furnFill, p.furnStroke, 0.85);
+      out += rect(cx - 1.3, topY, 6.2, 0.55, p.floorBg, p.furnStroke, 0.65);
+      out += rect(cx - 0.1, topY + 3.2, 3.8, 2.0, p.floorBg, p.furnStroke, 0.75);
+      out += rect(cx - 2.2, topY + 2.8, 1.65, 2.5, p.furnFill, p.furnStroke, 0.8);
+      return out;
+    }
+
+    function drawCar(cx, cy, p) {
+      const w = 5.8, h = 13.8;
+      const x = cx - w / 2, y = cy - h / 2;
+      let out = `<rect x="${sx(x)}" y="${sy(y)}" width="${sw(w)}" height="${sw(h)}" rx="6" fill="${p.furnFill}" stroke="${p.furnStroke}" stroke-width="1" stroke-dasharray="3,2" />`;
+      out += `<rect x="${sx(x + 0.55)}" y="${sy(y + 2.6)}" width="${sw(w - 1.1)}" height="${sw(h - 5.6)}" rx="4" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+      out += line(x + 0.7, y + 3.8, x + w - 0.7, y + 3.8, p.furnStroke, 0.6);
+      out += line(x + 0.7, y + h - 4.0, x + w - 0.7, y + h - 4.0, p.furnStroke, 0.6);
+      out += text(cx, cy, 'CAR PARKING', p.textMuted, 4.9, 700, 'middle', true, 90);
+      return out;
+    }
+
+    function drawToiletFixtures(x, y, w, h, p, mode = 'horiz') {
+      let out = '';
+      if (mode === 'horiz') {
+        // Shower on South-left, WC middle facing East, Basin on far right
+        out += rect(x + 0.25, y + 0.25, 2.15, h - 0.5, 'none', p.furnStroke, 0.6, '2,2');
+        out += `<circle cx="${sx(x + 1.32)}" cy="${sy(y + h / 2)}" r="${sw(0.26)}" fill="none" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+        out += rect(x + 3.05, y + 0.25, 1.3, 0.55, p.floorBg, p.furnStroke, 0.75);
+        out += `<ellipse cx="${sx(x + 3.7)}" cy="${sy(y + 1.48)}" rx="${sw(0.52)}" ry="${sw(0.68)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.75" />`;
+        out += rect(x + w - 1.4, y + h - 1.28, 1.08, 0.92, p.floorBg, p.furnStroke, 0.75);
+      } else if (mode === 'wnw-common') {
+        // Dry basin near under-landing door (West end), Vastu WC facing North along Line B, Shower pushed to far East end
+        out += rect(x + 0.15, y + 0.35, 0.95, 1.2, p.floorBg, p.furnStroke, 0.75);
+        out += rect(x + 0.1, y + 2.85, 0.52, 1.25, p.floorBg, p.furnStroke, 0.75);
+        out += `<ellipse cx="${sx(x + 1.32)}" cy="${sy(y + 3.48)}" rx="${sw(0.68)}" ry="${sw(0.52)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.75" />`;
+        out += rect(x + 0.15, y + h - 2.35, w - 0.3, 2.2, 'none', p.furnStroke, 0.65, '2,2');
+        out += `<circle cx="${sx(x + w / 2)}" cy="${sy(y + h - 1.25)}" r="${sw(0.26)}" fill="none" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+      } else {
+        out += rect(x + 0.3, y + 0.25, w - 0.6, 2.1, 'none', p.furnStroke, 0.6, '2,2');
+        out += `<circle cx="${sx(x + w / 2)}" cy="${sy(y + 1.3)}" r="${sw(0.26)}" fill="none" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+        out += rect(x + w - 1.3, y + h - 1.45, 0.95, 1.1, p.floorBg, p.furnStroke, 0.75);
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // 4. ASYMMETRIC 19-RISER (11+8) U-STAIR MATH FOR 11'6" F2F
+    // =========================================================================
+    function getUStairMetrics(r2) {
+      const f2fFt = 11.5;                          // 11'6" floor-to-floor (138")
+      const totalRisers = 19;                      // Vastu odd count: 11 + 8
+      const riserIn = (f2fFt * 12) / totalRisers;  // 7.26"
+      const innerWestY = 2.75;                     // inner face of 9" West wall
+      const hidingEastY = r2 + 0.625;              // flush w/ Pillar C2 East face (15" col = 1.25' -> ±0.625)
+      const hidingCenterY = r2 + 0.375;            // centerline of 6" hiding wall
+      const hidingInnerY = r2 + 0.125;             // inner (West) face of hiding wall
+      const clearLen = hidingInnerY - innerWestY;  // 13.375' (13'4.5") at Row 2 = 16'0"
+      const rearLandD = 2.667;                     // 2'8" clear "turn here" landing
+      const rearLandY1 = innerWestY + rearLandD;   // 5.417'
+      const frontLobbyMin = 2.792;                 // 2'9.5" front turning lobby behind hiding wall
+      const maxF1 = Math.max(5.5, clearLen - rearLandD - frontLobbyMin);
+      const flight1Len = Math.min(8.333, maxF1);   // 10 treads × 9.5" = 7.917' @ R2=16'0" (capped @ 10")
+      const flight1End = rearLandY1 + flight1Len;  // Step 0 position (13.333' @ R2=16'0")
+      const treadsF1 = 10;                         // 11 risers on Flight 1
+      const treadsF2 = 7;                          // 8 risers on Flight 2
+      const stepD = flight1Len / treadsF1;
+      const flight2End = rearLandY1 + treadsF2 * stepD; // ~10.958' (finishes ~5'2" before hiding wall!)
+      const landingTopFt = (11 * riserIn) / 12;    // 6.658' (6'8" top)
+      const landingClrFt = landingTopFt - 0.5;     // ~6.158' (~6'2" clear with 6" slab & zero drop beam)
+
+      return {
+        f2fFt, totalRisers, riserIn: +riserIn.toFixed(2),
+        innerWestY, hidingEastY, hidingCenterY, hidingInnerY,
+        clearLen, rearLandD, rearLandY1,
+        flight1Len, flight1End, flight2End,
+        treadsF1, treadsF2, stepD,
+        landingTopFt, landingClrFt,
+        frontLobbyClear: hidingInnerY - flight1End,
+        treadIn: +(stepD * 12).toFixed(2)
+      };
+    }
+
+    // =========================================================================
+    // 5. BASE FRAME, COMPASS, STAIRCASES & STRUCTURAL OVERLAY
+    // =========================================================================
+    function drawCompass(p) {
+      const cx = 371, cy = 24, r = 13;
+      return `<g transform="translate(${cx},${cy})">
+        <circle cx="0" cy="0" r="${r}" fill="${p.floorBg}" stroke="${p.dimLine}" stroke-width="0.9" />
+        <line x1="0" y1="${-r + 2}" x2="0" y2="${r - 2}" stroke="${p.dimLine}" stroke-width="0.7" />
+        <line x1="${-r + 2}" y1="0" x2="${r - 2}" y2="0" stroke="${p.dimLine}" stroke-width="0.7" />
+        <polygon points="${r - 2},0 ${r - 6},-2.4 ${r - 6},2.4" fill="#b91c1c" />
+        <text x="0" y="${-r - 4}" fill="${p.dimText}" font-size="6.2" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">W</text>
+        <text x="0" y="${r + 7}" fill="${p.dimText}" font-size="6.2" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">E</text>
+        <text x="${-r - 6}" y="2" fill="${p.dimText}" font-size="6.2" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">S</text>
+        <text x="${r + 6}" y="2" fill="#dc2626" font-size="6.2" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">N</text>
+      </g>`;
+    }
+
+    function drawBaseFrame(p, floorId) {
+      const r2 = state.r2, r3 = state.r3, r4 = state.r4;
+      let out = `<rect x="0" y="0" width="${VB_W}" height="${VB_H}" fill="${p.canvasBg}" />`;
+
+      // Plot boundary & setback ground
+      out += rect(0, 0, PLOT_W, PLOT_H, p.plotBg, p.plotBorder, 1.1, '4,2.5');
+      // Main built house slab background
+      out += rect(2.0, 2.0, 24.0, FRONT_EDGE - 2.0, p.floorBg, 'none');
+
+      // Setback Labels
+      out += text(PLOT_W / 2, 0.95, 'WEST (REAR) SETBACK 2\'0"', p.dimText, 5.2, 600, 'middle', true);
+      out += text(1.0, PLOT_H * 0.5, 'SOUTH SETBACK 2\'0"', p.dimText, 4.9, 600, 'middle', true, -90);
+      out += text(27.3, PLOT_H * 0.45, 'NORTH SETBACK 2\'6"', p.dimText, 4.9, 600, 'middle', true, 90);
+      out += text(PLOT_W / 2, 48.0, 'EAST — 30\'0" ROAD (FRONT ENTRY)', p.dimText, 5.4, 700, 'middle', true);
+
+      // Vastu Zone Overlay
+      if (state.showVastu) {
+        const zones = [
+          { x: 2.0,  y: 2.0,  w: 12.0, h: r2 - 2.0, col: 'rgba(180,83,9,0.08)', lbl: 'SW • NAIRUTI (HEAVY)' },
+          { x: 14.0, y: 2.0,  w: 12.0, h: r2 - 2.0, col: 'rgba(14,165,233,0.08)', lbl: 'WNW / NW • VAYAVYA' },
+          { x: 2.0,  y: r3,   w: 12.0, h: r4 - r3,  col: 'rgba(239,68,68,0.08)', lbl: 'SE • AGNI (FIRE)' },
+          { x: 14.0, y: r3,   w: 12.0, h: FRONT_EDGE - r3, col: 'rgba(16,185,129,0.08)', lbl: 'NE • ISHANYA (OPEN)' }
+        ];
+        zones.forEach(z => {
+          out += rect(z.x, z.y, z.w, z.h, z.col, 'rgba(100,116,139,0.28)', 0.7, '3,2');
+          out += text(z.x + z.w / 2, z.y + 1.05, z.lbl, p.wallAccent, 4.15, 700, 'middle', true);
+        });
+      }
+
+      // Outer Dimension Lines
+      if (state.showDimensions) {
+        // Plot width at top
+        out += line(0, -1.35, PLOT_W, -1.35, p.dimLine, 0.75);
+        out += line(0, -1.85, 0, -0.7, p.dimLine, 0.75);
+        out += line(PLOT_W, -1.85, PLOT_W, -0.7, p.dimLine, 0.75);
+        out += text(PLOT_W / 2, -2.25, '28\'6" (PLOT WIDTH)', p.dimText, 5.4, 700, 'middle', true);
+
+        // Plot depth on left
+        const dx = -2.2;
+        out += line(dx, 0, dx, PLOT_H, p.dimLine, 0.75);
+        out += line(dx - 0.5, 0, dx + 0.5, 0, p.dimLine, 0.75);
+        out += line(dx - 0.5, PLOT_H, dx + 0.5, PLOT_H, p.dimLine, 0.75);
+        out += text(dx - 1.15, PLOT_H / 2, '47\'0" PLOT DEPTH', p.dimText, 5.2, 700, 'middle', true, -90);
+
+        // Right-side bay ticks
+        const rx = 29.35;
+        const pts = [2.375, r2, r3, r4, FRONT_EDGE];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const y0 = pts[i], y1 = pts[i + 1];
+          out += line(rx, y0, rx, y1, p.dimLine, 0.65);
+          out += line(rx - 0.45, y0, rx + 0.45, y0, p.dimLine, 0.65);
+          out += text(rx + 1.05, (y0 + y1) / 2, fmtFt(y1 - y0), p.dimText, 4.7, 700, 'middle', true, 90);
+        }
+        out += line(rx - 0.45, FRONT_EDGE, rx + 0.45, FRONT_EDGE, p.dimLine, 0.65);
+      }
+
+      // Floor Tag in bottom-left margin
+      const tags = { gf: 'LV 00 • 10\'0"', f1: 'LV 01 • 11\'6"', f2: 'LV 02 • 10\'6"' };
+      out += text(4.5, 49.6, tags[floorId] || '', p.textMuted, 5.1, 700, 'middle', true);
+
+      // Compass Rose
+      out += drawCompass(p);
+
+      return out;
+    }
+
+    // External Dog-Leg Staircase (Front-South Cantilever Bay: X 2.75..13.75, Y r4..46.5)
+    function drawExternalStair(p, floorId) {
+      const r4 = state.r4;
+      const x0 = 2.75, w = 11.0;
+      const y0 = r4 + 0.35, h = FRONT_EDGE - r4 - 0.7;
+      const midY = y0 + h / 2;
+      const landW = 2.6;
+      const runX0 = x0 + landW, runX1 = x0 + w - 0.25;
+      const treads = 8;
+      const dx = (runX1 - runX0) / treads;
+
+      let out = rect(x0, y0, w, h, p.openBg, p.wallInner, 0.8);
+      for (let i = 0; i <= treads; i++) {
+        const xx = runX0 + i * dx;
+        out += line(xx, y0 + 0.2, xx, midY - 0.12, p.stairStroke, 0.75);
+        out += line(xx, midY + 0.12, xx, y0 + h - 0.2, p.stairStroke, 0.75);
+      }
+      out += line(runX0, midY, runX1, midY, p.wallOuter, 1.3);
+
+      // Flow arrow (East/Front entry from Parking -> West landing -> Return East to 1F Balcony)
+      const upperY = y0 + h * 0.26;
+      const lowerY = y0 + h * 0.76;
+      out += `<path d="M ${sx(runX1 - 0.3)} ${sy(lowerY)} L ${sx(x0 + landW * 0.5)} ${sy(lowerY)} L ${sx(x0 + landW * 0.5)} ${sy(upperY)} L ${sx(runX1 - 0.2)} ${sy(upperY)}" fill="none" stroke="${p.stairArrow}" stroke-width="1.2" />`;
+      out += `<path d="M ${sx(runX1 - 0.75)} ${sy(upperY - 0.35)} L ${sx(runX1 - 0.2)} ${sy(upperY)} L ${sx(runX1 - 0.75)} ${sy(upperY + 0.35)}" fill="none" stroke="${p.stairArrow}" stroke-width="1.2" />`;
+
+      const lbl = floorId === 'gf' ? 'EXT. STAIR UP (TO 1F)' : 'EXT. STAIR DN (TO GF)';
+      out += badgePill(x0 + w / 2 + 0.7, midY, lbl, p.badgeBg, p.stairArrow, p.stairArrow, 7.6, 3.85);
+      return out;
+    }
+
+    // Internal Asymmetric 19R (11+8) U-Staircase (1F & 2F: X 19.35..25.25)
+    function drawInternalUStair(p, isUpper) {
+      const x0 = 19.35, w = 5.9;
+      const m = getUStairMetrics(state.r2);
+      const midX = x0 + w / 2;
+
+      let out = rect(x0, 2.75, w, m.hidingInnerY - 2.75, p.openBg, 'none');
+
+      if (state.showPlumbing) {
+        out += rect(x0, 2.75, w, m.hidingInnerY - 2.75, 'rgba(99, 102, 241, 0.14)', '#6366f1', 1.2, '3,2');
+      }
+
+      // Flight 1 (Left/South flight): 10 treads (11 risers)
+      for (let i = 0; i <= m.treadsF1; i++) {
+        const yy = m.rearLandY1 + i * m.stepD;
+        out += line(x0 + 0.22, yy, midX - 0.1, yy, p.stairStroke, 0.8);
+      }
+      // Flight 2 (Right/North flight): 7 treads (8 risers) — stops ~5'2" before hiding wall!
+      for (let i = 0; i <= m.treadsF2; i++) {
+        const yy = m.rearLandY1 + i * m.stepD;
+        out += line(midX + 0.1, yy, x0 + w - 0.18, yy, p.stairStroke, 0.8);
+      }
+
+      // 2F open high-ceiling arrival landing past Flight 2
+      if (isUpper) {
+        out += rect(midX + 0.1, m.flight2End, w / 2 - 0.28, m.hidingInnerY - m.flight2End, p.terraceBg, 'none');
+        out += text(midX + w * 0.25, m.flight2End + (m.hidingInnerY - m.flight2End) / 2, '2F LANDING', p.textMuted, 4.3, 700, 'middle', true);
+      }
+
+      // Stringer / center wall
+      out += line(midX, m.rearLandY1, midX, m.flight1End, p.wallOuter, 1.45);
+
+      // Clockwise path arrow
+      const lx = x0 + w * 0.25;
+      const rx = x0 + w * 0.75;
+      const arrowTurnY = 3.55;
+      out += `<path d="M ${sx(lx)} ${sy(m.flight1End + 0.55)} L ${sx(lx)} ${sy(arrowTurnY)} L ${sx(rx)} ${sy(arrowTurnY)} L ${sx(rx)} ${sy(m.flight2End + 0.45)}" fill="none" stroke="${p.stairArrow}" stroke-width="1.3" />`;
+      out += `<path d="M ${sx(rx - 0.36)} ${sy(m.flight2End - 0.1)} L ${sx(rx)} ${sy(m.flight2End + 0.45)} L ${sx(rx + 0.36)} ${sy(m.flight2End - 0.1)}" fill="none" stroke="${p.stairArrow}" stroke-width="1.3" />`;
+
+      out += text(lx, m.flight1End + 1.15, isUpper ? 'DN' : 'UP (S0)', p.stairArrow, 4.5, 700, 'middle', true);
+      out += text(midX, 3.12, isUpper ? '19R • 11+8' : '11R • 6\'8" TURN • 8R', p.textPrimary, 4.05, 700, 'middle', true);
+      if (isUpper) {
+        out += text(midX, m.rearLandY1 - 0.45, 'R11 (6\'8")', p.stairArrow, 4.1, 700, 'middle', true);
+      }
+      return out;
+    }
+
+    // Orange Curly Walking Path matching user's notebook sketch
+    function drawCurlyPath(m, p) {
+      const pts = [
+        [16.8, m.flight1End + 1.45],
+        [23.85, m.flight1End + 1.45],
+        [23.85, 4.05],
+        [19.05, 4.05]
+      ];
+      const strokeCol = state.blueprint ? '#fb923c' : '#ea580c';
+      let d = `M ${sx(pts[0][0])} ${sy(pts[0][1])}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const loops = Math.max(2, Math.round(len / 0.8));
+        const ux = dx / len, uy = dy / len;
+        const nx = -uy, ny = ux;
+        const seg = len / loops;
+        for (let k = 0; k < loops; k++) {
+          const t0x = x1 + ux * k * seg, t0y = y1 + uy * k * seg;
+          const t1x = x1 + ux * (k + 1) * seg, t1y = y1 + uy * (k + 1) * seg;
+          const amp = (k % 2 === 0 ? 1 : -1) * 0.22;
+          const cx = (t0x + t1x) / 2 + nx * amp;
+          const cy = (t0y + t1y) / 2 + ny * amp;
+          d += ` Q ${sx(cx)} ${sy(cy)} ${sx(t1x)} ${sy(t1y)}`;
+        }
+      }
+      const [ex, ey] = pts[3];
+      const pillBg = state.blueprint ? '#0f172a' : '#fff7ed';
+      const pillTxt = state.blueprint ? '#fed7aa' : '#9a3412';
+      let out = `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="1.3" stroke-linecap="round" opacity="0.95" />`;
+      out += `<path d="M ${sx(ex + 0.5)} ${sy(ey - 0.35)} L ${sx(ex)} ${sy(ey)} L ${sx(ex + 0.5)} ${sy(ey + 0.35)}" fill="none" stroke="${strokeCol}" stroke-width="1.3" />`;
+      out += badgePill(23.85, Math.min(m.flight2End + 1.1, m.flight1End - 0.6), '~11\'0" CLR', pillBg, strokeCol, pillTxt, 3.6, 3.6);
+      out += badgePill(23.85, (m.rearLandY1 + m.flight2End) / 2, '~8\'6" CLR', pillBg, strokeCol, pillTxt, 3.4, 3.6);
+      out += badgePill(22.25, m.rearLandY1 - 0.35, '6\'2" • NO BEAM', pillBg, strokeCol, pillTxt, 5.2, 3.5);
+      return out;
+    }
+
+    // Locked 12-Pillar Grid (A1–C4, Row 5 removed) + Cantilever Beams
+    function drawStructuralOverlay(p) {
+      const rows = [
+        { id: '1', y: 2.375 },
+        { id: '2', y: state.r2 },
+        { id: '3', y: state.r3 },
+        { id: '4', y: state.r4 }
+      ];
+      let out = '';
+
+      if (state.showGrid) {
+        // Dashed centerlines
+        COLS.forEach(c => {
+          out += line(c.x, 1.0, c.x, state.r4 + 1.1, p.gridLine, 0.75, '4,3');
+        });
+        rows.forEach(r => {
+          out += line(1.1, r.y, 26.9, r.y, p.gridLine, 0.75, '4,3');
+        });
+      }
+
+      if (state.showCantilever) {
+        // Dashed RCC Cantilever Beams from A4, B4, C4 -> FRONT_EDGE
+        COLS.forEach(c => {
+          out += line(c.x, state.r4, c.x, FRONT_EDGE, p.beamLine, 1.4, '4,2.5');
+        });
+        out += line(COLS[0].x, FRONT_EDGE, COLS[2].x, FRONT_EDGE, p.beamLine, 1.1, '4,2.5');
+        out += badgePill(14.0, FRONT_EDGE - 0.9, `CANT. ${fmtFt(FRONT_EDGE - state.r4)} (NO ROW 5)`, p.badgeBg, p.beamLine, p.beamLine, 9.2, 3.6);
+      }
+
+      if (state.showGrid) {
+        const pw = 0.85, ph = 1.25; // Exact 1.25 ft (15") Y-depth so C2 East face = r2 + 0.625
+        rows.forEach(r => {
+          COLS.forEach(c => {
+            const pid = c.id + r.id;
+            const activeCls = state.activePillar === pid ? 'pillar-active' : '';
+            const labelOffX = c.id === 'C' ? 1.55 : (c.id === 'A' ? -1.4 : 1.35);
+            const labelOffY = r.id === '1' ? -1.05 : -1.05;
+            out += `<g class="pillar-node ${activeCls}" data-pillar="${pid}" onmouseenter="highlightPillar('${pid}')" onmouseleave="clearPillar()" onclick="toggleLockPillar('${pid}')">
+              <rect class="pillar-ring" x="${sx(c.x - pw / 2 - 0.3)}" y="${sy(r.y - ph / 2 - 0.3)}" width="${sw(pw + 0.6)}" height="${sw(ph + 0.6)}" rx="2.5" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0" />
+              <rect class="pillar-rect" x="${sx(c.x - pw / 2)}" y="${sy(r.y - ph / 2)}" width="${sw(pw)}" height="${sw(ph)}" rx="1" fill="${p.pillarFill}" stroke="${p.pillarStroke}" stroke-width="0.9" />
+              ${text(c.x + labelOffX, r.y + labelOffY, pid, p.pillarText, 5.2, 700, 'middle', true)}
+            </g>`;
+          });
+        });
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // 6. GROUND FLOOR RENDERER (10'0" F2F)
+    // =========================================================================
+    function renderGroundFloor(p) {
+      const r2 = state.r2, r3 = state.r3, r4 = state.r4;
+      const tEnd = r2 + 4.5;
+      let out = drawBaseFrame(p, 'gf');
+
+      // Zone fills
+      out += rect(14.0, 2.0, 12.0, r2 - 2.0, p.openBg, 'none');                // Open Back Utility
+      out += rect(2.0, r2, 7.5, 4.5, p.wetBg, 'none');                         // GF Toilet
+      out += rect(14.0, r2, 12.0, FRONT_EDGE - r2, p.parkingBg, 'none');       // Column-Free Parking
+
+      // Plumbing Sync Overlay
+      if (state.showPlumbing) {
+        out += rect(2.2, r2 + 0.2, 7.1, 4.1, 'rgba(14,165,233,0.22)', '#0284c7', 1.25, '3,2');
+        out += rect(14.2, 2.75, 4.9, 8.2, 'rgba(14,165,233,0.18)', '#0284c7', 1.25, '3,2');
+        out += text(16.65, 6.4, '1F COMMON BATH', '#0369a1', 4.3, 700, 'middle', true);
+        out += text(16.65, 7.25, 'PLUMBING DROP', '#0369a1', 4.1, 600, 'middle', true);
+      }
+
+      // External Staircase to 1F
+      out += drawExternalStair(p, 'gf');
+
+      // Furniture & Fixtures
+      if (state.showFurniture) {
+        out += drawBed(2.9, 4.5, 6.2, 6.0, p, 'left');
+        out += rect(11.6, 2.8, 1.9, 4.8, p.furnFill, p.furnStroke, 0.8);
+        out += drawToiletFixtures(2.3, r2 + 0.2, 7.0, 4.1, p, 'horiz');
+        // Open Utility Washing Machine + Sink
+        out += rect(14.7, 3.0, 2.1, 2.1, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(15.75)}" cy="${sy(4.05)}" r="${sw(0.65)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.65" />`;
+        out += rect(21.5, 3.0, 2.8, 1.7, p.furnFill, p.furnStroke, 0.8);
+        // GF Living compact sofa
+        out += rect(3.0, tEnd + 1.4, 2.0, 5.2, p.furnFill, p.furnStroke, 0.8);
+        out += rect(5.8, tEnd + 2.5, 1.8, 3.0, p.floorBg, p.furnStroke, 0.7);
+        // GF Kitchen counter (SE)
+        out += rect(2.6, r3 + 0.6, 1.8, r4 - r3 - 1.2, p.furnFill, p.furnStroke, 0.8);
+        out += rect(2.6, r4 - 2.3, 7.6, 1.8, p.furnFill, p.furnStroke, 0.8);
+        // Column-Free Car Parking footprint
+        out += drawCar(20.0, r3 + 7.2, p);
+      }
+
+      // Outer Walls (9")
+      out += wall(2.375, 2.375, 25.625, 2.375, 0.75, p.wallOuter); // West Rear
+      out += wall(2.375, 2.375, 2.375, FRONT_EDGE, 0.75, p.wallOuter); // South Left
+      out += wall(25.625, 2.375, 25.625, r2, 0.75, p.wallOuter);   // North wall along Utility
+      out += line(25.625, r2, 25.625, FRONT_EDGE, p.wallInner, 1.5, '6,3'); // Open parking compound line
+      out += line(14.0, FRONT_EDGE, 25.625, FRONT_EDGE, p.wallAccent, 2.0, '8,4'); // Open Front Gate Entry
+
+      // Interior Walls
+      out += wall(14.0, 2.375, 14.0, r2, 0.5, p.wallInner);   // Bed / Utility separation
+      out += wall(14.0, r2, 19.5, r2, 0.5, p.wallInner);      // Utility rear partition (gate gap 19.5..22.8)
+      out += wall(22.8, r2, 25.625, r2, 0.5, p.wallInner);
+      out += wall(2.375, r2, 10.6, r2, 0.45, p.wallInner);    // Bed bottom wall (door 10.6..13.5)
+      // Stacked Toilet (7'0" × 4'6")
+      out += wall(2.375, tEnd, 9.5, tEnd, 0.45, p.wallInner);
+      out += wall(9.5, r2, 9.5, r2 + 1.1, 0.45, p.wallInner);
+      out += wall(9.5, tEnd - 1.1, 9.5, tEnd, 0.45, p.wallInner);
+      // Spine wall separating GF Living/Kitchen from Parking (Main Entry gap at r2+5.6..r2+8.8)
+      out += wall(14.0, r2, 14.0, r2 + 5.6, 0.55, p.wallOuter);
+      out += wall(14.0, r2 + 8.8, 14.0, r4, 0.55, p.wallOuter);
+      // Open Kitchen pass-through header
+      out += line(2.75, r3, 10.4, r3, p.dimLine, 0.9, '3,3');
+      // Compact Pooja (3'0" × 5'0") tucked inside B3 corner
+      const poojaBot = Math.min(r3 + 5.0, r4 - 0.8);
+      out += wall(10.6, r3, 14.0, r3, 0.45, p.wallInner);
+      out += wall(10.6, r3, 10.6, poojaBot, 0.45, p.wallInner);
+      out += wall(10.6, poojaBot, 11.4, poojaBot, 0.45, p.wallInner);
+      out += wall(13.3, poojaBot, 14.0, poojaBot, 0.45, p.wallInner);
+
+      // Windows
+      out += winSym(5.5, 2.375, 10.5, 2.375, p);
+      out += winSym(2.375, 6.2, 2.375, 10.2, p);
+      out += winSym(2.375, r2 + 1.3, 2.375, r2 + 3.2, p);
+      out += winSym(2.375, tEnd + 2.0, 2.375, r3 - 1.5, p);
+      out += winSym(2.375, r3 + 2.4, 2.375, r4 - 1.8, p);
+      out += winSym(17.5, 2.375, 22.0, 2.375, p);
+
+      // Doors
+      out += doorArc(13.5, r2 - 0.225, 2.85, 180, 270, p);           // GF Bed door
+      out += doorArc(9.5, r2 + 1.1, 2.2, 90, 0, p);                  // GF Toilet door (opens East into Living)
+      out += doorArc(14.0, r2 + 8.8, 3.1, 270, 180, p);              // GF Main Entry from Parking
+      out += doorArc(19.5, r2, 3.0, 0, 270, p);                      // Open Utility access door
+      out += doorArc(11.4, poojaBot, 1.8, 0, 270, p);                // GF Pooja door
+
+      // Room Labels
+      const bedD = r2 - 2.75;
+      const livD = r3 - tEnd;
+      const kitD = r4 - r3;
+      const parkD = FRONT_EDGE - r2;
+
+      out += roomLabel(8.1, 2.6 + bedD / 2, 'GF BEDROOM', `11'0"×${fmtFt(bedD)}`, p);
+      out += roomLabel(20.0, 2.6 + bedD / 2, 'OPEN BACK UTILITY', `11'0"×${fmtFt(bedD)}`, p, 'Drain / Wash Shaft');
+      out += roomLabel(5.9, r2 + 2.25, 'GF TOILET', '7\'0"×4\'6"', p);
+      out += roomLabel(8.5, tEnd + livD / 2, 'GF LIVING', `11'0"×${fmtFt(livD)}`, p);
+      out += roomLabel(6.5, r3 + kitD / 2, 'OPEN KITCHEN', `7'10"×${fmtFt(kitD)}`, p);
+      out += roomLabel(12.3, r3 + (poojaBot - r3) / 2, 'POOJA', '3\'0"×5\'0"', p);
+      out += roomLabel(20.0, r2 + 6.5, 'OPEN PARKING', `11'6"×${fmtFt(parkD)}`, p, '100% Column-Free');
+      out += text(20.0, FRONT_EDGE + 0.9, 'MAIN GATE ENTRY', p.wallAccent, 4.9, 700, 'middle', true);
+
+      out += drawStructuralOverlay(p);
+      return `<svg id="svg-gf" class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    // =========================================================================
+    // 7. FIRST FLOOR RENDERER (DUPLEX LOWER • 11'6" F2F • HERO PLAN)
+    // =========================================================================
+    function renderFirstFloor(p) {
+      const r2 = state.r2, r3 = state.r3, r4 = state.r4;
+      const m = getUStairMetrics(r2);
+      const bathX1 = 19.35;                        // Stair partition wall centerline
+      const bathBot = Math.min(r2 - 5.0, 10.95);   // ~4'10"×8'0" WNW Common Bath + open Stair Lobby below
+      const tEnd = r2 + 4.5;                       // South Bath (7'0"×4'6" Master Attached)
+
+      let out = drawBaseFrame(p, 'f1');
+
+      // Zone fills
+      out += rect(14.0, 2.0, bathX1 - 14.0, bathBot - 2.0, p.wetBg, 'none');                  // WNW Common Bath
+      out += rect(2.0, r2, 7.5, 4.5, p.wetBg, 'none');                                        // Master Att. Bath
+      out += rect(14.0, bathBot, bathX1 - 14.0, m.hidingInnerY - bathBot, p.openBg, 'none');  // Stair Lobby
+      out += rect(14.0, r4, 12.0, FRONT_EDGE - r4, p.terraceBg, 'none');                      // Front Balcony
+
+      // Plumbing Sync Overlay
+      if (state.showPlumbing) {
+        out += rect(14.25, 2.75, bathX1 - 14.5, bathBot - 2.95, 'rgba(14,165,233,0.24)', '#0284c7', 1.25, '3,2');
+        out += rect(2.2, r2 + 0.2, 7.1, 4.1, 'rgba(14,165,233,0.24)', '#0284c7', 1.25, '3,2');
+      }
+
+      // Staircases
+      out += drawExternalStair(p, 'f1');
+      out += drawInternalUStair(p, false);
+
+      // Furniture & Fixtures
+      if (state.showFurniture) {
+        out += drawBed(2.9, 4.6, 6.4, 6.2, p, 'left');
+        out += rect(11.6, 2.8, 1.9, 5.1, p.furnFill, p.furnStroke, 0.8);
+        // WNW Common Bath (Basin at entry, Vastu WC facing North, Shower at East end)
+        out += drawToiletFixtures(14.25, 2.75, bathX1 - 14.7, bathBot - 2.95, p, 'wnw-common');
+        // Master Attached Bath
+        out += drawToiletFixtures(2.3, r2 + 0.2, 7.0, 4.1, p, 'horiz');
+        // Guest Handwash Vanity on newly CLOSED Dining-side wall!
+        out += rect(9.75, r2 + 0.65, 1.35, 3.25, p.furnFill, p.furnStroke, 0.85);
+        out += `<ellipse cx="${sx(10.42)}" cy="${sy(r2 + 2.28)}" rx="${sw(0.4)}" ry="${sw(0.54)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+        out += text(10.42, tEnd - 0.15, 'BASIN', p.textMuted, 3.7, 700, 'middle', true);
+        // Open Dining Table (6-Seater)
+        out += drawDining(8.1, tEnd + (r3 - tEnd) / 2, p);
+        // Living Hall Sofa backing Flush C2 Hiding Wall
+        out += drawSofaSet(18.0, m.hidingEastY + 0.85, p);
+        // TV Unit on North exterior wall
+        out += rect(24.3, r2 + 7.2, 0.9, 7.4, p.furnFill, p.furnStroke, 0.85);
+        out += text(23.5, r2 + 10.9, 'TV UNIT', p.textMuted, 4.8, 600, 'middle', true, 90);
+        // Enlarged Kitchen L-counter (SE Agni corner)
+        out += rect(2.6, r3 + 0.6, 1.9, r4 - r3 - 1.2, p.furnFill, p.furnStroke, 0.85);
+        out += rect(2.6, r4 - 2.35, 10.8, 1.85, p.furnFill, p.furnStroke, 0.85);
+        out += rect(9.4, r4 - 2.05, 2.3, 1.25, p.floorBg, p.furnStroke, 0.8);
+        // Balcony Chairs
+        out += rect(15.6, r4 + 2.2, 2.1, 2.1, p.furnFill, p.furnStroke, 0.8);
+        out += rect(22.3, r4 + 2.2, 2.1, 2.1, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(20.0)}" cy="${sy(r4 + 3.25)}" r="${sw(0.9)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.8" />`;
+      }
+
+      // Outer Structural Walls (9")
+      out += wall(2.375, 2.375, 25.625, 2.375, 0.75, p.wallOuter);
+      out += wall(2.375, 2.375, 2.375, FRONT_EDGE, 0.75, p.wallOuter);
+      out += wall(25.625, 2.375, 25.625, r4, 0.75, p.wallOuter);
+      out += wall(2.375, FRONT_EDGE, 14.0, FRONT_EDGE, 0.75, p.wallOuter);
+      // Balcony Railing
+      out += line(14.0, FRONT_EDGE, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
+      out += line(25.625, r4, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
+
+      // Front Main Wall (Row 4) with Main Door gap (X: 20.6..24.0)
+      out += wall(2.375, r4, 20.6, r4, 0.65, p.wallOuter);
+      out += wall(24.0, r4, 25.625, r4, 0.65, p.wallOuter);
+
+      // Interior Partitions
+      // Solid Line B wall between Master Bed & WNW Common Bath (ZERO Master Bed door!)
+      out += wall(14.0, 2.375, 14.0, r2, 0.5, p.wallInner);
+      // Solid bottom wall of WNW Common Bath (ZERO Stair Lobby door!)
+      out += wall(14.0, bathBot, bathX1, bathBot, 0.45, p.wallInner);
+      // Stair partition wall with 2'2" UNDER-LANDING DOOR gap at Y: 2.95..5.15
+      out += wall(bathX1, 2.375, bathX1, 2.95, 0.45, p.wallInner);
+      out += wall(bathX1, 5.15, bathX1, m.flight1End, 0.45, p.wallInner);
+
+      // Master Bed Row 2 wall (Att. Bath door gap 6.75..8.95; Bed door gap 10.6..13.5)
+      out += wall(2.375, r2, 6.75, r2, 0.45, p.wallInner);
+      out += wall(8.95, r2, 10.6, r2, 0.45, p.wallInner);
+
+      // SOLID 6" STAIR HIDING WALL pushed FLUSH w/ Pillar C2 East face (yields 13'4.5" clear!)
+      out += wall(17.5, m.hidingCenterY, 25.625, m.hidingCenterY, 0.5, p.wallOuter);
+      out += text(21.5, m.hidingEastY + 0.42, 'HIDING WALL (FLUSH C2)', p.wallAccent, 4.1, 700, 'middle', true);
+
+      // Master Att. Bath walls (Dining-side X=9.5 wall 100% CLOSED!)
+      out += wall(2.375, tEnd, 9.5, tEnd, 0.45, p.wallInner);
+      out += wall(9.5, r2, 9.5, tEnd, 0.45, p.wallInner);
+
+      // Kitchen / Pooja Spine Wall (starts cleanly at Pillar B3)
+      out += wall(14.0, r3, 14.0, r4, 0.55, p.wallInner);
+      out += line(2.75, r3, 13.7, r3, p.dimLine, 0.9, '3,3');
+
+      // Pooja Room (3'0" × 5'2") tucked cleanly against B3
+      const poojaBot = Math.min(r3 + 5.5, r4 - 0.6);
+      out += wall(14.0, r3, 17.4, r3, 0.45, p.wallInner);
+      out += wall(17.4, r3, 17.4, r3 + 1.2, 0.45, p.wallInner);
+      out += wall(17.4, poojaBot - 1.2, 17.4, poojaBot, 0.45, p.wallInner);
+      out += wall(14.0, poojaBot, 17.4, poojaBot, 0.45, p.wallInner);
+
+      // Windows
+      out += winSym(5.5, 2.375, 10.5, 2.375, p);
+      out += winSym(15.8, 2.375, 17.9, 2.375, p);           // WNW Common Bath West Vent
+      out += winSym(2.375, 6.0, 2.375, 10.2, p);
+      out += winSym(2.375, r2 + 1.3, 2.375, r2 + 3.2, p);   // Att. Bath South Vent
+      out += winSym(2.375, tEnd + 2.0, 2.375, r3 - 1.5, p);
+      out += winSym(2.375, r3 + 2.5, 2.375, r4 - 2.0, p);
+      out += winSym(25.625, r2 + 2.5, 25.625, r2 + 6.5, p);
+      out += winSym(25.625, r3 + 2.0, 25.625, r3 + 6.0, p);
+
+      // Doors (strict shortest-arc geometry)
+      out += doorArc(13.5, r2 - 0.225, 2.85, 180, 270, p);       // Master Bed door (opens inside)
+      out += doorArc(8.95, r2 - 0.225, 2.15, 180, 270, p);       // Master Att. Bath door (opens inside Master Bed!)
+      out += doorArc(19.125, 2.95, 2.15, 90, 180, p);            // WNW Common Bath under-landing door (2'2"!)
+      out += doorArc(17.4, r3 + 1.2, 1.5, 90, 180, p);           // Pooja leaf 1 (inward)
+      out += doorArc(17.4, poojaBot - 1.2, 1.5, 180, 270, p);    // Pooja leaf 2 (inward)
+      out += doorArc(24.0, r4 - 0.325, 3.35, 180, 270, p);       // Main Door (East entry into Living)
+
+      // Curly Walking Path Under Flight 2 -> Under Landing -> Bath Door
+      if (state.showCurlyPath) {
+        out += drawCurlyPath(m, p);
+      }
+
+      // 1F Privacy Sightline Check
+      if (state.showSightline) {
+        const mdX = 22.3, mdY = r4;
+        out += `<polygon points="${sx(mdX)},${sy(mdY)} ${sx(17.5)},${sy(m.hidingEastY)} ${sx(25.2)},${sy(m.hidingEastY)}" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2" />`;
+        out += line(mdX, mdY, 21.5, m.hidingEastY, '#10b981', 1.2, '4,2');
+        out += badgePill(21.4, m.hidingEastY - 1.15, '✓ STAIR & BATH HIDDEN', '#ecfdf5', '#10b981', '#047857', 6.8, 3.7);
+        out += line(mdX, mdY, 9.75, r2 + 2.3, '#10b981', 1.2, '4,2');
+        out += badgePill(12.2, tEnd - 0.3, '✓ CLOSED WALL + BASIN', '#ecfdf5', '#10b981', '#047857', 6.9, 3.7);
+        out += line(8.1, tEnd + 3.0, 19.35, 13.0, '#10b981', 0.95, '3,2');
+      }
+
+      // Dynamic Room Labels
+      const bedD = r2 - 2.75;
+      const wnwW = bathX1 - 14.475;
+      const wnwD = bathBot - 2.75;
+      const dinD = r3 - tEnd;
+      const kitD = r4 - r3;
+      const hallD = r4 - m.hidingEastY;
+      const balD = FRONT_EDGE - r4;
+
+      out += roomLabel(8.1, 2.55 + bedD / 2, 'MASTER BEDROOM', `11'0"×${fmtFt(bedD)}`, p, 'Only Bedroom on 1F');
+      out += roomLabel(16.75, 7.65, 'COMMON BATH', `${fmtFt(wnwW)}×${fmtFt(wnwD)}`, p, 'Under-Landing Door');
+      out += text(16.65, bathBot + (m.hidingInnerY - bathBot) / 2 - 0.55, 'STAIR LOBBY', p.textMuted, 4.9, 700, 'middle', true);
+      out += text(16.65, bathBot + (m.hidingInnerY - bathBot) / 2 + 0.45, `4'10"×${fmtFt(m.hidingInnerY - bathBot)}`, p.textSub, 4.4, 600, 'middle', true);
+      out += roomLabel(5.9, r2 + 2.25, 'MASTER ATT. BATH', '7\'0"×4\'6"', p);
+      out += roomLabel(8.1, tEnd + dinD / 2 + 0.35, 'OPEN DINING', `11'0"×${fmtFt(dinD)}`, p);
+      out += roomLabel(8.1, r3 + kitD / 2, 'ENLARGED KITCHEN', `11'0"×${fmtFt(kitD)}`, p, 'SE Agni Stove');
+      out += roomLabel(15.7, r3 + (poojaBot - r3) / 2, 'POOJA', '3\'0"×5\'2"', p);
+      out += roomLabel(20.4, m.hidingEastY + hallD * 0.56, 'LIVING HALL', `11'0"×${fmtFt(hallD)}`, p, '100% Column-Free');
+      out += roomLabel(20.0, r4 + balD / 2, 'FRONT BALCONY', `11'6"×${fmtFt(balD)}`, p);
+      out += text(22.3, r4 + 0.9, 'MAIN DOOR', p.wallAccent, 4.9, 700, 'middle', true);
+
+      out += drawStructuralOverlay(p);
+      return `<svg id="svg-f1" class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    // =========================================================================
+    // 8. SECOND FLOOR RENDERER (DUPLEX UPPER • 10'6" F2F)
+    // =========================================================================
+    function renderSecondFloor(p) {
+      const r2 = state.r2, r3 = state.r3, r4 = state.r4;
+      const m = getUStairMetrics(r2);
+      const t1End = r2 + 4.5;                      // Stacked Att. Bath (serves Bed 1)
+      const t2End = t1End + 4.0;                   // Stacked Common Bath (7'0"×4'0", zero NW toilet!)
+      const loungeEndY = Math.min(r3 + 4.8, r4 - 5.2); // Family Lounge ends cleanly to yield Front Terrace
+
+      let out = drawBaseFrame(p, 'f2');
+
+      // Zone fills
+      out += rect(14.0, 2.0, 5.35, 8.95, p.openBg, 'none');                         // Clean NW Study / Upper Foyer
+      out += rect(2.0, r2, 7.5, 8.5, p.wetBg, 'none');                              // Stacked South Baths
+      out += rect(14.0, loungeEndY, 12.0, FRONT_EDGE - loungeEndY, p.terraceBg, 'none'); // Front Terrace
+      out += rect(2.0, r4, 12.0, FRONT_EDGE - r4, p.terraceBg, 'none');             // South Front Sit-Out Balcony
+
+      // Plumbing Sync Overlay
+      if (state.showPlumbing) {
+        out += rect(2.2, r2 + 0.2, 7.1, 8.1, 'rgba(14,165,233,0.24)', '#0284c7', 1.25, '3,2');
+        out += rect(14.25, 2.75, 4.9, 8.2, 'rgba(14,165,233,0.12)', '#0284c7', 1.1, '3,2');
+        out += text(16.65, 5.2, 'SHAFT BELOW', '#0369a1', 3.9, 600, 'middle', true);
+      }
+
+      // Internal U-Stair (matches 1F 19R 11+8 exact coordinates!)
+      out += drawInternalUStair(p, true);
+
+      // Furniture
+      if (state.showFurniture) {
+        out += drawBed(2.9, 4.6, 6.4, 6.2, p, 'left');
+        out += rect(11.6, 2.8, 1.9, 5.1, p.furnFill, p.furnStroke, 0.8);
+        // Clean NW Study Desk
+        out += rect(14.4, 3.0, 1.6, 4.2, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(16.75)}" cy="${sy(5.1)}" r="${sw(0.65)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.7" />`;
+        // Stacked Baths fixtures
+        out += drawToiletFixtures(2.3, r2 + 0.2, 7.0, 4.1, p, 'horiz');
+        out += drawToiletFixtures(2.3, t1End + 0.2, 7.0, 3.6, p, 'horiz');
+        // Bedroom 2 Bed + Wardrobe
+        out += drawBed(2.9, t2End + 2.4, 6.3, 6.0, p, 'left');
+        out += rect(11.6, r4 - 5.2, 1.9, 4.4, p.furnFill, p.furnStroke, 0.8);
+        // Family Lounge L-sofa + TV
+        out += rect(16.4, r2 + 3.8, 2.0, 7.0, p.furnFill, p.furnStroke, 0.85);
+        out += rect(18.4, r2 + 3.8, 4.2, 1.9, p.furnFill, p.furnStroke, 0.85);
+        out += rect(24.3, r2 + 6.8, 0.9, 6.5, p.furnFill, p.furnStroke, 0.85);
+        // Terrace outdoor seating
+        out += rect(16.2, loungeEndY + 3.2, 2.2, 2.2, p.furnFill, p.furnStroke, 0.8);
+        out += rect(22.2, loungeEndY + 3.2, 2.2, 2.2, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(20.0)}" cy="${sy(loungeEndY + 4.3)}" r="${sw(0.95)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.8" />`;
+      }
+
+      // Outer Walls (9")
+      out += wall(2.375, 2.375, 25.625, 2.375, 0.75, p.wallOuter);
+      out += wall(2.375, 2.375, 2.375, r4, 0.75, p.wallOuter);
+      out += wall(25.625, 2.375, 25.625, loungeEndY, 0.75, p.wallOuter);
+      // Terrace & South Balcony Railings
+      out += line(2.375, r4, 2.375, FRONT_EDGE, p.wallAccent, 2.1);
+      out += line(2.375, FRONT_EDGE, 25.625, FRONT_EDGE, p.wallAccent, 2.1);
+      out += line(25.625, loungeEndY, 25.625, FRONT_EDGE, p.wallAccent, 2.1);
+
+      // Bedroom 2 Front Wall (Row 4) with balcony door (X: 9.8..12.6)
+      out += wall(2.375, r4, 9.8, r4, 0.65, p.wallOuter);
+      out += wall(12.6, r4, 14.0, r4, 0.65, p.wallOuter);
+
+      // Family Lounge -> Front Terrace wall with sliding glass door (X: 16.5..23.2)
+      out += wall(14.0, loungeEndY, 16.5, loungeEndY, 0.6, p.wallOuter);
+      out += wall(23.2, loungeEndY, 25.625, loungeEndY, 0.6, p.wallOuter);
+      out += winSym(16.5, loungeEndY, 23.2, loungeEndY, p);
+
+      // Stair parapet wall matching 1F partition (stops at Flight 1 Step 0)
+      out += wall(19.35, 2.375, 19.35, m.flight1End, 0.4, p.wallInner);
+
+      // Bedroom 1 bottom wall (Att. Bath door 6.75..8.95; Bed 1 door 10.6..13.5)
+      out += wall(2.375, r2, 6.75, r2, 0.45, p.wallInner);
+      out += wall(8.95, r2, 10.6, r2, 0.45, p.wallInner);
+
+      // Stacked South Baths (7'0"×4'6" Att + 7'0"×4'0" Common)
+      out += wall(2.375, t1End, 9.5, t1End, 0.45, p.wallInner);
+      out += wall(2.375, t2End, 9.5, t2End, 0.45, p.wallInner);
+      out += wall(9.5, r2, 9.5, t1End + 0.9, 0.45, p.wallInner);
+      out += wall(9.5, t2End - 0.9, 9.5, t2End, 0.45, p.wallInner);
+
+      // Bedroom 2 East Spine Wall (B3 sits flush inside wall — zero orphan!)
+      out += wall(14.0, t2End, 14.0, r4 - 4.0, 0.5, p.wallInner);
+      out += wall(14.0, r4 - 1.2, 14.0, r4, 0.5, p.wallInner);
+      out += wall(9.5, t2End, 14.0, t2End, 0.45, p.wallInner);
+
+      // Windows
+      out += winSym(5.5, 2.375, 10.5, 2.375, p);
+      out += winSym(15.5, 2.375, 18.0, 2.375, p);          // NW Study West window
+      out += winSym(2.375, 6.0, 2.375, 10.2, p);
+      out += winSym(2.375, r2 + 1.3, 2.375, r2 + 3.2, p);
+      out += winSym(2.375, t1End + 1.1, 2.375, t2End - 1.0, p);
+      out += winSym(2.375, t2End + 3.5, 2.375, r4 - 3.5, p);
+      out += winSym(25.625, r2 + 4.5, 25.625, r2 + 9.0, p);
+
+      // Doors
+      out += doorArc(13.5, r2 - 0.225, 2.85, 180, 270, p);      // Bed 1 door
+      out += doorArc(8.95, r2 - 0.225, 2.15, 180, 270, p);      // Bed 1 Att. Bath door
+      out += doorArc(9.5, t1End + 0.9, 2.15, 90, 0, p);         // Common Bath door (opens East into passage)
+      out += doorArc(14.0, r4 - 1.2, 2.75, 270, 180, p);        // Bed 2 door
+      out += doorArc(12.6, r4 - 0.325, 2.7, 180, 270, p);       // Bed 2 Balcony door
+
+      // Labels
+      const bed1D = r2 - 2.75;
+      const bed2D = r4 - t2End;
+      const loungeD = loungeEndY - r2;
+      const terD = FRONT_EDGE - loungeEndY;
+
+      out += roomLabel(8.1, 2.55 + bed1D / 2, 'BEDROOM 1', `11'0"×${fmtFt(bed1D)}`, p, 'AC Ready');
+      out += roomLabel(16.65, 8.2, 'NW STUDY / FOYER', '4\'10"×8\'2"', p, 'No NW Toilet');
+      out += roomLabel(5.9, r2 + 2.25, 'ATT. BATH 1', '7\'0"×4\'6"', p);
+      out += roomLabel(5.9, t1End + 2.0, 'COMMON BATH', '7\'0"×4\'0"', p);
+      out += roomLabel(8.1, t2End + bed2D * 0.45, 'BEDROOM 2', `11'0"×${fmtFt(bed2D)}`, p, 'B3 Flush in Wall');
+      out += roomLabel(20.0, r2 + loungeD * 0.62, 'FAMILY LOUNGE', `11'0"×${fmtFt(loungeD)}`, p);
+      out += roomLabel(20.0, loungeEndY + terD / 2, 'FRONT TERRACE', `11'6"×${fmtFt(terD)}`, p, 'Open Sky Sit-Out');
+      out += roomLabel(8.1, r4 + (FRONT_EDGE - r4) / 2, 'SOUTH BALCONY', `11'0"×${fmtFt(FRONT_EDGE - r4)}`, p);
+
+      out += drawStructuralOverlay(p);
+      return `<svg id="svg-f2" class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    // =========================================================================
+    // 9. LIVE SIDE CUTAWAY: SECTION A-A (PROVES 6'2" HEADROOM @ ROW 2 = 16'0")
+    // =========================================================================
+    function renderStairSection(p) {
+      const m = getUStairMetrics(state.r2);
+      const SW = 860, SH = 300;
+      const sx2 = y => +(72 + (y - 1.5) * 41).toFixed(2);   // Y: 1.5 -> 19.5 ft maps cleanly
+      const sz = z => +(244 - z * 16.5).toFixed(2);        // Z: 0 -> 12.5 ft
+
+      const xWestOut = sx2(2.0), xWestIn = sx2(2.75);
+      const xLandEnd = sx2(m.rearLandY1);
+      const xF1End = sx2(m.flight1End);
+      const xF2End = sx2(m.flight2End);
+      const xHideIn = sx2(m.hidingInnerY);
+      const xHideOut = sx2(m.hidingEastY);
+
+      const z0 = sz(0), z11_5 = sz(m.f2fFt), zSlabBot = sz(m.f2fFt - 0.5);
+      const zLandTop = sz(m.landingTopFt), zLandBot = sz(m.landingClrFt);
+      const doorTop = sz(Math.min(6.0, m.landingClrFt - 0.12));
+
+      const bathWallColor = state.blueprint ? '#0d314d' : '#e0f2fe';
+      const walkBg = state.blueprint ? 'rgba(251,146,60,0.12)' : 'rgba(234,88,12,0.08)';
+      const orange = state.blueprint ? '#fb923c' : '#ea580c';
+      const okCol = m.treadIn < 9.2 || m.frontLobbyClear < 2.5 ? '#d97706' : '#059669';
+
+      let s = `<rect x="0" y="0" width="${SW}" height="${SH}" fill="${p.canvasBg}" />`;
+
+      // Elevation reference gridlines
+      [0, 6.16, 6.66, 11.5].forEach(lvl => {
+        s += `<line x1="56" y1="${sz(lvl)}" x2="825" y2="${sz(lvl)}" stroke="${p.gridLine}" stroke-width="0.7" stroke-dasharray="4,3" />`;
+      });
+      s += `<text x="50" y="${z0}" fill="${p.dimText}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="end" dominant-baseline="middle">0'0"</text>`;
+      s += `<text x="50" y="${zLandBot + 4}" fill="${okCol}" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="end" dominant-baseline="middle">~6'2"</text>`;
+      s += `<text x="50" y="${zLandTop - 5}" fill="${p.dimText}" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="end" dominant-baseline="middle">6'8"</text>`;
+      s += `<text x="50" y="${z11_5}" fill="${p.dimText}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="end" dominant-baseline="middle">11'6"</text>`;
+
+      // Highlight under-stair walkable path zone (beneath landing + Flight 2)
+      s += `<polygon points="${xWestIn},${z0} ${xHideIn},${z0} ${xHideIn},${zSlabBot} ${xF2End},${zSlabBot} ${xLandEnd},${zLandBot} ${xWestIn},${zLandBot}" fill="${walkBg}" />`;
+
+      // Flight 1 background dashed steps (11 risers behind Flight 2)
+      let f1Pts = `${xF1End},${z0}`;
+      for (let i = 1; i <= 11; i++) {
+        const zRise = (i * m.riserIn) / 12;
+        const yStep = m.flight1End - (i - 1) * m.stepD;
+        f1Pts += ` ${sx2(yStep)},${sz(zRise)}`;
+        if (i <= 10) f1Pts += ` ${sx2(yStep - m.stepD)},${sz(zRise)}`;
+      }
+      s += `<polyline points="${f1Pts}" fill="none" stroke="${p.stairStroke}" stroke-width="1.35" stroke-dasharray="4,3" opacity="0.65" />`;
+      s += `<text x="${(xLandEnd + xF1End) / 2 + 12}" y="${sz(2.0)}" fill="${p.textMuted}" font-size="9.5" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Flight 1 (11R behind) • 10 × ${m.treadIn}"</text>`;
+
+      // Flight 2 foreground RCC waist slab (8 risers: 6'8" -> 11'6")
+      let f2Poly = `${xLandEnd},${zLandBot} ${xF2End},${zSlabBot} ${xF2End},${z11_5}`;
+      for (let i = 7; i >= 0; i--) {
+        const zRise = m.landingTopFt + ((i + 1) * m.riserIn) / 12;
+        const yStep = m.rearLandY1 + i * m.stepD;
+        f2Poly += ` ${sx2(yStep)},${sz(zRise)}`;
+        if (i > 0) f2Poly += ` ${sx2(yStep)},${sz(zRise - m.riserIn / 12)}`;
+      }
+      f2Poly += ` ${xLandEnd},${zLandTop}`;
+      s += `<polygon points="${f2Poly}" fill="${p.sectionConcrete}" stroke="${p.sectionStroke}" stroke-width="1.5" />`;
+
+      // Flat "Turn Here" Rear Landing Slab (6" thick, NO DROPPED BEAM!)
+      s += `<rect x="${xWestIn}" y="${zLandTop}" width="${xLandEnd - xWestIn}" height="${zLandBot - zLandTop}" fill="${p.sectionConcrete}" stroke="${p.sectionStroke}" stroke-width="1.5" />`;
+      s += `<text x="${(xWestIn + xLandEnd) / 2}" y="${zLandTop - 10}" fill="${orange}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">"TURN HERE" • 2'8"</text>`;
+      s += `<text x="${(xWestIn + xLandEnd) / 2}" y="${zLandTop - 21}" fill="${p.textSub}" font-size="8.2" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">FLUSH BAND • NO DROP BEAM</text>`;
+
+      // Under-landing 2'2" x 6'0" Bath Door highlighted in green/teal!
+      const doorX = sx2(2.95), doorW = sx2(5.15) - doorX;
+      s += `<rect x="${doorX}" y="${doorTop}" width="${doorW}" height="${z0 - doorTop}" fill="${bathWallColor}" stroke="#0284c7" stroke-width="2" />`;
+      s += `<text x="${doorX + doorW / 2}" y="${doorTop + 26}" fill="#0369a1" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" text-anchor="middle">COMMON</text>`;
+      s += `<text x="${doorX + doorW / 2}" y="${doorTop + 38}" fill="#0369a1" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" text-anchor="middle">BATH</text>`;
+      s += `<text x="${doorX + doorW / 2}" y="${doorTop + 51}" fill="#0369a1" font-size="8.5" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle">2'2"×6'0"</text>`;
+      s += `<circle cx="${doorX + 10}" cy="${doorTop + (z0 - doorTop) * 0.56}" r="2.8" fill="#0369a1" />`;
+
+      // 5'10" Human Silhouette walking comfortably right beside the door / under landing!
+      const hx = sx2(6.05);
+      const hHead = sz(5.6), hTop = sz(5.85);
+      s += `<g opacity="0.88">
+        <circle cx="${hx}" cy="${hHead}" r="6.5" fill="${orange}" />
+        <line x1="${hx}" y1="${hHead + 7}" x2="${hx}" y2="${sz(2.8)}" stroke="${orange}" stroke-width="6" stroke-linecap="round" />
+        <line x1="${hx}" y1="${sz(2.9)}" x2="${hx - 6}" y2="${z0 - 1}" stroke="${orange}" stroke-width="4" stroke-linecap="round" />
+        <line x1="${hx}" y1="${sz(2.9)}" x2="${hx + 6}" y2="${z0 - 1}" stroke="${orange}" stroke-width="4" stroke-linecap="round" />
+        <text x="${hx}" y="${hTop - 10}" fill="${orange}" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">5'10"</text>
+      </g>`;
+
+      // Structural RCC Floor & Roof Slabs + Exterior West Wall + Flush C2 Hiding Wall
+      s += `<rect x="${xWestOut}" y="${z0}" width="${xHideOut - xWestOut + 46}" height="14" fill="${p.sectionConcrete}" stroke="${p.sectionStroke}" stroke-width="1.5" />`;
+      s += `<rect x="${xWestOut}" y="${z11_5}" width="${xHideOut - xWestOut + 46}" height="${zSlabBot - z11_5}" fill="${p.sectionConcrete}" stroke="${p.sectionStroke}" stroke-width="1.5" />`;
+      s += `<rect x="${xWestOut}" y="${z11_5}" width="${xWestIn - xWestOut}" height="${z0 - z11_5}" fill="${p.sectionConcrete}" stroke="${p.sectionStroke}" stroke-width="1.5" />`;
+      // Flush C2 Hiding Wall
+      s += `<rect x="${xHideIn}" y="${sz(9.8)}" width="${xHideOut - xHideIn}" height="${z0 - sz(9.8)}" fill="${p.wallAccent}" stroke="${p.sectionStroke}" stroke-width="1.2" />`;
+      s += `<text x="${(xHideIn + xHideOut) / 2}" y="${sz(10.35)}" fill="${p.wallAccent}" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">HIDING WALL</text>`;
+
+      // Vertical Headroom Callout Arrows
+      const drawVertDim = (x, yTop, yBot, lbl, col) => {
+        return `<line x1="${x}" y1="${yTop + 2}" x2="${x}" y2="${yBot - 2}" stroke="${col}" stroke-width="1.5" />`
+             + `<line x1="${x - 4}" y1="${yTop + 2}" x2="${x + 4}" y2="${yTop + 2}" stroke="${col}" stroke-width="1.5" />`
+             + `<line x1="${x - 4}" y1="${yBot - 2}" x2="${x + 4}" y2="${yBot - 2}" stroke="${col}" stroke-width="1.5" />`
+             + `<rect x="${x - 24}" y="${(yTop + yBot) / 2 - 8}" width="48" height="16" rx="3" fill="${p.badgeBg}" stroke="${col}" stroke-width="0.9" />`
+             + `<text x="${x}" y="${(yTop + yBot) / 2 + 1}" fill="${col}" font-size="8.8" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`;
+      };
+      s += drawVertDim(sx2(4.05), zLandBot, z0 - 2, '6\'2" CLR', okCol);
+      s += drawVertDim(sx2(8.6), sz(8.8), z0 - 2, '~8\'6" CLR', okCol);
+      s += drawVertDim(sx2(12.8), zSlabBot, z0 - 2, '~11\'0" CLR', '#0284c7');
+
+      // Horizontal length chain at bottom
+      const hy = 276;
+      const drawHorzDim = (x1, x2, lbl, col) => {
+        return `<line x1="${x1}" y1="${hy}" x2="${x2}" y2="${hy}" stroke="${col}" stroke-width="1.3" />`
+             + `<line x1="${x1}" y1="${hy - 4}" x2="${x1}" y2="${hy + 4}" stroke="${col}" stroke-width="1.3" />`
+             + `<line x1="${x2}" y1="${hy - 4}" x2="${x2}" y2="${hy + 4}" stroke="${col}" stroke-width="1.3" />`
+             + `<text x="${(x1 + x2) / 2}" y="${hy + 13}" fill="${col}" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">${lbl}</text>`;
+      };
+      s += drawHorzDim(xWestIn, xLandEnd, `LAND ${fmtFt(m.rearLandD)}`, p.dimText);
+      s += drawHorzDim(xLandEnd, xF1End, `10 × ${m.treadIn}" = ${fmtFt(m.flight1Len)}`, p.dimText);
+      s += drawHorzDim(xF1End, xHideIn, `TURN ${fmtFt(m.frontLobbyClear)}`, okCol);
+
+      // Summary corner labels
+      s += `<text x="${xWestOut}" y="22" fill="${p.textPrimary}" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">WEST WALL (REAR)</text>`;
+      s += `<text x="${xHideOut + 36}" y="${sz(5.6)}" fill="${p.textMuted}" font-size="10" font-weight="700" font-family="Inter, sans-serif" text-anchor="middle">LIVING HALL</text>`;
+      s += `<text x="${xHideOut + 36}" y="${sz(4.7)}" fill="${p.textSub}" font-size="8.5" font-family="JetBrains Mono, monospace" text-anchor="middle">(100% Hidden)</text>`;
+      s += `<text x="${xF2End + 16}" y="${z11_5 - 10}" fill="${p.textMuted}" font-size="9.2" font-weight="700" font-family="JetBrains Mono, monospace">2F ARRIVAL (5'2" OPEN LOBBY)</text>`;
+      s += `<text x="835" y="22" fill="${p.dimText}" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="end">TOTAL CLEAR: ${fmtFt(m.clearLen)} @ ROW 2 = ${fmtFt(state.r2)}</text>`;
+
+      return `<svg id="svg-sec" class="cad-svg" viewBox="0 0 ${SW} ${SH}" style="min-width:680px" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    }
+
+    // =========================================================================
+    // 10. UI SYNC, PILLAR INSPECTOR, EXPORT & SAFE RENDER ENGINE
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function updateHUD() {
+      document.getElementById('valR2').textContent = fmtFt(state.r2);
+      document.getElementById('valR3').textContent = fmtFt(state.r3);
+      document.getElementById('valR4').textContent = fmtFt(state.r4);
+
+      const bay12 = state.r2 - 2.375;
+      const bay23 = state.r3 - state.r2;
+      const bay34 = state.r4 - state.r3;
+      const cant = FRONT_EDGE - state.r4;
+
+      const bayEl = (id, label, val) => {
+        const el = document.getElementById(id);
+        const warn = val > 15.5;
+        el.textContent = `${label}: ${fmtFt(val)}${warn ? ' ⚠' : ''}`;
+        el.className = warn
+          ? 'px-2 py-0.5 rounded border font-semibold bg-amber-50 border-amber-300 text-amber-800'
+          : 'subtle-box px-2 py-0.5 rounded border';
+      };
+      bayEl('hudBay12', 'Bay 1–2', bay12);
+      bayEl('hudBay23', 'Bay 2–3', bay23);
+      bayEl('hudBay34', 'Bay 3–4', bay34);
+
+      const m = getUStairMetrics(state.r2);
+      const stairBadge = document.getElementById('hudStairBadge');
+      if (m.treadIn < 9.2 || m.frontLobbyClear < 2.5) {
+        stairBadge.className = 'px-2 py-0.5 rounded border font-semibold bg-amber-50 border-amber-300 text-amber-800';
+        stairBadge.textContent = `1F 11'6": 19R (11+8) • ${m.treadIn}" Tread (Tight — Row 2 ≥ 16'0")`;
+      } else {
+        stairBadge.className = 'px-2 py-0.5 rounded border font-semibold bg-sky-50 border-sky-300 text-sky-900';
+        stairBadge.textContent = `1F 11'6": 19R (11+8) • 6'2" Clr • ${m.treadIn}" Tread • OK`;
+      }
+
+      const cantBadge = document.getElementById('hudCantileverBadge');
+      if (cant > 7.0) {
+        cantBadge.className = 'px-2 py-0.5 rounded border font-semibold bg-amber-50 border-amber-300 text-amber-800';
+        cantBadge.textContent = `Cantilever: ${fmtFt(cant)} • Heavy`;
+      } else {
+        cantBadge.className = 'px-2 py-0.5 rounded border font-semibold bg-emerald-50 border-emerald-300 text-emerald-800';
+        cantBadge.textContent = `Cantilever: ${fmtFt(cant)} • OK`;
+      }
+    }
+
+    function applyViewLayout() {
+      const grid = document.getElementById('floorGrid');
+      const sec = document.getElementById('sectionCard');
+      const cards = {
+        gf: document.getElementById('card-gf'),
+        f1: document.getElementById('card-f1'),
+        f2: document.getElementById('card-f2')
+      };
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+
+      if (state.view === 'all') {
+        grid.className = 'grid grid-cols-1 lg:grid-cols-3 gap-4 items-start';
+        Object.values(cards).forEach(c => c.classList.remove('hidden', 'max-w-2xl', 'mx-auto', 'w-full'));
+        sec.classList.remove('hidden');
+      } else if (state.view === 'sec') {
+        grid.className = 'hidden';
+        sec.classList.remove('hidden');
+      } else {
+        grid.className = 'grid grid-cols-1 gap-4 items-start';
+        Object.entries(cards).forEach(([k, c]) => {
+          if (k === state.view) {
+            c.classList.remove('hidden');
+            c.classList.add('max-w-2xl', 'mx-auto', 'w-full');
+          } else {
+            c.classList.add('hidden');
+            c.classList.remove('max-w-2xl', 'mx-auto', 'w-full');
+          }
+        });
+        sec.classList.toggle('hidden', state.view !== 'f1');
+      }
+    }
+
+    let lockedPillar = null;
+    function setInspectorText(pid) {
+      const el = document.getElementById('pillarInspector');
+      if (!pid) {
+        el.textContent = 'Hover any pillar (A1–C4) to sync-highlight across all 3 floors';
+        return;
+      }
+      const col = COLS.find(c => c.id === pid[0]);
+      const rowY = { '1': 2.375, '2': state.r2, '3': state.r3, '4': state.r4 }[pid[1]];
+      el.textContent = `${pid} (${fmtFt(col.x)}, ${fmtFt(rowY)}) • ${PILLAR_NOTES[pid] || ''}`;
+    }
+
+    window.highlightPillar = function(pid) {
+      if (lockedPillar && lockedPillar !== pid) return;
+      state.activePillar = pid;
+      document.querySelectorAll('.pillar-node').forEach(n => {
+        n.classList.toggle('pillar-active', n.dataset.pillar === pid);
+      });
+      setInspectorText(pid);
+    };
+
+    window.clearPillar = function() {
+      if (lockedPillar) return;
+      state.activePillar = null;
+      document.querySelectorAll('.pillar-node.pillar-active').forEach(n => n.classList.remove('pillar-active'));
+      setInspectorText(null);
+    };
+
+    window.toggleLockPillar = function(pid) {
+      if (lockedPillar === pid) {
+        lockedPillar = null;
+        window.clearPillar();
+      } else {
+        lockedPillar = pid;
+        state.activePillar = pid;
+        document.querySelectorAll('.pillar-node').forEach(n => {
+          n.classList.toggle('pillar-active', n.dataset.pillar === pid);
+        });
+        setInspectorText(pid);
+      }
+    };
+
+    function renderAll() {
+      try {
+        document.getElementById('errorBanner').classList.add('hidden');
+        document.body.classList.toggle('blueprint', state.blueprint);
+        document.getElementById('btnTheme').textContent = state.blueprint ? 'Light CAD Paper' : 'Blueprint Mode';
+
+        const p = getPalette();
+        document.getElementById('mount-gf').innerHTML = renderGroundFloor(p);
+        document.getElementById('mount-f1').innerHTML = renderFirstFloor(p);
+        document.getElementById('mount-f2').innerHTML = renderSecondFloor(p);
+        document.getElementById('mount-sec').innerHTML = renderStairSection(p);
+
+        updateHUD();
+        applyViewLayout();
+        if (lockedPillar) setInspectorText(lockedPillar);
+      } catch (err) {
+        const banner = document.getElementById('errorBanner');
+        document.getElementById('errorMsg').textContent = err && err.stack ? err.stack : String(err);
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function downloadSvg() {
+      try {
+        let svgMarkup = '';
+        let fileName = 'duplex_28x47_cad.svg';
+        const p = getPalette();
+
+        if (state.view === 'gf' || state.view === 'f1' || state.view === 'f2' || state.view === 'sec') {
+          const el = document.getElementById(`svg-${state.view}`);
+          if (!el) return;
+          svgMarkup = el.outerHTML;
+          fileName = `duplex_28x47_${state.view}.svg`;
+        } else {
+          // Export crisp side-by-side 3-floor CAD sheet
+          const g = document.getElementById('svg-gf').innerHTML;
+          const f1 = document.getElementById('svg-f1').innerHTML;
+          const f2 = document.getElementById('svg-f2').innerHTML;
+          const totalW = VB_W * 3 + 40;
+          svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${VB_H + 34}" width="${totalW}" height="${VB_H + 34}">
+            <rect width="100%" height="100%" fill="${p.canvasBg}" />
+            <text x="${VB_W / 2}" y="20" fill="${p.textPrimary}" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">GROUND FLOOR (10'0")</text>
+            <text x="${VB_W + 20 + VB_W / 2}" y="20" fill="${p.textPrimary}" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">FIRST FLOOR (11'6" • 19R 11+8)</text>
+            <text x="${(VB_W + 20) * 2 + VB_W / 2}" y="20" fill="${p.textPrimary}" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">SECOND FLOOR (10'6")</text>
+            <g transform="translate(0,30)">${g}</g>
+            <g transform="translate(${VB_W + 20},30)">${f1}</g>
+            <g transform="translate(${(VB_W + 20) * 2},30)">${f2}</g>
+          </svg>`;
+          fileName = 'duplex_28x47_all_3_floors.svg';
+        }
+
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Downloaded ${fileName}`);
+      } catch (err) {
+        document.getElementById('errorBanner').classList.remove('hidden');
+        document.getElementById('errorMsg').textContent = 'Export failed: ' + err.message;
+      }
+    }
+
+    // =========================================================================
+    // 11. EVENT WIRING
+    // =========================================================================
+    function initEvents() {
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.view = btn.dataset.view;
+          applyViewLayout();
+        });
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.blueprint = !state.blueprint;
+        renderAll();
+      });
+
+      document.getElementById('btnDownloadSvg').addEventListener('click', downloadSvg);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state.r2 = 16.0;
+        state.r3 = 29.5;
+        state.r4 = 40.0;
+        document.getElementById('sliderR2').value = '16.0';
+        document.getElementById('sliderR3').value = '29.5';
+        document.getElementById('sliderR4').value = '40.0';
+        renderAll();
+        showToast('Grid reset to Row 2: 16\'0" • Row 3: 29\'6" • Row 4: 40\'0"');
+      });
+
+      const bindSlider = (id, key, clampFn) => {
+        document.getElementById(id).addEventListener('input', e => {
+          state[key] = clampFn(parseFloat(e.target.value));
+          renderAll();
+        });
+      };
+      bindSlider('sliderR2', 'r2', v => Math.min(v, state.r3 - 10.0));
+      bindSlider('sliderR3', 'r3', v => Math.max(state.r2 + 10.0, Math.min(v, state.r4 - 8.5)));
+      bindSlider('sliderR4', 'r4', v => Math.max(v, state.r3 + 8.5));
+
+      const toggleMap = [
+        ['chkGrid', 'showGrid'],
+        ['chkCantilever', 'showCantilever'],
+        ['chkDimensions', 'showDimensions'],
+        ['chkFurniture', 'showFurniture'],
+        ['chkPlumbing', 'showPlumbing'],
+        ['chkSightline', 'showSightline'],
+        ['chkCurlyPath', 'showCurlyPath'],
+        ['chkVastu', 'showVastu']
+      ];
+      toggleMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', e => {
+            state[key] = e.target.checked;
+            renderAll();
+          });
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

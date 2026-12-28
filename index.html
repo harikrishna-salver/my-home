@@ -1556,12 +1556,13 @@
       // Zone fills: Rear A1-C2 = Duplex Bed+Bath | Front = Full 1BHK (Hall at B3-C4 terrace!) + 11'6"×6'6" NE Balcony!
       out += rect(2.375, r2, 23.25, FRONT_EDGE - r2, p.terraceBg, 'none');                             // NE Front Balcony (11'6"×6'6") + A4-B4 Stair landing
       // No open vent gap — full flush to Row 4 with GF-matched 7'10"×7'6" SE Kitchen + 3'0"×5'0" Pooja!
-      const bhkHallEndY = r4 - 1.0;                                              // 1BHK Hall East wall pulled 1'0" W -> 7'6" NE Balcony!
+      const bhkHallEndY = r4;                                                  // 1BHK Hall 11'0"×10'0" flush to Row 4 -> 11'6"×7'0" NE Balcony!
       out += rect(2.375, r2, 11.625, r4 - r2, p.floorBg, 'none');                                      // 1BHK SSW Bath + Dining + SE Kitchen + Pooja
       out += rect(14.0, r2, 11.625, bhkHallEndY - r2, p.floorBg, 'none');                              // 1BHK Bed (B2-C3) + 1BHK Hall (stops @ bhkHallEndY!)
       out += rect(2.0, r2, 8.0, 4.0, p.wetBg, 'none');                                                 // 1BHK Bath (7'6"×4'0", SSW — stacked on GF!)
       out += rect(14.0, m.innerWestY, m.bathX1 - 14.0, att1Depth, p.wetBg, 'none');                    // Duplex Bath (4'11"×8'0", WNW!)
-      out += rect(14.0, att1BotY, m.bathX1 - 14.0, r2 - att1BotY, p.openBg, 'none');                   // Duplex Stair Foyer
+      out += rect(14.0, att1BotY, m.bathX1 - 14.0, (r3 - 11.5) - att1BotY, p.openBg, 'none');          // Duplex Stair Foyer (+1'6" extended!)
+      out += rect(m.bathX1, m.flight1End, 25.25 - m.bathX1, (r3 - 11.5) - m.flight1End, p.openBg, 'none'); // Spacious Internal Stair Walkway (4'3")!
 
       // Subtle dashed structural lines under terrace slab
       out += line(2.375, r4, 25.625, r4, p.dimLine, 0.7, '3,3');
@@ -1620,27 +1621,29 @@
         // 4'0"×1'6" Shelf (1'9" clear gap from WR for easy door swing, clear of 3'0" Bed door!)
         out += rect(6.45, r3 - 1.75, 4.05, 1.5, p.floorBg, p.furnStroke, 0.72);
         out += text(8.48, r3 - 1.0, 'SHELF 4\'0"×1\'6"', p.textMuted, 1.65, 700, 'middle', true);
-        // DUPLEX BED 2 (B2-C3, North — cool & quiet! Head WEST -> legs face EAST, Best Vastu!)
-        out += drawBed(18.6, r2 + 0.45, 6.0, 6.5, p, 'top');                                            // King 6'0"×6'6" (Head W, Legs E!)
-        out += text(21.6, r2 + 3.9, 'KING 6\'×6\'6"', p.textMuted, 1.9, 700, 'middle', true);
-        // 7'4"×1'6" Shelf along Row 3 East wall (clear of both doors & bed!)
-        out += rect(18.0, r3 - 1.85, 7.35, 1.5, p.floorBg, p.furnStroke, 0.72);
-        out += text(21.68, r3 - 1.1, 'SHELF 7\'4"×1\'6"', p.textMuted, 1.8, 700, 'middle', true);
-        // Front 1BHK Hall (B3-C4): Sofa backs solid East wall (bhkHallEndY = r4-1.0) + TV on West/Row 3 wall!
+        // DUPLEX BED 2 (B2-C3, North — 11'0"×11'0", pushed 6" West -> 4'3" stair walkway!)
+        const bed2StartY_f = r3 - 11.5;
+        const bed2EndY_f = r3 - 0.5;
+        out += drawBed(18.6, bed2StartY_f + 0.45, 6.0, 6.5, p, 'top');                                   // King 6'0"×6'6" (Head W, Legs E!)
+        out += text(21.6, bed2StartY_f + 3.9, 'KING 6\'×6\'6"', p.textMuted, 1.9, 700, 'middle', true);
+        // 7'4"×1'6" Shelf along Bed 2 East wall (clear of both doors & bed!)
+        out += rect(18.0, bed2EndY_f - 1.85, 7.35, 1.5, p.floorBg, p.furnStroke, 0.72);
+        out += text(21.68, bed2EndY_f - 1.1, 'SHELF 7\'4"×1\'6"', p.textMuted, 1.8, 700, 'middle', true);
+        // Front 1BHK Hall (B3-C4): Sofa backs solid East wall (bhkHallEndY = r4) + TV on Bed 2 East wall!
         out += rect(14.8, bhkHallEndY - 2.65, 5.5, 2.2, p.furnFill, p.furnStroke, 0.85);               // 3-seater Sofa (backing East wall)
         out += rect(14.8, bhkHallEndY - 0.9, 5.5, 0.45, p.floorBg, p.furnStroke, 0.65);                // Sofa backrest
         out += text(17.55, bhkHallEndY - 1.55, 'SOFA', p.textMuted, 2.1, 700, 'middle', true);
         out += rect(16.3, bhkHallEndY - 4.95, 2.5, 1.5, p.floorBg, p.furnStroke, 0.72);                // Tea Table
         out += text(17.55, bhkHallEndY - 4.2, 'TEA TABLE', p.textMuted, 1.5, 700, 'middle', true);
-        // 32" TV on solid West/Row 3 wall (clear of Bed 2 connecting door!)
-        out += rect(19.6, r3 + 0.35, 2.5, 0.35, p.wallAccent, p.wallOuter, 0.65);
-        out += text(20.85, r3 + 1.2, 'TV 32"', p.textMuted, 1.65, 700, 'middle', true);
+        // 32" TV on solid Bed 2 East wall (clear of connecting door!)
+        out += rect(19.6, bed2EndY_f + 0.35, 2.5, 0.35, p.wallAccent, p.wallOuter, 0.65);
+        out += text(20.85, bed2EndY_f + 1.2, 'TV 32"', p.textMuted, 1.65, 700, 'middle', true);
       }
 
       // NE Front Balcony Planter
       out += rect(17.8, 43.8, 6.8, 1.8, 'rgba(16,185,129,0.22)', '#059669', 0.8);
       out += text(21.2, 44.7, 'PLANTERS', '#047857', 2.7, 700, 'middle', true);
-      out += roomLabel(20.0, bhkHallEndY + (FRONT_EDGE - bhkHallEndY) * 0.48, 'FRONT BALCONY', '11\'6"×7\'6"', p, 'NE');
+      out += roomLabel(20.0, bhkHallEndY + (FRONT_EDGE - bhkHallEndY) * 0.48, 'FRONT BALCONY', `11'6"×${fmtFt(FRONT_EDGE - bhkHallEndY)}`, p, 'NE');
 
       // Rainwater Harvesting Downspouts (4 green corners)
       [[3.1, 3.1], [24.8, 3.1], [3.1, 45.6], [24.8, 45.6]].forEach(([dx, dy]) => {
@@ -1653,9 +1656,12 @@
       out += wall(25.625, 2.375, 25.625, FRONT_EDGE, 0.75, p.wallOuter);
       out += wall(2.375, FRONT_EDGE, 25.625, FRONT_EDGE, 0.75, p.wallOuter);
 
-      // Row 2 Separation Wall — 3'0" door @ X=14.6..17.6 connects Duplex Foyer to Extra Bed/Study!
-      out += wall(2.375, r2, 14.6, r2, 0.65, p.wallOuter);
-      out += wall(17.6, r2, 25.625, r2, 0.65, p.wallOuter);
+      // Row 2 Separation Wall (South half @ r2; North Bed 2 11'0"×11'0" pushed 6" West: bed2StartY = r3-11'6" -> bed2EndY = r3-0'6"!)
+      const bed2StartY = r3 - 11.5;
+      const bed2EndY_1F = r3 - 0.5;
+      out += wall(2.375, r2, 14.0, r2, 0.65, p.wallOuter);
+      out += wall(14.0, bed2StartY, 14.6, bed2StartY, 0.65, p.wallOuter);
+      out += wall(17.6, bed2StartY, 25.625, bed2StartY, 0.65, p.wallOuter);
       // Rear Duplex Interior Walls
       out += wall(14.0, 2.375, 14.0, att1BotY - 2.35, 0.5, p.wallInner);
       out += wall(14.0, att1BotY - 0.25, 14.0, r2 - 3.2, 0.5, p.wallInner);
@@ -1682,13 +1688,13 @@
       out += wall(10.6, pTop, 10.6, r4, 0.45, p.wallInner);
       out += wall(14.0, pTop, 14.0, r4, 0.45, p.wallInner);                    // Right (North) closing wall flush to B4!
       out += wall(2.375, bhkBedEndY, 14.0, bhkBedEndY, 0.65, p.wallOuter);      // Front SE wall of Kitchen
-      // 1BHK Bed-to-Hall partition @ Y = r3 w/ lockable 3'0" connecting door (X = 14.8..17.8) to Duplex Bed 2!
-      out += wall(14.0, r3, 14.8, r3, 0.45, p.wallInner);
-      out += wall(17.8, r3, 25.625, r3, 0.45, p.wallInner);
-      // 1BHK Hall East Exterior Wall @ Y = bhkHallEndY (r4-1.0) with 3'0" split MAIN DOOR pushed to North corner (1'0" from C4!)
+      // 1BHK Bed-to-Hall partition @ bed2EndY_1F (r3-0'6") w/ lockable 3'0" connecting door (X = 14.8..17.8) to Duplex Bed 2!
+      out += wall(14.0, bed2EndY_1F, 14.8, bed2EndY_1F, 0.45, p.wallInner);
+      out += wall(17.8, bed2EndY_1F, 25.625, bed2EndY_1F, 0.45, p.wallInner);
+      // 1BHK Hall East Exterior Wall @ Y = bhkHallEndY (r4) with 3'0" split MAIN DOOR pushed to North corner (1'0" from C4!)
       out += wall(14.0, bhkHallEndY, 21.6, bhkHallEndY, 0.65, p.wallOuter);
       out += wall(24.6, bhkHallEndY, 25.625, bhkHallEndY, 0.65, p.wallOuter);
-      const hallWinMidY = (r3 + bhkHallEndY) / 2;
+      const hallWinMidY = (bed2EndY_1F + bhkHallEndY) / 2;
       out += winSym(25.625, hallWinMidY - 2.0, 25.625, hallWinMidY + 2.0, p); // 1BHK Hall North window (4'0"×4'0" centered)
 
       // Windows
@@ -1696,33 +1702,40 @@
       out += winSym(16.0, 2.375, 18.2, 2.375, p);
       out += winSym(2.375, r2 + 1.1, 2.375, r2 + 3.4, p);
       out += winSym(7.45, bhkBedEndY, 9.95, bhkBedEndY, p);    // 1BHK Kitchen Sink Window (2'6"×2'0" centered over Sink!)
-      out += winSym(25.625, r2 + 3.75, 25.625, r2 + 8.75, p); // Duplex Bed 2 North window (5'0"×4'0"!)
+      out += winSym(25.625, bed2StartY + 3.0, 25.625, bed2StartY + 8.0, p); // Duplex Bed 2 North window (5'0"×4'0"!)
 
       // Doors
       out += doorArc(14.0, r2 - 0.25, 3.0, 270, 180, p);                        // Duplex Bed door (3'0", 100% INDOORS!)
       out += doorArc(14.0, att1BotY - 0.25, 2.1, 270, 0, p);                    // Duplex Bath door
       out += doorArc(9.775, r2 + 3.8, 2.2, 270, 180, p);                        // 1BHK Bath door (North-facing, inward!)
-      out += doorArc(14.6, r2 + 0.25, 3.0, 0, 90, p);                           // Extra Bed/Study door (3'0", opens from DUPLEX Foyer!)
+      out += doorArc(14.6, bed2StartY + 0.25, 3.0, 0, 90, p);                   // Duplex Bed 2 door (3'0", opens from spacious stair walkway!)
       out += doorArc(13.8, kitTopY - 0.225, 3.0, 180, 270, p);                  // 1BHK Bed door (hinged on spine wall, opens flush against wall!)
       out += doorArc(11.4, pTop + 0.225, 1.8, 0, 90, p);                        // 1BHK Pooja door (inward from Dining)
-      out += doorArc(14.8, r3 - 0.225, 3.0, 0, 270, p);                         // Lockable 3'0" connecting door (1BHK Hall ↔ Duplex Bed 2!)
+      out += doorArc(14.8, bed2EndY_1F - 0.225, 3.0, 0, 270, p);                // Lockable 3'0" connecting door (1BHK Hall ↔ Duplex Bed 2!)
       out += doorArc(21.6, bhkHallEndY - 0.3, 1.5, 0, 270, p);                  // 1BHK MAIN DOOR split leaf 1 (1'6", 1'0" from C4)
       out += doorArc(24.6, bhkHallEndY - 0.3, 1.5, 180, 270, p);                // 1BHK MAIN DOOR split leaf 2 (1'6", inward)
+
+      // Internal Stair Walkway Dimension Callout (from stair step 0 @ m.flight1End -> Duplex Bed 2 wall @ bed2StartY)
+      const walkGap = bed2StartY - m.flight1End;
+      out += line(22.35, m.flight1End + 0.15, 22.35, bed2StartY - 0.35, '#0284c7', 1.1, '3,2');
+      out += line(21.85, m.flight1End + 0.15, 22.85, m.flight1End + 0.15, '#0284c7', 1.1);
+      out += line(21.85, bed2StartY - 0.35, 22.85, bed2StartY - 0.35, '#0284c7', 1.1);
+      out += badgePill(22.35, (m.flight1End + bed2StartY) / 2, `${fmtFt(walkGap)} WALKWAY`, '#e0f2fe', '#0284c7', '#0369a1', 6.4, 2.5);
 
       // Labels
       const bed1D = r2 - 2.75;
       const studyW = m.bathX1 - 14.475;
-      const studyD = r2 - att1BotY;
+      const studyD = bed2StartY - att1BotY;
       out += roomLabel(8.1, 2.55 + bed1D * 0.56, 'DUPLEX BED', `11'0"×${fmtFt(bed1D)}`, p, 'SW');
       out += roomLabel(16.78, m.innerWestY + att1Depth / 2 + 0.25, 'BATH', `${fmtFt(studyW)}×${fmtFt(att1Depth)}`, p, 'WNW • Indian');
-      out += roomLabel(16.75, att1BotY + studyD * 0.62, 'FOYER', `${fmtFt(studyW)}×${fmtFt(studyD)}`, p);
+      out += roomLabel(16.75, att1BotY + studyD * 0.52, 'FOYER', `${fmtFt(studyW)}×${fmtFt(studyD)}`, p);
       out += roomLabel(6.15, r2 + 2.0, '1BHK BATH', '7\'6"×4\'0"', p, 'SSW');
       out += line(2.75, r3, 13.7, r3, p.dimLine, 0.9, '3,3');                                          // Open Hall-to-Kitchen header
       out += roomLabel(8.6, r2 + 6.0, '1BHK BEDROOM', `11'0"×${fmtFt(kitTopY - (r2 + 4.0))}`, p);
       out += roomLabel(6.5, kitTopY + (r4 - kitTopY) / 2, 'SE KITCHEN', `${fmtFt(10.6 - 2.75)}×${fmtFt(r4 - kitTopY)}`, p);
       out += roomLabel(12.3, pTop + 2.5, 'POOJA', '3\'0"×5\'0"', p);
-      out += roomLabel(19.6, r2 + 6.4, 'DUPLEX BED 2', `11'0"×${fmtFt(r3 - r2)}`, p, 'North');
-      out += roomLabel(20.0, r3 + (bhkHallEndY - r3) / 2, '1BHK HALL', `11'0"×${fmtFt(bhkHallEndY - r3)}`, p);
+      out += roomLabel(19.6, bed2StartY + 5.5, 'DUPLEX BED 2', `11'0"×${fmtFt(bed2EndY_1F - bed2StartY)}`, p, 'North');
+      out += roomLabel(20.0, bed2EndY_1F + (bhkHallEndY - bed2EndY_1F) / 2, '1BHK HALL', `11'0"×${fmtFt(bhkHallEndY - bed2EndY_1F)}`, p);
       out += text(23.1, bhkHallEndY + 0.95, 'MAIN DOOR', p.wallAccent, 3.6, 700, 'middle', true);
 
       out += drawStructuralOverlay(p);
@@ -2499,6 +2512,15 @@
       }
     }
 
+    function toggleFilters() {
+      const filtersCheckbox = document.getElementById('filtersToggle')
+      const contentBox = document.getElementById('filters');
+      console.log('filtersCheckbox.checked', filtersCheckbox.checked)
+      // Adds 'hidden' when unchecked, removes 'hidden' when checked
+      contentBox.classList.toggle('hidden', !filtersCheckbox.checked);
+    }
+
+
     // =========================================================================
     // 11. EVENT WIRING
     // =========================================================================
@@ -2515,26 +2537,9 @@
         renderAll();
       });
 
-      function toggleFilters() {
-        const filters = document.getElementById('filters')
-        if (filters.style.display === 'none') {
-          filters.style.display = '';
-        } else {
-          filters.style.display = 'none';
-        }
-      }
-
-
-      const filtersCheckbox = document.getElementById('filtersToggle')
-
-      function toggleFilters() {
-        const contentBox = document.getElementById('filters');
-        // Adds 'hidden' when unchecked, removes 'hidden' when checked
-        contentBox.classList.toggle('hidden', !filtersCheckbox.checked);
-      }
-
       // Listen for checkbox state changes
-      filtersCheckbox.addEventListener('change', toggleFilters);
+      // const filtersCheckbox = document.getElementById('filtersToggle')
+      document.getElementById('filtersToggle').addEventListener('change', toggleFilters);
 
       document.getElementById('btnDownloadSvg').addEventListener('click', downloadSvg);
 

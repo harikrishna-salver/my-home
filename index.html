@@ -211,7 +211,7 @@
       </div>
 
       <!-- Row 2: Layer Toggles & Live Synchronized Grid Sliders -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 hidden" id="filters">
+      <div class="flex flex-wrap items-center justify-between gap-2.5" id="filters">
 
         <!-- View Switcher -->
         <div class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Floor View">
@@ -285,15 +285,15 @@
           </div>
           <div class="flex items-center gap-1.5">
             <label for="sliderR3" class="text-[11px] font-semibold whitespace-nowrap">Row 3:</label>
-            <input type="range" id="sliderR3" min="27.5" max="31.5" step="0.5" value="28.5"
+            <input type="range" id="sliderR3" min="27.5" max="31.5" step="0.5" value="29.5"
               class="w-16 sm:w-20 h-1.5 cursor-pointer" />
-            <span id="valR3" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">28'6"</span>
+            <span id="valR3" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">29'6"</span>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="sliderR4" class="text-[11px] font-semibold whitespace-nowrap">Row 4:</label>
-            <input type="range" id="sliderR4" min="38.5" max="41.5" step="0.5" value="40.0"
+            <input type="range" id="sliderR4" min="38.5" max="41.5" step="0.5" value="39.5"
               class="w-16 sm:w-20 h-1.5 cursor-pointer" />
-            <span id="valR4" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">40'0"</span>
+            <span id="valR4" class="font-mono-tech text-[11px] font-bold text-red-600 w-9">39'6"</span>
           </div>
           <button type="button" id="btnReset"
             class="text-[10px] font-semibold px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Reset</button>
@@ -525,7 +525,7 @@
               <td class="px-4 py-2 text-right">5</td>
               <td class="px-4 py-2 text-right">1</td>
               <td class="px-4 py-2 font-sans text-[11px] muted-text">
-                <strong>Doors:</strong> Main Entry (3'4" dbl), Living North (3'0" dbl), Kitchen South (2'6"), Parents'
+                <strong>Doors:</strong> Main Entry (3'4" single), Living North (3'0" dbl), Kitchen South (2'6"), Parents'
                 Bed (3'0"), Pooja (2'0" dbl), Parents' Bath (2'2"), Guest Bath (2'2") &bull;
                 <strong>Windows:</strong> Bed S (5'0"×4'0"), Work/Family S (4'0"×5'0"), Kitchen E (2'6"×2'0"), Living N
                 (3'7"×4'0"), Stair High N (3'0"×3'0") &bull;
@@ -562,8 +562,8 @@
               <td class="px-4 py-2.5 text-right text-sky-700">17</td>
               <td class="px-4 py-2.5 text-right text-emerald-700">9</td>
               <td class="px-4 py-2.5 text-right text-amber-700">3</td>
-              <td class="px-4 py-2.5 font-sans text-[11px] font-semibold">29 total openings (17 doors = 21 leaves incl.
-                4 double-leaf; 12 windows + vents)</td>
+              <td class="px-4 py-2.5 font-sans text-[11px] font-semibold">29 total openings (17 doors = 20 leaves incl.
+                3 double-leaf; 12 windows + vents)</td>
             </tr>
           </tfoot>
         </table>
@@ -601,8 +601,8 @@
     const state = {
       view: 'all',          // 'all' | 'gf' | 'f1' | 'f2' | 'sec'
       r2: 16.5,             // Row 2 centerline (ft) — tuned to 16'6" for bigger 1BHK Bed & Living Hall!
-      r3: 28.5,             // Row 3 centerline (ft) — tuned to 28'6" for true 2'0"+ clear vent gap!
-      r4: 40.0,             // Row 4 centerline (ft)
+      r3: 29.5,             // Row 3 centerline (ft) — 29'6"
+      r4: 39.5,             // Row 4 centerline (ft) — 39'6" (exact 7'0" wide A4–B4 external stair!)
       showGrid: true,
       showCantilever: true,
       showDimensions: true,
@@ -1339,9 +1339,9 @@
       const dressBotY = r2;                        // Guest Bath East wall snapped flush to Row 2 / Pillar B2 (4'11"×6'3"!)
       const pBathDepth = 7.5;                      // Parents' Att. Bath 4'10"×7'6" (Guest Bath gets 4'10"×5'9", no basin!)
       const pBathBotY = m.innerWestY + pBathDepth;
-      const gfKitEndY = r4 - 2.5;                  // 2'6" open vent gap (~1'6.5"–1'9.5" real clear, Kitchen = 11'0"×9'0"!)
+      const gfKitEndY = r4;                        // Extended all the way to Row 4 (2'6" vent gap dropped!)
       const hidingStartX = m.stairX0 + 1.13;       // ~5'2" wood screen (+2" wider, still wide entry past Guest Bath!)
-      const f1EntryY = FRONT_EDGE - 12.0;          // Main Entrance 7'0"×6'0" (zero collision w/ North door!), Sit-Out 11'6"×12'0"!
+      const f1EntryY = FRONT_EDGE - 11.5;          // Main Entrance pushed +0'6" East (Sit-Out 11'6"×11'6"!)
 
       let out = drawBaseFrame(p, 'gf');
 
@@ -1350,7 +1350,6 @@
       out += rect(14.0, pBathBotY, m.bathX1 - 14.0, dressBotY - pBathBotY, p.wetBg, 'none');           // Guest/Common Bath (4'10"×6'3", North door!)
       out += rect(14.0, dressBotY, m.bathX1 - 14.0, m.hidingInnerY - dressBotY, p.openBg, 'none');     // 5'8" entry foyer behind wood screen
       out += rect(14.0, f1EntryY, 12.0, FRONT_EDGE - f1EntryY, p.terraceBg, 'none');                   // 11'6"×11'6" NE Front Sit-Out / Porch
-      out += rect(2.375, gfKitEndY, 11.625, 2.5, 'rgba(16,185,129,0.10)', 'none');                     // 2'6" Open Ventilation Gap behind Ext. Stair!
 
       // Plumbing Sync Overlay
       if (state.showPlumbing) {
@@ -1407,7 +1406,7 @@
         out += rect(2.6, r3 + 0.6, 1.9, gfKitEndY - r3 - 1.2, p.furnFill, p.furnStroke, 0.85);        // Continuous South leg into East counter!
         out += rect(2.6, gfKitEndY - 2.35, 10.8, 1.85, p.furnFill, p.furnStroke, 0.85);
         out += rect(4.5, r3 + 0.6, 3.2, 1.75, p.furnFill, p.furnStroke, 0.85);                        // 3'2" U-counter leg (4'0" clear walkway past Fridge!)
-        out += text(3.55, (r3 + 0.6 + gfKitEndY - 2.35) / 2, '7\'10"×1\'11"', p.textMuted, 1.55, 700, 'middle', true, 90);
+        out += text(3.55, (r3 + 0.6 + gfKitEndY - 2.35) / 2, `${fmtFt(gfKitEndY - r3 - 1.2)}×1\'11"`, p.textMuted, 1.55, 700, 'middle', true, 90);
         out += text(6.1, r3 + 1.48, '3\'2"×1\'9"', p.textMuted, 1.55, 700, 'middle', true);
         out += text(8.8, gfKitEndY - 0.72, '10\'10"×1\'10"', p.textMuted, 1.45, 700, 'middle', true);
         out += rect(11.7, r3 + 0.4, 1.92, 1.92, p.furnFill, p.furnStroke, 0.8);                         // Fridge (1'11"×1'11" inside Kitchen NE corner!)
@@ -1445,9 +1444,8 @@
       out += line(14.0, FRONT_EDGE, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
       out += line(25.625, f1EntryY, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
 
-      // Front Main Wall: Kitchen stops at gfKitEndY (2'0" vent gap before A4-B4 Ext. Stair!); Main Door @ f1EntryY
+      // Front Main Wall: Kitchen extended flush to Row 4 (7'0" A4–B4 Ext. Stair!); Main Door @ f1EntryY
       out += wall(2.375, gfKitEndY, 14.0, gfKitEndY, 0.65, p.wallOuter);
-      out += text(8.19, gfKitEndY + 1.25, '2\'6" VENT GAP', '#047857', 3.0, 700, 'middle', true);
       out += wall(14.0, f1EntryY, 20.35, f1EntryY, 0.65, p.wallOuter);
       out += wall(23.75, f1EntryY, 25.625, f1EntryY, 0.65, p.wallOuter);
 
@@ -1498,8 +1496,7 @@
       out += doorArc(m.bathX1 - 0.225, dressBotY - 0.2, 2.2, 270, 180, p); // Guest Bath North-facing door (2'2", clear of stair!)
       out += doorArc(15.2, poojaTop + 0.225, 1.0, 0, 90, p);             // Pooja leaf 1 (West-facing, inward)
       out += doorArc(17.2, poojaTop + 0.225, 1.0, 180, 90, p);           // Pooja leaf 2 (West-facing, inward)
-      out += doorArc(20.35, f1EntryY - 0.325, 1.67, 0, 270, p);          // Main Door split leaf 1 (3" closer to Pooja, inward)
-      out += doorArc(23.75, f1EntryY - 0.325, 1.67, 180, 270, p);        // Main Door split leaf 2 (inward)
+      out += doorArc(20.35, f1EntryY - 0.325, 3.4, 0, 270, p);           // Main Door single 3'4" leaf (hinged Pooja side, opens inward leaning toward Pooja!)
       out += doorArc(25.25, nDoorTop, 1.48, 90, 180, p);                 // North-facing door split leaf 1 (inward)
       out += doorArc(25.25, nDoorBot, 1.48, 270, 180, p);                // North-facing door split leaf 2 (inward)
       out += doorArc(2.75, sDoorBot, 2.5, 270, 0, p);                    // South utility door next to Kitchen (2'6", inward!)
@@ -1528,7 +1525,7 @@
       out += roomLabel(16.78, m.innerWestY + pBathDepth / 2 + 0.25, 'PARENTS\' BATH', `${fmtFt(wnwW)}×${fmtFt(pBathDepth)}`, p, 'WNW • W Window');
       out += roomLabel(16.78, pBathBotY + dressD * 0.5, 'GUEST BATH', `${fmtFt(wnwW)}×${fmtFt(dressD)}`, p, 'WNW • Exhaust');
       out += roomLabel(9.6, r2 + dinD * 0.56, 'OPEN WORK / FAMILY', `11'0"×${fmtFt(dinD)}`, p);
-      out += roomLabel(8.1, r3 + kitD / 2, 'KITCHEN', `11'0"×${fmtFt(kitD)}`, p, 'SE • 2\'6" Vent Gap');
+      out += roomLabel(8.1, r3 + kitD / 2, 'KITCHEN', `11'0"×${fmtFt(kitD)}`, p, 'SE • Full to R4');
       out += roomLabel(16.2, poojaTop + (poojaBot - poojaTop) / 2, 'POOJA', `4'0"×${fmtFt(poojaBot - poojaTop)}`, p);
       const b2c3D = r3 - m.hidingEastY;
       const foyerD = f1EntryY - r3;
@@ -2039,8 +2036,8 @@
       // External Stair 4" RCC Canopy / Headroom Box — styled to match the NW Internal Stair Mumty!
       out += rect(2.375, r4, 11.625, FRONT_EDGE - r4, p.floorBg, p.wallOuter, 1.25);
       out += wall(2.375, r4, 14.0, r4, 0.5, p.wallOuter);
-      out += roomLabel(8.18, r4 + (FRONT_EDGE - r4) / 2, 'EXT. STAIR CANOPY', '11\'6"×6\'6" • 4" RCC', p, '3-Side Walls • Open Exit (No Lock)');
-      out += roomLabel(19.8, r4 + 3.3, 'FRONT ROOF DECK (NE)', '11\'6"×6\'6"', p, 'Full Rain Cover • Above 1F Balcony');
+      out += roomLabel(8.18, r4 + (FRONT_EDGE - r4) / 2, 'EXT. STAIR CANOPY', `11'6"×${fmtFt(FRONT_EDGE - r4)} • 4" RCC`, p, '3-Side Walls • Open Exit (No Lock)');
+      out += roomLabel(19.8, r4 + (FRONT_EDGE - r4) / 2, 'FRONT ROOF DECK (NE)', `11'6"×${fmtFt(FRONT_EDGE - r4)}`, p, 'Full Rain Cover • Above 1F Balcony');
 
       // Rainwater Harvesting Downspouts (4 green corners — East downspouts at front slab edge!)
       [[3.1, 3.1], [24.8, 3.1], [3.1, FRONT_EDGE - 0.8], [24.8, FRONT_EDGE - 0.8]].forEach(([dx, dy]) => {
@@ -2526,6 +2523,7 @@
         }
       }
 
+
       const filtersCheckbox = document.getElementById('filtersToggle')
 
       function toggleFilters() {
@@ -2541,13 +2539,13 @@
 
       document.getElementById('btnReset').addEventListener('click', () => {
         state.r2 = 16.5;
-        state.r3 = 28.5;
-        state.r4 = 40.0;
+        state.r3 = 29.5;
+        state.r4 = 39.5;
         document.getElementById('sliderR2').value = '16.5';
-        document.getElementById('sliderR3').value = '28.5';
-        document.getElementById('sliderR4').value = '40.0';
+        document.getElementById('sliderR3').value = '29.5';
+        document.getElementById('sliderR4').value = '39.5';
         renderAll();
-        showToast('Grid reset to v4 defaults: Row 2: 17\'0" • Row 3: 29\'0" • Row 4: 40\'0"');
+        showToast('Grid reset: Row 2: 16\'6" • Row 3: 29\'6" • Row 4: 39\'6" (7\'0" Stair)');
       });
 
       const bindSlider = (id, key, clampFn) => {
@@ -2584,6 +2582,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       initEvents();
       renderAll();
+      if (window.innerWidth > 1024) {
+        const filtersCheckbox = document.getElementById('filtersToggle')
+        filtersCheckbox.checked = true
+        toggleFilters()
+      }
     });
   </script>
 </body>

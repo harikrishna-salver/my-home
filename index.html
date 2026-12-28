@@ -438,8 +438,8 @@
             Store (9'×9') &amp; 5'×4' WM Alcove</p>
         </div>
         <span
-          class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">~2,031
-          WEIGHTED • ~2,204 GROSS</span>
+          class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">~2,236
+          WEIGHTED • ~2,750 GROSS</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -466,26 +466,26 @@
                   class="muted-text font-mono-tech font-normal">(10'6")</span></td>
               <td class="px-4 py-2">~870 sq.ft <span class="font-sans text-[10px] muted-text">(2 Duplex Beds+Bath + Full
                   1BHK w/ SE Kitchen+Pooja)</span></td>
-              <td class="px-4 py-2">~111 sq.ft <span class="font-sans text-[10px] muted-text">(11'6"×6'6" NE Balcony +
-                  GF→1F Ext. Stair)</span></td>
-              <td class="px-4 py-2 text-right font-bold">~981 sq.ft</td>
+              <td class="px-4 py-2">~316 sq.ft <span class="font-sans text-[10px] muted-text">(11'6"×6'6" NE Balcony +
+                  GF→1F Ext. Stair + ~205 sft W/S/N Slab Overhang)</span></td>
+              <td class="px-4 py-2 text-right font-bold">~1,186 sq.ft</td>
             </tr>
             <tr>
               <td class="px-4 py-2 font-sans font-semibold">Roof Level <span
                   class="muted-text font-mono-tech font-normal">(Level 02)</span></td>
               <td class="px-4 py-2">~135 sq.ft <span class="font-sans text-[10px] muted-text">(6'×9' RCC Mumty + 9'×9'
                   Cement-Sheet Store)</span></td>
-              <td class="px-4 py-2">~156 sq.ft <span class="font-sans text-[10px] muted-text">(24'0"×6'6" Full Front
-                  Roof Slab; WM moved to 1F Foyer)</span></td>
-              <td class="px-4 py-2 text-right font-bold">~291 sq.ft</td>
+              <td class="px-4 py-2">~361 sq.ft <span class="font-sans text-[10px] muted-text">(24'0"×6'6" Front
+                  Roof Deck + ~205 sft W/S/N Slab Overhang; WM in 1F Foyer)</span></td>
+              <td class="px-4 py-2 text-right font-bold">~496 sq.ft</td>
             </tr>
           </tbody>
           <tfoot>
             <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
               <td class="px-4 py-2.5 font-sans">TOTAL (v9 G+1 + Roof Utility)</td>
               <td class="px-4 py-2.5 text-emerald-700">~1,857 sq.ft</td>
-              <td class="px-4 py-2.5 text-sky-700">~483 sq.ft</td>
-              <td class="px-4 py-2.5 text-right text-red-700">~2,340 sq.ft</td>
+              <td class="px-4 py-2.5 text-sky-700">~893 sq.ft</td>
+              <td class="px-4 py-2.5 text-right text-red-700">~2,750 sq.ft</td>
             </tr>
           </tfoot>
         </table>
@@ -553,7 +553,7 @@
               <td class="px-4 py-2 text-right">0</td>
               <td class="px-4 py-2 font-sans text-[11px] muted-text">
                 <strong>Doors:</strong> Stair Mumty Terrace Exit (3'0"), Store Room (2'6") &bull; <em>WM moved indoors
-                  to 1F Foyer (beside Duplex Bath)</em>
+                  under 1F NW stair turn (zero basin splash)</em>
               </td>
             </tr>
           </tbody>
@@ -586,6 +586,11 @@
     const PLOT_W = 28.667;     // 28'8" South -> North (X-axis, +2" North setback!)
     const PLOT_H = 47.0;       // 47'0" West (Rear) -> East (Front Road) (Y-axis)
     const FRONT_EDGE = 46.5;   // Built front cantilever edge (0'6" inside front plot line)
+    const COMP_W = 5 / 12;     // 5" thick compound wall along W/S/N plot perimeter
+    const SLAB_GAP = 0.5;      // 6" from plot line (5" compound wall + 1" clear gap inside perimeter)
+    const SLAB_X0 = SLAB_GAP;
+    const SLAB_X1 = PLOT_W - SLAB_GAP;
+    const SLAB_Y0 = SLAB_GAP;
     const SCALE = 10.6;        // SVG px per foot
     const OX = 46;             // Left margin (px)
     const OY = 44;             // Top margin (px)
@@ -648,6 +653,8 @@
           wallOuter: '#e0f2fe',
           wallInner: '#93c5fd',
           wallAccent: '#fbbf24',
+          compoundWall: '#475569',
+          slabParapet: '#64748b',
           gridLine: 'rgba(56, 189, 248, 0.30)',
           beamLine: '#fbbf24',
           dimLine: '#7dd3fc',
@@ -682,6 +689,8 @@
         wallOuter: '#0f172a',
         wallInner: '#334155',
         wallAccent: '#b45309',
+        compoundWall: '#cbd5e1',
+        slabParapet: '#475569',
         gridLine: 'rgba(100, 116, 139, 0.32)',
         beamLine: '#0284c7',
         dimLine: '#64748b',
@@ -975,13 +984,30 @@
 
       // Plot boundary & setback ground
       out += rect(0, 0, PLOT_W, PLOT_H, p.plotBg, p.plotBorder, 1.1, '4,2.5');
+      // 5" thick compound wall along West, South & North perimeter (leaves 1" clear to 6" slab line)
+      out += rect(0, 0, PLOT_W, COMP_W, p.compoundWall, 'none');
+      out += rect(0, 0, COMP_W, PLOT_H, p.compoundWall, 'none');
+      out += rect(PLOT_W - COMP_W, 0, COMP_W, PLOT_H, p.compoundWall, 'none');
+      // Extended 1F / Roof slab across plot (6" from plot line = 1" clear inside 5" compound wall)
+      if (floorId === 'f1' || floorId === 'f2' || floorId === 'oht') {
+        out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, p.terraceBg, p.beamLine, 1.0, '3,2');
+      }
       // Main built house slab background
       out += rect(2.0, 2.0, 24.0, FRONT_EDGE - 2.0, p.floorBg, 'none');
+      if (floorId === 'gf' && state.showCantilever) {
+        out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, 'none', p.beamLine, 0.85, '4,3');
+      }
 
       // Setback Labels
-      out += text(PLOT_W / 2, 0.95, 'WEST (REAR) SETBACK 2\'0"', p.dimText, 5.2, 600, 'middle', true);
-      out += text(1.0, PLOT_H * 0.5, 'SOUTH SETBACK 2\'0"', p.dimText, 4.9, 600, 'middle', true, -90);
-      out += text(27.35, PLOT_H * 0.45, 'NORTH SETBACK 2\'8"', p.dimText, 4.9, 600, 'middle', true, 90);
+      if (floorId === 'f1' || floorId === 'f2' || floorId === 'oht') {
+        out += text(PLOT_W / 2, 1.2, 'W SLAB EXT. 1\'6" (6" PLOT • 1" CLEAR / 5" COMP.)', p.beamLine, 4.1, 700, 'middle', true);
+        out += text(1.2, PLOT_H * 0.5, 'S SLAB EXT. 1\'6" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, -90);
+        out += text(27.15, PLOT_H * 0.45, 'N SLAB EXT. 2\'2" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, 90);
+      } else {
+        out += text(PLOT_W / 2, 0.95, 'WEST SETBACK 2\'0" (5" COMP. + 1" CLEAR TO 1F SLAB)', p.dimText, 4.2, 600, 'middle', true);
+        out += text(1.0, PLOT_H * 0.5, 'SOUTH SETBACK 2\'0"', p.dimText, 4.9, 600, 'middle', true, -90);
+        out += text(27.35, PLOT_H * 0.45, 'NORTH SETBACK 2\'8"', p.dimText, 4.9, 600, 'middle', true, 90);
+      }
       out += text(PLOT_W / 2, 48.0, 'EAST — 30\'0" ROAD (FRONT ENTRY)', p.dimText, 5.4, 700, 'middle', true);
 
       // Vastu Zone Overlay
@@ -1365,9 +1391,16 @@
       out += line(18.75, pBathBotY + 1.2, 18.75, 1.9, '#0284c7', 1.15, '2.5,2');
       out += `<path d="M ${sx(18.35)} ${sy(2.55)} L ${sx(18.75)} ${sy(1.85)} L ${sx(19.15)} ${sy(2.55)}" fill="none" stroke="#0284c7" stroke-width="1.05" />`;
       out += text(18.3, 1.25, '6" EXHAUST', '#0369a1', 1.45, 700, 'middle', true);
-      // Inverter + Battery tucked neatly under the flat NW turn landing corner (4" clear of West wall!)
-      out += rect(19.8, 3.15, 2.2, 1.7, p.openBg, '#d97706', 0.85, '2,1.5');
-      out += text(20.9, 4.0, 'INVERTER', '#b45309', 1.75, 700, 'middle', true);
+      // Under-Stair Storage tucked neatly under the flat NW turn landing (6'2" clear headroom)
+      out += rect(19.65, 3.05, 5.3, 2.2, p.openBg, p.furnStroke, 0.85, '2,1.5');
+      out += text(22.3, 4.15, 'UNDER-STAIR STORAGE (6\'2" CLR)', p.textMuted, 1.7, 700, 'middle', true);
+      // Extra Wash Basin (Option A) on North wall just past Flight 2 (11'0" headroom, through-wall N drain)
+      out += rect(23.85, 11.5, 1.4, 2.0, p.wetBg, '#0284c7', 0.8);
+      out += `<ellipse cx="${sx(24.55)}" cy="${sy(12.5)}" rx="${sw(0.32)}" ry="${sw(0.46)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.65" />`;
+      out += text(23.05, 12.5, 'BASIN', '#0369a1', 1.75, 700, 'middle', true, 90);
+      // Inverter + Battery tucked behind the 3" wood TV screen against the North wall
+      out += rect(23.35, m.hidingInnerY - 1.75, 1.9, 1.6, p.openBg, '#d97706', 0.85, '2,1.5');
+      out += text(24.3, m.hidingInnerY - 0.95, 'INVERTER', '#b45309', 1.65, 700, 'middle', true);
 
       // Furniture & Fixtures
       if (state.showFurniture) {
@@ -1431,7 +1464,12 @@
       // South exterior wall with 2'6" Kitchen-side Utility Door (Y = r3-3.3..r3-0.8, clear of Work Desk & Pillar A3!)
       const sDoorTop = r3 - 3.3, sDoorBot = sDoorTop + 2.5;
       out += wall(2.375, 2.375, 2.375, sDoorTop, 0.75, p.wallOuter);
-      out += wall(2.375, sDoorBot, 2.375, FRONT_EDGE, 0.75, p.wallOuter);
+      const wallWOut = SLAB_Y0 + 0.375;
+      const wallSOut = SLAB_X0 + 0.375;
+      const wallNOut = SLAB_X1 - 0.375;
+      out += wall(2.375, sDoorBot, 2.375, r4, 0.75, p.wallOuter);
+      out += wall(wallSOut, r4, 2.375, r4, 0.75, p.wallOuter);
+      out += wall(wallSOut, r4, wallSOut, FRONT_EDGE, 0.75, p.wallOuter);
       const nDoorTop = r3 + 1.25;
       const nDoorBot = nDoorTop + 3.0;             // 3'0" North-facing Living Hall door (centered: 1'3" jamb each side!)
       out += wall(25.625, 2.375, 25.625, nDoorTop, 0.75, p.wallOuter);
@@ -1440,10 +1478,12 @@
       out += rect(26.02, r3 - 5.8, 1.15, 1.5, p.wetBg, '#0284c7', 0.72);
       out += `<ellipse cx="${sx(26.6)}" cy="${sy(r3 - 5.05)}" rx="${sw(0.32)}" ry="${sw(0.42)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.6" />`;
       out += text(26.6, r3 - 6.35, 'EXT. BASIN', '#0369a1', 2.0, 700, 'middle', true);
-      out += wall(2.375, FRONT_EDGE, 14.0, FRONT_EDGE, 0.75, p.wallOuter);
-      // Balcony Railing (extends cleanly to pushed-back Main Door wall!)
-      out += line(14.0, FRONT_EDGE, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
-      out += line(25.625, f1EntryY, 25.625, FRONT_EDGE, p.wallAccent, 2.2);
+      out += wall(wallSOut, FRONT_EDGE, 14.0, FRONT_EDGE, 0.75, p.wallOuter);
+      // Balcony Railing (front bay steps out to match extended 1F slab!)
+      out += line(14.0, FRONT_EDGE, wallNOut, FRONT_EDGE, p.wallAccent, 2.2);
+      out += line(25.625, f1EntryY, 25.625, r4, p.wallAccent, 2.2);
+      out += line(25.625, r4, wallNOut, r4, p.wallAccent, 2.2);
+      out += line(wallNOut, r4, wallNOut, FRONT_EDGE, p.wallAccent, 2.2);
 
       // Front Main Wall: Kitchen extended flush to Row 4 (7'0" A4–B4 Ext. Stair!); Main Door @ f1EntryY
       out += wall(2.375, gfKitEndY, 14.0, gfKitEndY, 0.65, p.wallOuter);
@@ -1553,8 +1593,9 @@
 
       let out = drawBaseFrame(p, 'f2');
 
-      // Zone fills: Rear A1-C2 = Duplex Bed+Bath | Front = Full 1BHK (Hall at B3-C4 terrace!) + 11'6"×6'6" NE Balcony!
-      out += rect(2.375, r2, 23.25, FRONT_EDGE - r2, p.terraceBg, 'none');                             // NE Front Balcony (11'6"×6'6") + A4-B4 Stair landing
+      // Zone fills: Rear A1-C2 = Duplex Bed+Bath | Front = Full 1BHK (Hall at B3-C4 terrace!) + Extended NE Balcony!
+      out += rect(2.375, r2, 23.25, r4 - r2, p.terraceBg, 'none');
+      out += rect(SLAB_X0, r4, SLAB_X1 - SLAB_X0, FRONT_EDGE - r4, p.terraceBg, 'none');               // Extended Front Balcony + A4-B4 Stair landing
       // No open vent gap — full flush to Row 4 with GF-matched 7'10"×7'6" SE Kitchen + 3'0"×5'0" Pooja!
       const bhkHallEndY = r4;                                                  // 1BHK Hall 11'0"×10'0" flush to Row 4 -> 11'6"×7'0" NE Balcony!
       out += rect(2.375, r2, 11.625, r4 - r2, p.floorBg, 'none');                                      // 1BHK SSW Bath + Dining + SE Kitchen + Pooja
@@ -1577,6 +1618,10 @@
       // External A4–B4 Stair (MAIN ENTRY to 1BHK!) + Internal E→W Stair (PRIVATE Duplex Bed!)
       out += drawExternalStair(p, 'f1');
       out += drawInternalUStair(p, true);
+      // Washing Machine (2'2"×2'2") tucked neatly under the flat NW 1F→Roof turn landing (zero basin splash, ~5'5" clear!)
+      out += rect(19.8, 3.05, 2.2, 2.2, p.wetBg, '#0284c7', 0.85, '2,1.5');
+      out += `<circle cx="${sx(20.9)}" cy="${sy(4.15)}" r="${sw(0.62)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.65" />`;
+      out += text(20.9, 4.15, 'WM', '#0369a1', 1.85, 700, 'middle', true);
 
       // Furniture & Fixtures
       if (state.showFurniture) {
@@ -1594,13 +1639,10 @@
         out += rect(3.0, 2.65, 10.0, 1.5, p.floorBg, p.furnStroke, 0.72);
         out += text(8.0, 3.4, 'SHELF 10\'×1\'6"', p.textMuted, 1.8, 700, 'middle', true);
         out += drawToiletFixtures(14.25, m.innerWestY + 0.1, m.bathX1 - 14.475, att1Depth - 0.2, p, 'common-top');
-        out += rect(14.4, att1BotY + 0.2, 2.0, 1.25, p.furnFill, p.furnStroke, 0.8);
-        out += `<ellipse cx="${sx(15.4)}" cy="${sy(att1BotY + 0.82)}" rx="${sw(0.44)}" ry="${sw(0.3)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.65" />`;
-        out += text(15.4, att1BotY + 1.85, 'BASIN', p.textMuted, 2.65, 700, 'middle', true);
-        // Washing Machine (2'2"×2'2") tucked cleanly in 1F Foyer beside Duplex Bath wet wall (full gravity pressure!)
-        out += rect(16.95, att1BotY + 0.25, 2.2, 2.2, p.wetBg, '#0284c7', 0.85);
-        out += `<circle cx="${sx(18.05)}" cy="${sy(att1BotY + 1.35)}" r="${sw(0.65)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.65" />`;
-        out += text(18.05, att1BotY + 2.95, 'WM', '#0369a1', 2.4, 700, 'middle', true);
+        const basinCx = (14.25 + m.bathX1 - 0.2) / 2;
+        out += rect(basinCx - 1.0, att1BotY + 0.2, 2.0, 1.25, p.furnFill, p.furnStroke, 0.8);
+        out += `<ellipse cx="${sx(basinCx)}" cy="${sy(att1BotY + 0.82)}" rx="${sw(0.44)}" ry="${sw(0.3)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.65" />`;
+        out += text(basinCx, att1BotY + 1.85, 'BASIN', p.textMuted, 2.65, 700, 'middle', true);
         // Front 1BHK SSW Bath + Dining + FULL SE Agni Kitchen (A2-B4)
         out += drawToiletFixtures(2.3, r2 + 0.2, 7.5, 3.6, p, 'horiz-indian');
         out += rect(2.6, r3 + 0.6, 1.8, r4 - r3 - 5.15, p.furnFill, p.furnStroke, 0.8);                // Shortened South leg (exact 2'6" gap to East counter!)
@@ -1640,21 +1682,30 @@
         out += text(20.85, bed2EndY_f + 1.2, 'TV 32"', p.textMuted, 1.65, 700, 'middle', true);
       }
 
-      // NE Front Balcony Planter
-      out += rect(17.8, 43.8, 6.8, 1.8, 'rgba(16,185,129,0.22)', '#059669', 0.8);
-      out += text(21.2, 44.7, 'PLANTERS', '#047857', 2.7, 700, 'middle', true);
-      out += roomLabel(20.0, bhkHallEndY + (FRONT_EDGE - bhkHallEndY) * 0.48, 'FRONT BALCONY', `11'6"×${fmtFt(FRONT_EDGE - bhkHallEndY)}`, p, 'NE');
+      const wallWOut = SLAB_Y0 + 0.375;
+      const wallSOut = SLAB_X0 + 0.375;
+      const wallNOut = SLAB_X1 - 0.375;
 
-      // Rainwater Harvesting Downspouts (4 green corners)
-      [[3.1, 3.1], [24.8, 3.1], [3.1, 45.6], [24.8, 45.6]].forEach(([dx, dy]) => {
+      // NE Front Balcony Planter
+      out += rect(18.6, 43.8, 6.8, 1.8, 'rgba(16,185,129,0.22)', '#059669', 0.8);
+      out += text(22.0, 44.7, 'PLANTERS', '#047857', 2.7, 700, 'middle', true);
+      out += roomLabel(20.9, bhkHallEndY + (FRONT_EDGE - bhkHallEndY) * 0.48, 'FRONT BALCONY', `${fmtFt(wallNOut - 14.0)}×${fmtFt(FRONT_EDGE - bhkHallEndY)}`, p, 'NE');
+
+      // Rainwater Harvesting Downspouts (4 green corners at outer parapet corners)
+      [[wallSOut + 0.7, wallWOut + 0.7], [wallNOut - 0.7, wallWOut + 0.7], [wallSOut + 0.7, 45.6], [wallNOut - 0.7, 45.6]].forEach(([dx, dy]) => {
         out += `<circle cx="${sx(dx)}" cy="${sy(dy)}" r="${sw(0.32)}" fill="#10b981" stroke="#065f46" stroke-width="0.7" />`;
       });
 
-      // Outer 9" Parapet Walls around full terrace + 1F outer walls
+      // Mini compound / parapet wall all around the extended 1F slab edge (no slab sticking out!)
+      out += wall(wallSOut, wallWOut, wallNOut, wallWOut, 0.5, p.slabParapet);
+      out += wall(wallSOut, wallWOut, wallSOut, FRONT_EDGE, 0.65, p.slabParapet);
+      out += wall(wallNOut, wallWOut, wallNOut, FRONT_EDGE, 0.65, p.slabParapet);
+      out += wall(wallSOut, FRONT_EDGE, wallNOut, FRONT_EDGE, 0.75, p.slabParapet);
+
+      // 1F Room Outer Structural Walls (9" on 24'0" × 44'6" pillar line)
       out += wall(2.375, 2.375, 25.625, 2.375, 0.75, p.wallOuter);
-      out += wall(2.375, 2.375, 2.375, FRONT_EDGE, 0.75, p.wallOuter);
-      out += wall(25.625, 2.375, 25.625, FRONT_EDGE, 0.75, p.wallOuter);
-      out += wall(2.375, FRONT_EDGE, 25.625, FRONT_EDGE, 0.75, p.wallOuter);
+      out += wall(2.375, 2.375, 2.375, r4, 0.75, p.wallOuter);
+      out += wall(25.625, 2.375, 25.625, r4, 0.75, p.wallOuter);
 
       // Row 2 Separation Wall (South half @ r2; North Bed 2 11'0"×11'0" pushed 6" West: bed2StartY = r3-11'6" -> bed2EndY = r3-0'6"!)
       const bed2StartY = r3 - 11.5;
@@ -1971,11 +2022,15 @@
       const r2 = state.r2, r3 = state.r3, r4 = state.r4;
       let out = drawBaseFrame(p, 'oht');
 
-      // Lower front balcony / external stair area (dashed lighter surface)
-      out += rect(2.375, 2.375, 23.25, FRONT_EDGE - 2.375, p.terraceBg, 'none');
+      const wallWOut = SLAB_Y0 + 0.375;
+      const wallSOut = SLAB_X0 + 0.375;
+      const wallNOut = SLAB_X1 - 0.375;
 
-      // Full v9 1F Roof Slab — extended full 6'6" to FRONT_EDGE (24'0" × 44'2" = ~1,059 sft) for full rain protection!
-      out += rect(2.375, 2.375, 23.25, FRONT_EDGE - 2.375, p.floorBg, p.wallOuter, 1.15);
+      // Full extended Roof Slab (6" from W/S/N plot perimeter = 1" clear inside 5" compound wall)
+      out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, p.floorBg, p.wallOuter, 1.15);
+
+      // Dashed structural beam / 1F wall line below (24'0" × 44'2")
+      out += rect(2.375, 2.375, 23.25, FRONT_EDGE - 2.375, 'none', p.dimLine, 0.75, '3,3');
 
       // Subtle grid lines across roof slab
       out += line(14.0, 2.375, 14.0, r4, p.dimLine, 0.7, '3,3');
@@ -2048,21 +2103,21 @@
       out += roomLabel(20.6, sitY0 + 3.3, 'L-CEMENT SIT-OUT', '8\'×8\' • NE (CENTERED)', p, '1\'9" to R3/R4 • Light Pergola');
       out += drawExternalStair(p, 'oht');
       // External Stair 4" RCC Canopy / Headroom Box — styled to match the NW Internal Stair Mumty!
-      out += rect(2.375, r4, 11.625, FRONT_EDGE - r4, p.floorBg, p.wallOuter, 1.25);
-      out += wall(2.375, r4, 14.0, r4, 0.5, p.wallOuter);
-      out += roomLabel(8.18, r4 + (FRONT_EDGE - r4) / 2, 'EXT. STAIR CANOPY', `11'6"×${fmtFt(FRONT_EDGE - r4)} • 4" RCC`, p, '3-Side Walls • Open Exit (No Lock)');
-      out += roomLabel(19.8, r4 + (FRONT_EDGE - r4) / 2, 'FRONT ROOF DECK (NE)', `11'6"×${fmtFt(FRONT_EDGE - r4)}`, p, 'Full Rain Cover • Above 1F Balcony');
+      out += rect(wallSOut, r4, 14.0 - wallSOut, FRONT_EDGE - r4, p.floorBg, p.wallOuter, 1.25);
+      out += wall(wallSOut, r4, 14.0, r4, 0.5, p.wallOuter);
+      out += roomLabel(7.45, r4 + (FRONT_EDGE - r4) / 2, 'EXT. STAIR CANOPY', `${fmtFt(14.0 - wallSOut)}×${fmtFt(FRONT_EDGE - r4)} • 4" RCC`, p, '3-Side Walls • Open Exit (No Lock)');
+      out += roomLabel(20.9, r4 + (FRONT_EDGE - r4) / 2, 'FRONT ROOF DECK (NE)', `${fmtFt(wallNOut - 14.0)}×${fmtFt(FRONT_EDGE - r4)}`, p, 'Full Rain Cover • Above 1F Balcony');
 
-      // Rainwater Harvesting Downspouts (4 green corners — East downspouts at front slab edge!)
-      [[3.1, 3.1], [24.8, 3.1], [3.1, FRONT_EDGE - 0.8], [24.8, FRONT_EDGE - 0.8]].forEach(([dx, dy]) => {
+      // Rainwater Harvesting Downspouts (4 green corners at outer parapet corners!)
+      [[wallSOut + 0.7, wallWOut + 0.7], [wallNOut - 0.7, wallWOut + 0.7], [wallSOut + 0.7, FRONT_EDGE - 0.8], [wallNOut - 0.7, FRONT_EDGE - 0.8]].forEach(([dx, dy]) => {
         out += `<circle cx="${sx(dx)}" cy="${sy(dy)}" r="${sw(0.32)}" fill="#10b981" stroke="#065f46" stroke-width="0.7" />`;
       });
 
-      // Outer 9" Parapet Walls around full extended Roof Slab (incl. 6'6" front rain cover!)
-      out += wall(2.375, 2.375, 25.625, 2.375, 0.75, p.wallOuter);
-      out += wall(2.375, 2.375, 2.375, FRONT_EDGE, 0.75, p.wallOuter);
-      out += wall(25.625, 2.375, 25.625, FRONT_EDGE, 0.75, p.wallOuter);
-      out += wall(2.375, FRONT_EDGE, 25.625, FRONT_EDGE, 0.65, p.wallOuter);
+      // Outer 9" Parapet Walls all the way around the extended Roof Slab (no slab sticking out!)
+      out += wall(wallSOut, wallWOut, wallNOut, wallWOut, 0.75, p.slabParapet);
+      out += wall(wallSOut, wallWOut, wallSOut, FRONT_EDGE, 0.75, p.slabParapet);
+      out += wall(wallNOut, wallWOut, wallNOut, FRONT_EDGE, 0.75, p.slabParapet);
+      out += wall(wallSOut, FRONT_EDGE, wallNOut, FRONT_EDGE, 0.65, p.slabParapet);
       // Dashed beam line along Row 4 below (SE cantilever support line)
       out += line(2.375, r4, 25.625, r4, p.dimLine, 1.1, '4,3');
 

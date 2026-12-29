@@ -18,7 +18,9 @@
       --text-muted: #64748b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -27,11 +29,30 @@
       margin: 0;
     }
 
-    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
-    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
-    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
-    .muted-text { color: var(--text-muted); }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border-color: var(--border-ui);
+      color: var(--text-ui);
+    }
+
+    .subtle-box {
+      background: var(--bg-subtle);
+      border-color: var(--border-ui);
+    }
+
+    .toggle-chip {
+      background: var(--bg-subtle);
+      border-color: var(--border-ui);
+      color: var(--text-ui);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+    }
 
     .thumb {
       width: 100%;
@@ -60,7 +81,8 @@
   <header class="surface-card border-b sticky top-0 z-30 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-red-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+        <div
+          class="w-8 h-8 rounded-lg bg-red-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
           3D
         </div>
         <div>
@@ -94,7 +116,8 @@
     <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
   </main>
 
-  <div id="lightbox" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div id="lightbox" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-label="Image preview">
     <button type="button" id="lbClose"
       class="absolute top-4 right-4 px-3 py-1.5 rounded-md bg-white/10 text-white text-xs font-semibold border border-white/20 hover:bg-white/20">
       Close
@@ -138,7 +161,7 @@
         caption: 'Side wall with chevron entry door, living windows, balcony, and stair tower.'
       },
       {
-        src: 'real-views/02_top_ground_floor.png',
+        src: 'real-views/02_top_ground_floor.jpg',
         title: 'Ground Floor — Top View',
         caption: 'Parents’ bedroom, two baths, living, kitchen, pooja, and the front porch stair.'
       },

@@ -561,7 +561,7 @@
             <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
               <td class="px-4 py-2.5 font-sans">TOTAL (Whole House)</td>
               <td class="px-4 py-2.5 text-right text-sky-700">16</td>
-              <td class="px-4 py-2.5 text-right text-emerald-700">9</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700">8</td>
               <td class="px-4 py-2.5 text-right text-amber-700">3</td>
               <td class="px-4 py-2.5 font-sans text-[11px] font-semibold">28 total openings (16 doors = 19 leaves incl.
                 3 double-leaf; 12 windows + vents)</td>
@@ -1394,10 +1394,10 @@
       // Under-Stair Storage tucked neatly under the flat NW turn landing (6'2" clear headroom)
       out += rect(19.65, 3.05, 5.3, 2.2, p.openBg, p.furnStroke, 0.85, '2,1.5');
       out += text(22.3, 4.15, 'UNDER-STAIR STORAGE (6\'2" CLR)', p.textMuted, 1.7, 700, 'middle', true);
-      // Extra Wash Basin (Option A) on North wall just past Flight 2 (11'0" headroom, through-wall N drain)
-      out += rect(23.85, 11.5, 1.4, 2.0, p.wetBg, '#0284c7', 0.8);
-      out += `<ellipse cx="${sx(24.55)}" cy="${sy(12.5)}" rx="${sw(0.32)}" ry="${sw(0.46)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.65" />`;
-      out += text(23.05, 12.5, 'BASIN', '#0369a1', 1.75, 700, 'middle', true, 90);
+      // Extra Wash Basin (Option A) on North wall 1.5' closer to C2 (Y=13'0"–15'0", 11'0" headroom, through-wall N drain)
+      out += rect(23.85, 13.0, 1.4, 2.0, p.wetBg, '#0284c7', 0.8);
+      out += `<ellipse cx="${sx(24.55)}" cy="${sy(14.0)}" rx="${sw(0.32)}" ry="${sw(0.46)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.65" />`;
+      out += text(23.05, 14.0, 'BASIN', '#0369a1', 1.75, 700, 'middle', true, 90);
       // Inverter + Battery tucked behind the 3" wood TV screen against the North wall
       out += rect(23.35, m.hidingInnerY - 1.75, 1.9, 1.6, p.openBg, '#d97706', 0.85, '2,1.5');
       out += text(24.3, m.hidingInnerY - 0.95, 'INVERTER', '#b45309', 1.65, 700, 'middle', true);
@@ -1474,10 +1474,12 @@
       const nDoorBot = nDoorTop + 3.0;             // 3'0" North-facing Living Hall door (1'0" jamb at R3, 0'9" at Main Door!)
       out += wall(25.625, 2.375, 25.625, nDoorTop, 0.75, p.wallOuter);
       out += wall(25.625, nDoorBot, 25.625, f1EntryY, 0.75, p.wallOuter);
-      // Compact wall-hung Outdoor Washbasin (18"×14") tucked just West of Living N window (solid wall behind L-TV!)
-      out += rect(26.02, r3 - 5.8, 1.15, 1.5, p.wetBg, '#0284c7', 0.72);
-      out += `<ellipse cx="${sx(26.6)}" cy="${sy(r3 - 5.05)}" rx="${sw(0.32)}" ry="${sw(0.42)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.6" />`;
-      out += text(26.6, r3 - 6.35, 'EXT. BASIN', '#0369a1', 2.0, 700, 'middle', true);
+      // Under-Stair Utility Sink + Leg Wash Pad (4'6"×2'2") right outside Kitchen Sink window (7'6"–11'0" headroom!)
+      out += rect(9.0, r4 + 0.45, 4.5, 2.2, p.wetBg, '#0284c7', 0.85, '2,1.5');
+      out += rect(10.55, r4 + 0.55, 2.0, 1.15, p.floorBg, '#0284c7', 0.72);
+      out += `<ellipse cx="${sx(11.55)}" cy="${sy(r4 + 1.12)}" rx="${sw(0.45)}" ry="${sw(0.32)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="0.6" />`;
+      out += `<circle cx="${sx(9.75)}" cy="${sy(r4 + 1.55)}" r="${sw(0.24)}" fill="none" stroke="#0284c7" stroke-width="0.72" />`;
+      out += text(11.4, r4 + 2.18, 'EXT. SINK + LEG WASH', '#0369a1', 1.65, 700, 'middle', true);
       out += wall(wallSOut, FRONT_EDGE, 14.0, FRONT_EDGE, 0.75, p.wallOuter);
       // Balcony Railing (front bay steps out to match extended 1F slab!)
       out += line(14.0, FRONT_EDGE, wallNOut, FRONT_EDGE, p.wallAccent, 2.2);
@@ -1515,9 +1517,9 @@
       out += wall(14.0, r3, 14.0, gfKitEndY, 0.55, p.wallInner);
       out += line(2.75, r3, 13.7, r3, p.dimLine, 0.9, '3,3');
 
-      // Pooja Room (4'0" × 6'0") spans cleanly from Row 3 (B3 = 28'6") to Front Entrance wall (f1EntryY = 34'6")!
+      // Pooja Room (4'0" × 5'0") spans cleanly from Row 3 (B3 = 29'6") to Front Entrance wall (f1EntryY = 34'6")!
       const poojaBot = f1EntryY;
-      const poojaTop = Math.max(r3, poojaBot - 6.0);
+      const poojaTop = Math.max(r3, poojaBot - 5.0);
       out += wall(14.0, poojaTop, 15.2, poojaTop, 0.45, p.wallInner);
       out += wall(17.2, poojaTop, 18.4, poojaTop, 0.45, p.wallInner);
       out += wall(18.4, poojaTop, 18.4, poojaBot, 0.45, p.wallInner);
@@ -1721,7 +1723,7 @@
 
       // Front 1BHK Walls (A2-B4 Bath/Dining/SE Kitchen+Pooja flush to Row 4 + B2-C3 Bed + B3-C4 Hall!)
       const bhkBedEndY = r4;                                                   // Y = 40'0" flush against A4-B4 Ext. Stair!
-      const pTop = r4 - 5.0;                                                   // 3'0"×5'0" Pooja beside SE Kitchen!
+      const pTop = r4 - 4.0;                                                   // 3'0"×4'0" Pooja beside SE Kitchen!
       // 1BHK Bath (7'6"×4'0", SSW) — solid East wall + North-facing 2'2" door on X = 10.0 @ Y = r2+1.6..r2+3.8!
       out += wall(2.375, r2 + 4.0, 10.0, r2 + 4.0, 0.45, p.wallInner);
       out += wall(10.0, r2, 10.0, r2 + 1.6, 0.45, p.wallInner);
@@ -1733,7 +1735,7 @@
       out += wall(2.375, kitTopY, 10.8, kitTopY, 0.45, p.wallInner);
       out += wall(13.8, kitTopY, 14.0, kitTopY, 0.45, p.wallInner);
       out += line(14.0, kitTopY, 14.0, pTop, p.dimLine, 0.85, '3,3');            // Wide 6'0" open Hall→Kitchen/Pooja entry!
-      // 1BHK Pooja (3'0"×5'0", flush against Row 4 beside SE Kitchen!)
+      // 1BHK Pooja (3'0"×4'0", flush against Row 4 beside SE Kitchen!)
       out += wall(10.6, pTop, 11.4, pTop, 0.45, p.wallInner);
       out += wall(13.2, pTop, 14.0, pTop, 0.45, p.wallInner);
       out += wall(10.6, pTop, 10.6, r4, 0.45, p.wallInner);
@@ -1782,7 +1784,7 @@
       out += line(2.75, r3, 13.7, r3, p.dimLine, 0.9, '3,3');                                          // Open Hall-to-Kitchen header
       out += roomLabel(8.6, r2 + 6.0, '1BHK BEDROOM', `11'0"×${fmtFt(kitTopY - (r2 + 4.0))}`, p);
       out += roomLabel(6.5, kitTopY + (r4 - kitTopY) / 2, 'SE KITCHEN', `${fmtFt(10.6 - 2.75)}×${fmtFt(r4 - kitTopY)}`, p);
-      out += roomLabel(12.3, pTop + 2.5, 'POOJA', '3\'0"×5\'0"', p);
+      out += roomLabel(12.3, pTop + 2.0, 'POOJA', '3\'0"×4\'0"', p);
       out += roomLabel(19.6, bed2StartY + 5.5, 'DUPLEX BED 2', `11'0"×${fmtFt(bed2EndY_1F - bed2StartY)}`, p, 'North');
       out += roomLabel(20.0, bed2EndY_1F + (bhkHallEndY - bed2EndY_1F) / 2, '1BHK HALL', `11'0"×${fmtFt(bhkHallEndY - bed2EndY_1F)}`, p);
       out += text(23.1, bhkHallEndY + 0.95, 'MAIN DOOR', p.wallAccent, 3.6, 700, 'middle', true);

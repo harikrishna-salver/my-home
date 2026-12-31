@@ -438,8 +438,8 @@
             Store (9'×9') &amp; 5'×4' WM Alcove</p>
         </div>
         <span
-          class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">~2,236
-          WEIGHTED • ~2,750 GROSS</span>
+          class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">~2,339
+          WEIGHTED • ~2,955 GROSS</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -457,9 +457,9 @@
                   class="muted-text font-mono-tech font-normal">(11'6")</span></td>
               <td class="px-4 py-2">~846 sq.ft <span class="font-sans text-[10px] muted-text">(Suite, Baths, Work/Hall,
                   Kitchen, Pooja)</span></td>
-              <td class="px-4 py-2">~222 sq.ft <span class="font-sans text-[10px] muted-text">(11'6"×12'0" NE Front
-                  Sit-Out / Porch)</span></td>
-              <td class="px-4 py-2 text-right font-bold">1,068 sq.ft</td>
+              <td class="px-4 py-2">~427 sq.ft <span class="font-sans text-[10px] muted-text">(11'6"×12'0" NE Front
+                  Sit-Out + ~205 sft W/S/N Slab to 6" Gap)</span></td>
+              <td class="px-4 py-2 text-right font-bold">1,273 sq.ft</td>
             </tr>
             <tr>
               <td class="px-4 py-2 font-sans font-semibold">First Floor <span
@@ -484,8 +484,8 @@
             <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
               <td class="px-4 py-2.5 font-sans">TOTAL (v9 G+1 + Roof Utility)</td>
               <td class="px-4 py-2.5 text-emerald-700">~1,851 sq.ft</td>
-              <td class="px-4 py-2.5 text-sky-700">~899 sq.ft</td>
-              <td class="px-4 py-2.5 text-right text-red-700">~2,750 sq.ft</td>
+              <td class="px-4 py-2.5 text-sky-700">~1,104 sq.ft</td>
+              <td class="px-4 py-2.5 text-right text-red-700">~2,955 sq.ft</td>
             </tr>
           </tfoot>
         </table>
@@ -988,26 +988,15 @@
       out += rect(0, 0, PLOT_W, COMP_W, p.compoundWall, 'none');
       out += rect(0, 0, COMP_W, PLOT_H, p.compoundWall, 'none');
       out += rect(PLOT_W - COMP_W, 0, COMP_W, PLOT_H, p.compoundWall, 'none');
-      // Extended 1F / Roof slab across plot (6" from plot line = 1" clear inside 5" compound wall)
-      if (floorId === 'f1' || floorId === 'f2' || floorId === 'oht') {
-        out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, p.terraceBg, p.beamLine, 1.0, '3,2');
-      }
+      // Extended GF / 1F / Roof slab across plot (6" from plot line = 1" clear inside 5" compound wall)
+      out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, p.terraceBg, p.beamLine, 1.0, '3,2');
       // Main built house slab background
       out += rect(2.0, 2.0, 24.0, FRONT_EDGE - 2.0, p.floorBg, 'none');
-      if (floorId === 'gf' && state.showCantilever) {
-        out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, FRONT_EDGE - SLAB_Y0, 'none', p.beamLine, 0.85, '4,3');
-      }
 
       // Setback Labels
-      if (floorId === 'f1' || floorId === 'f2' || floorId === 'oht') {
-        out += text(PLOT_W / 2, 1.2, 'W SLAB EXT. 1\'6" (6" PLOT • 1" CLEAR / 5" COMP.)', p.beamLine, 4.1, 700, 'middle', true);
-        out += text(1.2, PLOT_H * 0.5, 'S SLAB EXT. 1\'6" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, -90);
-        out += text(27.15, PLOT_H * 0.45, 'N SLAB EXT. 2\'2" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, 90);
-      } else {
-        out += text(PLOT_W / 2, 0.95, 'WEST SETBACK 2\'0" (5" COMP. + 1" CLEAR TO 1F SLAB)', p.dimText, 4.2, 600, 'middle', true);
-        out += text(1.0, PLOT_H * 0.5, 'SOUTH SETBACK 2\'0"', p.dimText, 4.9, 600, 'middle', true, -90);
-        out += text(27.35, PLOT_H * 0.45, 'NORTH SETBACK 2\'8"', p.dimText, 4.9, 600, 'middle', true, 90);
-      }
+      out += text(PLOT_W / 2, 1.2, 'W SLAB EXT. 1\'6" (6" PLOT • 1" CLEAR / 5" COMP.)', p.beamLine, 4.1, 700, 'middle', true);
+      out += text(1.2, PLOT_H * 0.5, 'S SLAB EXT. 1\'6" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, -90);
+      out += text(27.15, PLOT_H * 0.45, 'N SLAB EXT. 2\'2" (1" CLEAR / 5" COMP.)', p.beamLine, 4.0, 700, 'middle', true, 90);
       out += text(PLOT_W / 2, 48.0, 'EAST — 30\'0" ROAD (FRONT ENTRY)', p.dimText, 5.4, 700, 'middle', true);
 
       // Vastu Zone Overlay

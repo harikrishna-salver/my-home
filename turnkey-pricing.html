@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnkey Pricing &amp; Specifications (Option 1) — 28'8" × 47'0" Duplex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.blueprint {
+      --bg-app: #071120;
+      --bg-surface: #0b192c;
+      --bg-subtle: #10233d;
+      --border-ui: #1e3a5f;
+      --text-ui: #e2e8f0;
+      --text-muted: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
+
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .chev { transform: rotate(90deg); }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .surface-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+          ₹
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+            Turnkey Pricing &amp; Specifications (Option 1) — 28'8" × 47'0"
+          </h1>
+          <p class="text-[11px] muted-text font-mono-tech">
+            v9 • G+1 • 4,095 SFT FULL PLOT RCC SLABS (GF 1,347 + 1F 1,347 + ROOF 1,401) • @ ₹2,000–₹2,100/SFT
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="index.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">← Floor Plan</a>
+        <a href="pricing.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Mestri Pricing</a>
+        <a href="turnkey-pricing.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-amber-700 bg-amber-600 text-white hover:bg-amber-700 transition">Turnkey Pricing</a>
+        <a href="material-options.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Material Options</a>
+        <a href="3d-viewer.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">3D View →</a>
+        <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint Mode</button>
+        <button type="button" id="btnPrint" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Turnkey Pricing Table -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">TURNKEY ESTIMATE (OPTION 1 SPECS) — 4,095 SFT FULL-PLOT RCC SLABS</h2>
+          <p class="text-[11px] muted-text">Full 28'8"×47'0" plot slab basis (no 6" gap deduction): 4,095 sft RCC (GF 1,347 + 1F 1,347 + Roof 1,401 incl. Mumty) — excl. 81 sft Store</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">ALL-IN: ₹101.92 L</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Cost Component</th>
+              <th class="px-4 py-2 font-semibold">Basis / Scope (from Plan &amp; Specs)</th>
+              <th class="px-4 py-2 font-semibold text-right">Estimated Cost</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+            <tr id="rowBaseA" class="cursor-pointer hover:opacity-90 transition" onclick="toggleBaseA()">
+              <td class="px-4 py-2 font-sans font-semibold"><span id="chevBaseA" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>A. Base Construction (Option 1)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>4,095 sft full-plot RCC slab area</strong> (GF 1,347 + 1F 1,347 + Roof 1,401 incl. Mumty; no 6" gap/stair deduction) @ ₹2,100/sft — <em>click to view 6 included items</em></td>
+              <td class="px-4 py-2 text-right font-bold">₹86.00 L</td>
+            </tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• Structural RCC Plinth Slab (1,347 sft)</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">Covered in Base Slab Area (GF 1,347 sft full plot)</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• 1F &amp; Roof Slab Overhang (~410 sft)</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">Covered in Base Slab Area (1F 1,347 + Roof 1,347 sft full plot)</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• 5" Compound Wall, Gate &amp; Paving</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">~122 rft W/S/N 5" compound wall w/ shallow footing, 1" sealed joint, steel sliding gate &amp; front pavers</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• UG Sump, Septic Tank &amp; Rainwater Pit</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">~7,000 L RCC sump, septic/soak pit, 4 corner SWR downspouts &amp; recharge pit</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• Overhead Tanks &amp; Booster Pump</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">2 × 1,000 L Sintex triple-layer tanks on +4'0" SW roof stand + 1 HP booster pump</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr class="base-a-sub hidden subtle-box"><td class="px-4 py-1.5 pl-8 font-sans text-[11px]">• External Stair 4" RCC Rain Canopy</td><td class="px-4 py-1.5 font-sans text-[11px] muted-text">Covered in Base Slab Area (Roof front deck, 13'10"×7'0")</td><td class="px-4 py-1.5 text-right text-[11px] text-emerald-700">Incl. in A</td></tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Borewell, Submersible Pump &amp; Panel <em>(Owner Scope)</em></td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">~250–450 ft drilling, casing, pump, starter &amp; riser pipe (arranged by owner)</td>
+              <td class="px-4 py-2 text-right">₹2.20 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">3.3 kW Waaree On-Grid Solar (6' Rack)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">6 × 550W panels, inverter, 6' cross-braced HDG rack, net meter (net of subsidy)</td>
+              <td class="px-4 py-2 text-right">₹2.10 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Approvals, SE Drawings &amp; EB Meters</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">G+1 sanction, PE/SE soft-soil structural design, dual-meter EB panel</td>
+              <td class="px-4 py-2 text-right">₹2.50 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">GF Kitchen Interiors &amp; Counter</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Modular cabinets, 20 mm Black Galaxy Granite, Carysil SS 304 sink &amp; chimney</td>
+              <td class="px-4 py-2 text-right">₹2.75 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">NE L-Sit-Out &amp; Pergola <em>(Waterproofing Incl. in A)</em></td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">8'×8' built-in cement bench &amp; 4-pillar pergola (Mumty/terrace waterproofing incl. in A)</td>
+              <td class="px-4 py-2 text-right">₹0.55 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">1F → Roof External Stair Flight</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">A4–B4 dog-leg RCC flight + Granite treads + SS 304 handrail</td>
+              <td class="px-4 py-2 text-right">₹0.80 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">9'×9' Store Room (Sheet Roof)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Brick walls + fibre-cement roofing sheets + GI flashing + UPVC/WPC door (material &amp; labour)</td>
+              <td class="px-4 py-2 text-right">₹0.72 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Contingency Buffer (5%)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">5% of Base Construction for material/labour swings</td>
+              <td class="px-4 py-2 text-right">₹4.30 L</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="subtle-box border-t font-mono-tech font-semibold">
+              <td class="px-4 py-2 font-sans" colspan="2">B. Subtotal — Plan &amp; Site Variables</td>
+              <td class="px-4 py-2 text-right text-sky-700">₹15.92 L</td>
+            </tr>
+            <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
+              <td class="px-4 py-2.5 font-sans" colspan="2">GRAND TOTAL (A + B) — Ready-to-Move Turnkey Estimate (4,095 sft @ ₹2,100/sft)</td>
+              <td class="px-4 py-2.5 text-right text-red-700">₹101.92 L</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-slate-200/60 text-[11px] muted-text space-y-1">
+        <div><strong>Note on Turnkey Billing:</strong> Billing the full 4,095 sft plot RCC slab area @ ₹2,100/sft totals <strong>₹101.92 L</strong> (most turnkey builders instead charge 0.5×–0.7× on the open Roof terrace / overhangs, which lowers the quote by ~₹19 L–₹26 L).</div>
+        <div><strong>Excluded:</strong> Land cost, Wardrobes/Beds/Loose Furniture, ACs, 1F 1BHK modular kitchen cabinets (granite slab + sink included), and interior false ceiling/lights.</div>
+      </div>
+    </section>
+
+    <!-- Merged: Builder Specification Schedule (Option 1) -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">BUILDER SPECIFICATION SCHEDULE (OPTION 1 — APPROVED BASELINE)</h2>
+          <p class="text-[11px] muted-text">For builder agreement / BOQ attachment — single approved brand &amp; material per category</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">GF 11'6" • 1F 10'6"</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold w-1/3">Category</th>
+              <th class="px-4 py-2 font-semibold">Approved Specification (Option 1)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60">
+            <tr><td class="px-4 py-2 font-semibold">Cement (RCC — Slabs &amp; Columns)</td><td class="px-4 py-2">UltraTech OPC 53 Grade</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Cement (Walls &amp; Plastering)</td><td class="px-4 py-2">UltraTech PPC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">TMT Steel (Fe 550D)</td><td class="px-4 py-2">JSW Neosteel</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Masonry Blocks</td><td class="px-4 py-2">Red Clay Bricks (1st Class)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Waterproofing</td><td class="px-4 py-2">Fosroc (Brushbond / Nitoproof)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Floor &amp; Wall Tiles</td><td class="px-4 py-2">Kajaria</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Tile Adhesive &amp; Grout</td><td class="px-4 py-2">MYK Laticrete</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Kitchen Sink (SS 304)</td><td class="px-4 py-2">Carysil</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">CPVC &amp; SWR Pipes</td><td class="px-4 py-2">Astral</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Sanitary &amp; CP Fittings</td><td class="px-4 py-2">Jaquar</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Overhead Water Tanks</td><td class="px-4 py-2">Sintex (Triple-Layer)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Electrical Wires (FRLS)</td><td class="px-4 py-2">Finolex</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Switches &amp; MCB/RCCB</td><td class="px-4 py-2">Legrand</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">3 Main Doors (GF 2 + 1F 1)</td><td class="px-4 py-2">Seasoned 1st-Quality CP Teak (Indian Teakwood — GF Main, GF North, 1F Main)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Pooja &amp; All Other Doors (13)</td><td class="px-4 py-2">Designer UPVC (Pooja) + Quality UPVC / Solid WPC Waterproof Door Sets</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Windows &amp; Bath Vents (9 + 3)</td><td class="px-4 py-2">Fenesta UPVC (3-Track w/ Mesh &amp; 10 mm MS Safety Grill)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Solar Panels (3.3 kW)</td><td class="px-4 py-2">Waaree (TOPCon / Mono-PERC) on 6' Cross-Braced HDG Rack</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Interior &amp; Exterior Paint</td><td class="px-4 py-2">Asian Paints (Royale / Apex Ultima)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Engineering Clauses -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <section class="surface-card rounded-xl border shadow-sm p-4 space-y-2">
+        <h3 class="font-bold text-sm border-b pb-1.5">1. Substructure &amp; Soft-Soil Foundation</h3>
+        <ul class="list-disc pl-4 space-y-1 muted-text">
+          <li><strong>Structural Design:</strong> PE/SE-certified drawings designed for soft soil bearing capacity.</li>
+          <li><strong>Footings &amp; Plinth Beams:</strong> Isolated/stepped RCC footings (M25) over 4" M10 PCC bed + anti-termite treatment; M25 plinth beams tying all 12 columns (A1–C4).</li>
+          <li><strong>RCC Plinth Slab:</strong> Full 27'8"×46'0" (1,273 sft) 4"–5" RCC plinth slab over compacted moorum + 200-micron LDPE DPM sheet.</li>
+          <li><strong>Compound Wall &amp; Joint:</strong> Independent 5" compound wall on shallow footing (0"–5"), separated by a 1" bitumen/PU-sealed isolation joint.</li>
+        </ul>
+      </section>
+
+      <section class="surface-card rounded-xl border shadow-sm p-4 space-y-2">
+        <h3 class="font-bold text-sm border-b pb-1.5">2. Superstructure, Cantilevers &amp; Roof</h3>
+        <ul class="list-disc pl-4 space-y-1 muted-text">
+          <li><strong>Concrete &amp; Steel:</strong> M25 (columns/beams/slabs) + Fe 550D TMT bars, machine-mixed &amp; vibrated.</li>
+          <li><strong>Extended Slabs:</strong> 1F &amp; Roof slabs extended to 27'8"×46'0" (1'6" W/S, 2'2" N overhang; 7'0" East cantilever from Row 4 — no Row 5) with continuous 1/2" underside drip mould.</li>
+          <li><strong>NW Stair Landing:</strong> Flush band at landing edge (no drop beam) to maintain 6'2" clear headroom.</li>
+          <li><strong>Roof Structures:</strong> 6'×9' RCC Mumty, 13'10"×7'0" 4" RCC Ext. Stair canopy (3-side walls, open exit), and 9'×9' Store (brick walls + fibre-cement sheets).</li>
+        </ul>
+      </section>
+
+      <section class="surface-card rounded-xl border shadow-sm p-4 space-y-2">
+        <h3 class="font-bold text-sm border-b pb-1.5">3. Masonry, Waterproofing &amp; Finishes</h3>
+        <ul class="list-disc pl-4 space-y-1 muted-text">
+          <li><strong>Walls:</strong> 9" external masonry (CM 1:6) + 4.5"–5" internal partitions (CM 1:4) w/ sill &amp; lintel bands; 3" WPC/teak-finish vertical louver screen in GF Living.</li>
+          <li><strong>Plaster &amp; Waterproofing:</strong> 18–20 mm external 2-coat sand-faced plaster; 12 mm smooth internal plaster; Fosroc 2K waterproofing in baths (7'0" high) &amp; terrace UV membrane (1:80 slope to 4 downspouts).</li>
+          <li><strong>Flooring &amp; Counters:</strong> Kajaria GVT/anti-skid tiles w/ MYK Laticrete adhesive/grout; 20 mm flamed Granite stair treads; 20 mm Black Galaxy Granite kitchen counters.</li>
+        </ul>
+      </section>
+
+      <section class="surface-card rounded-xl border shadow-sm p-4 space-y-2">
+        <h3 class="font-bold text-sm border-b pb-1.5">4. Plumbing, Electrical &amp; Solar</h3>
+        <ul class="list-disc pl-4 space-y-1 muted-text">
+          <li><strong>Plumbing:</strong> Astral CPVC SDR-11 supply (tested @ 10 kg/cm²) &amp; SWR Type-B drainage; Jaquar sanitary &amp; CP; 2×1,000 L Sintex OHT on +4'0" SW stand; ~7,000 L UG sump &amp; septic/recharge pit.</li>
+          <li><strong>Electrical:</strong> Finolex FRLS copper wiring (1.5 / 2.5 / 4.0 / 6.0 sq.mm); Legrand switches, MCB &amp; 30 mA RCCB DBs for GF &amp; 1F; dual EB meters; 2 chemical earthing pits.</li>
+          <li><strong>Inverter &amp; Solar:</strong> Inverter provision behind GF 3" wood TV screen; 3.3 kW (6×550W) Waaree on-grid solar tilted 15° South on 6' HDG rack.</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    function toggleBaseA() {
+      const rows = document.querySelectorAll('.base-a-sub');
+      const chev = document.getElementById('chevBaseA');
+      let isHidden = true;
+      rows.forEach(r => {
+        r.classList.toggle('hidden');
+        isHidden = r.classList.contains('hidden');
+      });
+      chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(90deg)';
+    }
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('blueprint');
+    });
+  </script>
+</body>
+
+</html>

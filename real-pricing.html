@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-World Turnkey Cost (Option 1) — 28'8" × 47'0" Duplex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.blueprint {
+      --bg-app: #071120;
+      --bg-surface: #0b192c;
+      --bg-subtle: #10233d;
+      --border-ui: #1e3a5f;
+      --text-ui: #e2e8f0;
+      --text-muted: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .surface-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+          ₹
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+            Real-World Turnkey Cost (Option 1) — 28'8" × 47'0"
+          </h1>
+          <p class="text-[11px] muted-text font-mono-tech">
+            v9 • G+1 • 2,600 SFT BILLABLE (3 SLABS: ~3,873 SFT RCC) • @ ₹2,000–₹2,100/SFT
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="index.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">← Floor Plan</a>
+        <a href="pricing.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Mestri Pricing</a>
+        <a href="real-pricing.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-amber-700 bg-amber-600 text-white hover:bg-amber-700 transition">Real Pricing</a>
+        <a href="specifications.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Specifications</a>
+        <a href="material-options.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Material Options</a>
+        <a href="3d-viewer.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">3D View →</a>
+        <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint Mode</button>
+        <button type="button" id="btnPrint" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">REAL-WORLD TURNKEY ESTIMATE (OPTION 1 SPECS) — 2,600 SFT BILLABLE</h2>
+          <p class="text-[11px] muted-text">Total 3-Slab Area: ~3,873 sft RCC (GF 1,273 + 1F 1,273 + Roof ~1,327 incl. Mumty) + 81 sft Store = ~3,954 sft</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">ALL-IN: ₹61.95L – ₹68.95L</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Cost Component</th>
+              <th class="px-4 py-2 font-semibold">Basis / Scope (from Plan &amp; Specs)</th>
+              <th class="px-4 py-2 font-semibold text-right">Low Estimate</th>
+              <th class="px-4 py-2 font-semibold text-right">High Estimate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">A. Base Construction (Option 1)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>2,600 sft billable built-up</strong> (GF 1,273 + 1F 1,273 + Mumty 54; no stair deduction; incl. 1,273 sft Roof ceiling slab) @ ₹2,000/sft (Low) to ₹2,100/sft (High) — incl. UltraTech, Tata Tiscon, Red Bricks, Kajaria, Jaquar, Schneider, Fenesta UPVC, 3 Indian Teak + 13 UPVC/WPC doors, Royale/Apex Ultima, <strong>plus 5" compound wall, gate, paving, UG sump, septic tank, OHT, Fosroc waterproofing, plinth slab, overhangs &amp; canopy</strong></td>
+              <td class="px-4 py-2 text-right font-bold">₹52.00 L</td>
+              <td class="px-4 py-2 text-right font-bold">₹54.60 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Structural RCC Plinth Slab (1,273 sft)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Covered in Base Slab Area (GF 1,273 sft)</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">1F &amp; Roof Slab Overhang (~410 sft)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Covered in Base Slab Area (1F 1,273 + Roof 1,273 sft)</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">5" Compound Wall, Gate &amp; Paving</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">~122 rft W/S/N 5" compound wall w/ shallow footing, 1" sealed joint, steel sliding gate &amp; front pavers</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Borewell, Submersible Pump &amp; Panel <em>(Owner Scope)</em></td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">~250–450 ft drilling, casing, pump, starter &amp; riser pipe (arranged by owner)</td>
+              <td class="px-4 py-2 text-right">₹1.20 L</td>
+              <td class="px-4 py-2 text-right">₹2.20 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">UG Sump, Septic Tank &amp; Rainwater Pit</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">~7,000 L RCC sump, septic/soak pit, 4 corner SWR downspouts &amp; recharge pit</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Overhead Tanks &amp; Booster Pump</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">2 × 1,000 L Sintex triple-layer tanks on +4'0" SW roof stand + 1 HP booster pump</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">3.3 kW Waaree On-Grid Solar (6' Rack)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">6 × 550W panels, inverter, 6' cross-braced HDG rack, net meter (net of subsidy)</td>
+              <td class="px-4 py-2 text-right">₹1.40 L</td>
+              <td class="px-4 py-2 text-right">₹2.10 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Approvals, SE Drawings &amp; EB Meters</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">G+1 sanction, PE/SE soft-soil structural design, dual-meter EB panel</td>
+              <td class="px-4 py-2 text-right">₹1.50 L</td>
+              <td class="px-4 py-2 text-right">₹2.50 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">GF Kitchen Interiors &amp; Counter</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Modular cabinets, 20 mm Black Galaxy Granite, Carysil SS 304 sink &amp; chimney</td>
+              <td class="px-4 py-2 text-right">₹1.75 L</td>
+              <td class="px-4 py-2 text-right">₹2.75 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">NE L-Sit-Out &amp; Pergola <em>(Waterproofing Incl. in A)</em></td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">8'×8' built-in cement bench &amp; 4-pillar pergola (Mumty/terrace waterproofing incl. in A)</td>
+              <td class="px-4 py-2 text-right">₹0.35 L</td>
+              <td class="px-4 py-2 text-right">₹0.55 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">1F → Roof External Stair Flight</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">A4–B4 dog-leg RCC flight + Granite treads + SS 304 handrail</td>
+              <td class="px-4 py-2 text-right">₹0.60 L</td>
+              <td class="px-4 py-2 text-right">₹0.80 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">External Stair 4" RCC Rain Canopy</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Covered in Base Slab Area (Roof front deck)</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+              <td class="px-4 py-2 text-right">Incl. in A</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">9'×9' Store Room (Sheet Roof)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Brick walls + fibre-cement roofing sheets + GI flashing + UPVC/WPC door (material &amp; labour)</td>
+              <td class="px-4 py-2 text-right">₹0.55 L</td>
+              <td class="px-4 py-2 text-right">₹0.72 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans">Contingency Buffer (5%)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">5% of Base Construction for material/labour swings</td>
+              <td class="px-4 py-2 text-right">₹2.60 L</td>
+              <td class="px-4 py-2 text-right">₹2.73 L</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="subtle-box border-t font-mono-tech font-semibold">
+              <td class="px-4 py-2 font-sans" colspan="2">B. Subtotal — Plan &amp; Site Variables</td>
+              <td class="px-4 py-2 text-right text-sky-700">₹9.95 L</td>
+              <td class="px-4 py-2 text-right text-sky-700">₹14.35 L</td>
+            </tr>
+            <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
+              <td class="px-4 py-2.5 font-sans" colspan="2">GRAND TOTAL (A + B) — Ready-to-Move Turnkey Estimate (2,600 sft @ ₹2,000–₹2,100/sft)</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700">₹61.95 L</td>
+              <td class="px-4 py-2.5 text-right text-red-700">₹68.95 L</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-slate-200/60 text-[11px] muted-text space-y-1">
+        <div><strong>Realistic Sweet Spot:</strong> With 3 slabs (~3,873 sft RCC) without stairwell deductions, a turnkey builder billing 2,600 sft (GF 1,273 + 1F 1,273 + Mumty 54) @ ₹2,000–₹2,100/sft lands around <strong>₹62 L – ₹69 L</strong> all-in.</div>
+        <div><strong>Excluded:</strong> Land cost, Wardrobes/Beds/Loose Furniture, ACs, 1F 1BHK modular kitchen cabinets (granite slab + sink included), and interior false ceiling/lights.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('blueprint');
+    });
+  </script>
+</body>
+
+</html>

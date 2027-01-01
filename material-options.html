@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material &amp; Brand Options — 28'8" × 47'0" Duplex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.blueprint {
+      --bg-app: #071120;
+      --bg-surface: #0b192c;
+      --bg-subtle: #10233d;
+      --border-ui: #1e3a5f;
+      --text-ui: #e2e8f0;
+      --text-muted: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .surface-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sky-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+          MAT
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+            Owner Material &amp; Brand Options — 28'8" × 47'0"
+          </h1>
+          <p class="text-[11px] muted-text font-mono-tech">
+            TOP 3 BRANDS COMPARISON + PREFERRED CUSTOM HYBRID SCHEDULE
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="index.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">← Floor Plan</a>
+        <a href="pricing.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Mestri Pricing</a>
+        <a href="turnkey-pricing.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Turnkey Pricing</a>
+        <a href="material-options.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-sky-700 bg-sky-700 text-white hover:bg-sky-800 transition">Material Options</a>
+        <a href="3d-viewer.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">3D View →</a>
+        <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint Mode</button>
+        <button type="button" id="btnPrint" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Preferred Custom Schedule -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">PREFERRED CUSTOM SCHEDULE (VALUE STRUCTURE + SELECTED UPGRADES)</h2>
+          <p class="text-[11px] muted-text">Your preferred mix: Bharathi/Dalmia fresh cement, Red Clay Bricks, CP Teak main doors, Fenesta UPVC, Finolex, Waaree + Option 2 value finishes</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">OWNER PICK</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold w-1/3">Category</th>
+              <th class="px-4 py-2 font-semibold">Preferred Selection</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60">
+            <tr><td class="px-4 py-2 font-semibold">Cement (RCC — Slabs &amp; Columns)</td><td class="px-4 py-2">Bharathi / Dalmia OPC 53 Grade (&lt;30 days fresh)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Cement (Walls &amp; Plastering)</td><td class="px-4 py-2">Bharathi / Dalmia PPC (&lt;30 days fresh)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">TMT Steel (Fe 550D)</td><td class="px-4 py-2">JSW Neosteel</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Masonry Blocks</td><td class="px-4 py-2">Red Clay Bricks (1st Class)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Waterproofing</td><td class="px-4 py-2">Dr. Fixit (Pidifin 2K / Raincoat)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Floor &amp; Wall Tiles</td><td class="px-4 py-2">Somany</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Tile Adhesive &amp; Grout</td><td class="px-4 py-2">Weber (Saint-Gobain)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Kitchen Sink (SS 304)</td><td class="px-4 py-2">Nirali</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">CPVC &amp; SWR Pipes</td><td class="px-4 py-2">Ashirvad</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Sanitary &amp; CP Fittings</td><td class="px-4 py-2">Hindware</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Overhead Water Tanks</td><td class="px-4 py-2">Vectus</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Electrical Wires (FRLS)</td><td class="px-4 py-2">Finolex</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Switches &amp; MCB/RCCB</td><td class="px-4 py-2">Legrand</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">3 Main Doors (GF 2 + 1F 1)</td><td class="px-4 py-2">Seasoned 1st-Quality CP Teak (Indian Teak)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Pooja &amp; All Other Doors (13)</td><td class="px-4 py-2">Designer UPVC (Pooja) + Quality UPVC / WPC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Windows &amp; Bath Vents</td><td class="px-4 py-2">Fenesta UPVC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Solar Panels (3.3 kW)</td><td class="px-4 py-2">Waaree (TOPCon / Mono-PERC)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Interior &amp; Exterior Paint</td><td class="px-4 py-2">Berger (Silk / WeatherCoat)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3-Option Comparison Table -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b">
+        <h2 class="text-xs sm:text-sm font-bold tracking-tight">TOP 3 BRAND / MATERIAL OPTIONS COMPARISON</h2>
+        <p class="text-[11px] muted-text">Internal reference for evaluating upgrades or alternatives against the builder baseline</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Category</th>
+              <th class="px-4 py-2 font-semibold">Option 1 (Premium — Builder Baseline)</th>
+              <th class="px-4 py-2 font-semibold">Option 2 (Value Best)</th>
+              <th class="px-4 py-2 font-semibold">Option 3 (Budget Reliable)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60">
+            <tr><td class="px-4 py-2 font-semibold">Cement (RCC — Slabs &amp; Columns)</td><td class="px-4 py-2">UltraTech OPC 53 Grade</td><td class="px-4 py-2">ACC OPC 53 Grade</td><td class="px-4 py-2">Dalmia / Bharathi OPC 53</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Cement (Walls &amp; Plastering)</td><td class="px-4 py-2">UltraTech PPC</td><td class="px-4 py-2">ACC PPC</td><td class="px-4 py-2">Dalmia / Bharathi PPC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">TMT Steel (Fe 550D)</td><td class="px-4 py-2">Tata Tiscon</td><td class="px-4 py-2">JSW Neosteel</td><td class="px-4 py-2">Vizag Steel (RINL)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Masonry Blocks</td><td class="px-4 py-2">Red Clay Bricks (1st Class)</td><td class="px-4 py-2">Ultratech Xtralite / Siporex AAC</td><td class="px-4 py-2">Fly-Ash Bricks</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Waterproofing</td><td class="px-4 py-2">Fosroc (Brushbond / Nitoproof)</td><td class="px-4 py-2">Dr. Fixit (Pidifin 2K / Raincoat)</td><td class="px-4 py-2">MYK Laticrete / Sika</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Floor &amp; Wall Tiles</td><td class="px-4 py-2">Kajaria</td><td class="px-4 py-2">Somany</td><td class="px-4 py-2">Nitco / Johnson</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Tile Adhesive &amp; Grout</td><td class="px-4 py-2">MYK Laticrete</td><td class="px-4 py-2">Weber (Saint-Gobain)</td><td class="px-4 py-2">Roff (Pidilite)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Kitchen Sink (SS 304)</td><td class="px-4 py-2">Carysil</td><td class="px-4 py-2">Nirali</td><td class="px-4 py-2">Jayna / Futura</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">CPVC &amp; SWR Pipes</td><td class="px-4 py-2">Astral</td><td class="px-4 py-2">Ashirvad</td><td class="px-4 py-2">Supreme</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Sanitary &amp; CP Fittings</td><td class="px-4 py-2">Jaquar</td><td class="px-4 py-2">Hindware</td><td class="px-4 py-2">Cera / Parryware</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Overhead Water Tanks</td><td class="px-4 py-2">Sintex (Triple-Layer)</td><td class="px-4 py-2">Vectus</td><td class="px-4 py-2">Ashirvad / Plasto</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Electrical Wires (FRLS)</td><td class="px-4 py-2">Finolex</td><td class="px-4 py-2">Polycab</td><td class="px-4 py-2">Havells</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Switches &amp; MCB/RCCB</td><td class="px-4 py-2">Schneider Electric</td><td class="px-4 py-2">Legrand</td><td class="px-4 py-2">Anchor Roma (Panasonic)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">3 Main Doors (GF 2 + 1F 1)</td><td class="px-4 py-2">Seasoned 1st-Quality CP Teak (Indian Teak)</td><td class="px-4 py-2">Engineered Teak Frame + Shutter</td><td class="px-4 py-2">Sal / Honne Frame + Veneer</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Pooja &amp; All Other Doors (13)</td><td class="px-4 py-2">Designer UPVC (Pooja) + Quality UPVC / WPC</td><td class="px-4 py-2">WPC Frame + Laminated Flush</td><td class="px-4 py-2">FRP / Moulded Skin Door</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Windows &amp; Bath Vents</td><td class="px-4 py-2">Fenesta UPVC</td><td class="px-4 py-2">NCL Veka UPVC</td><td class="px-4 py-2">Aparna Venster UPVC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Solar Panels (3.3 kW)</td><td class="px-4 py-2">Waaree (TOPCon / Mono-PERC)</td><td class="px-4 py-2">Tata Power Solar</td><td class="px-4 py-2">Adani / Vikram Solar</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Interior &amp; Exterior Paint</td><td class="px-4 py-2">Asian Paints (Royale / Apex Ultima)</td><td class="px-4 py-2">Berger (Silk / WeatherCoat)</td><td class="px-4 py-2">Nerolac (Impressions / Excel)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('blueprint');
+    });
+  </script>
+</body>
+
+</html>

@@ -27,9 +27,7 @@
       --text-muted: #93c5fd;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -39,59 +37,16 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    .surface-card {
-      background: var(--bg-surface);
-      border-color: var(--border-ui);
-      color: var(--text-ui);
-    }
-
-    .subtle-box {
-      background: var(--bg-subtle);
-      border-color: var(--border-ui);
-    }
-
-    .toggle-chip {
-      background: var(--bg-subtle);
-      border-color: var(--border-ui);
-      color: var(--text-ui);
-    }
-
-    .muted-text {
-      color: var(--text-muted);
-    }
-
-    details summary {
-      list-style: none;
-      cursor: pointer;
-    }
-
-    details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details[open] summary .chev {
-      transform: rotate(90deg);
-    }
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .surface-card {
-        break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #94a3b8 !important;
-      }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .surface-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
     }
   </style>
 </head>
@@ -101,8 +56,7 @@
   <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5">
-        <div
-          class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-mono-tech text-[10px] font-bold shadow-sm shrink-0">
           ₹
         </div>
         <div>
@@ -116,332 +70,151 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <a href="index.html"
-          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">←
-          Floor Plan</a>
-        <a href="pricing.html"
-          class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800 transition">Mestri
-          Pricing</a>
-        <a href="turnkey-pricing.html"
-          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Turnkey
-          Pricing</a>
-        <a href="material-options.html"
-          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Material
-          Options</a>
-        <a href="3d-viewer.html"
-          class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">3D
-          View →</a>
-        <button type="button" id="btnTheme"
-          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint
-          Mode</button>
-        <button type="button" id="btnPrint"
-          class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Print
-          / PDF</button>
+        <a href="index.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">← Floor Plan</a>
+        <a href="pricing.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800 transition">Mestri Pricing</a>
+        <a href="turnkey-pricing.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Turnkey Pricing</a>
+        <a href="material-options.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Material Options</a>
+        <a href="3d-viewer.html" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-md border border-red-700 bg-red-700 text-white hover:bg-red-800 transition">3D View →</a>
+        <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint Mode</button>
+        <button type="button" id="btnPrint" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Print / PDF</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
 
-    <!-- Top Summary Card: Mestri Total + Collapsible 1, 2, 3 Breakdowns -->
+    <!-- Unified Mestri Cost Table with Collapsible Section Header Rows -->
     <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
       <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs sm:text-sm font-bold tracking-tight">MESTRI BUILD — COST SUMMARY (PREFERRED CUSTOM
-            SCHEDULE)</h2>
-          <p class="text-[11px] muted-text">Click any section below to expand detailed line items (Full-plot 3 RCC slabs
-            4,095 sft + Preferred Custom materials)</p>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">MESTRI BUILD — COST SUMMARY (PREFERRED CUSTOM SCHEDULE)</h2>
+          <p class="text-[11px] muted-text">Click any section row below to expand detailed line items (Full-plot 3 RCC slabs 4,095 sft + Preferred Custom materials)</p>
         </div>
-        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">SWEET
-        SPOT: ~₹60L – ₹67L</span>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">SWEET SPOT: ~₹60L – ₹67L</span>
       </div>
 
-      <!-- Collapsible Subsections 1, 2, 3 -->
-      <div class="divide-y divide-slate-200/70">
-
-        <!-- 1. Labour -->
-        <details>
-          <summary
-            class="subtle-box px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 hover:opacity-90 transition">
-            <div class="flex items-center gap-2">
-              <span class="chev inline-block transition-transform text-[10px] font-mono-tech">▶</span>
-              <span class="text-xs font-bold tracking-tight">1. LABOUR COSTS (MESTRI + SPECIALIST SUB-TRADES)</span>
-            </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-sky-700">₹14.31 L – ₹17.31 L</span>
-          </summary>
-          <div class="overflow-x-auto border-t border-slate-200/60">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
-                  <th class="px-4 py-2 font-semibold">Labour Scope</th>
-                  <th class="px-4 py-2 font-semibold">Rate &amp; Area Basis</th>
-                  <th class="px-4 py-2 font-semibold text-right">Low Estimate</th>
-                  <th class="px-4 py-2 font-semibold text-right">High Estimate</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200/60 font-mono-tech">
-                <tr>
-                  <td class="px-4 py-2 font-sans font-semibold">Slab / RCC Centring &amp; Steel</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹100 / sq.ft</strong> ×
-                    <strong>4,095 sft all 3 full-plot RCC slabs</strong> (GF 1,347 + 1F 1,347 + Roof 1,401 incl. Mumty,
-                    no 6" gap/stair deduction) + footing/column prep
-                  </td>
-                  <td class="px-4 py-2 text-right">₹4.10 L</td>
-                  <td class="px-4 py-2 text-right">₹4.35 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans font-semibold">Masonry &amp; Plastering (Walls)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹320 – ₹350 / sq.ft</strong> × 2,018
-                    – 2,259 sft (incl. 9"/4.5" walls, 5" compound wall, parapets, sump, septic &amp; store)</td>
-                  <td class="px-4 py-2 text-right">₹6.46 L</td>
-                  <td class="px-4 py-2 text-right">₹7.91 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Tile &amp; Granite Laying</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">~2,600 sft floor/wall tiles + granite stair
-                    treads &amp; kitchen counters (₹30–₹40/sft)</td>
-                  <td class="px-4 py-2 text-right">₹0.80 L</td>
-                  <td class="px-4 py-2 text-right">₹1.05 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Plumbing Labour</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">2 kitchens, 4 baths, 3 basins,
-                    sump/septic/OHT connections &amp; 4 rainwater stacks</td>
-                  <td class="px-4 py-2 text-right">₹0.75 L</td>
-                  <td class="px-4 py-2 text-right">₹1.00 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Electrical Labour</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Dual-meter FRLS wiring, 2 DBs, earthing pits,
-                    inverter &amp; point terminations</td>
-                  <td class="px-4 py-2 text-right">₹0.70 L</td>
-                  <td class="px-4 py-2 text-right">₹0.95 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Painting Labour</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">2-coat putty + primer + 2 coats Berger Silk /
-                    WeatherCoat (interior + exterior)</td>
-                  <td class="px-4 py-2 text-right">₹0.85 L</td>
-                  <td class="px-4 py-2 text-right">₹1.15 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Door, Window &amp; Grill Fitting</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Fixing 16 doors, 9 UPVC windows/grills,
-                    polish &amp; SS handrails</td>
-                  <td class="px-4 py-2 text-right">₹0.65 L</td>
-                  <td class="px-4 py-2 text-right">₹0.90 L</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-
-        <!-- 2. Direct Materials -->
-        <details>
-          <summary
-            class="subtle-box px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 hover:opacity-90 transition">
-            <div class="flex items-center gap-2">
-              <span class="chev inline-block transition-transform text-[10px] font-mono-tech">▶</span>
-              <span class="text-xs font-bold tracking-tight">2. DIRECT MATERIAL PURCHASES (PREFERRED CUSTOM
-                SCHEDULE)</span>
-            </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-sky-700">₹33.67 L – ₹43.83 L</span>
-          </summary>
-          <div class="overflow-x-auto border-t border-slate-200/60">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
-                  <th class="px-4 py-2 font-semibold">Material Item</th>
-                  <th class="px-4 py-2 font-semibold">Quantity / Spec Basis</th>
-                  <th class="px-4 py-2 font-semibold text-right">Low Estimate</th>
-                  <th class="px-4 py-2 font-semibold text-right">High Estimate</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200/60 font-mono-tech">
-                <tr>
-                  <td class="px-4 py-2 font-sans">Cement (Bharathi / Dalmia OPC 53 &amp; PPC)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">~1,285–1,435 fresh bags (&lt;30 days) @
-                    ₹350–₹385/bag (incl. full 1,347 sft plinth &amp; upper slabs)</td>
-                  <td class="px-4 py-2 text-right">₹4.51 L</td>
-                  <td class="px-4 py-2 text-right">₹5.53 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">TMT Steel (JSW Neosteel Fe 550D)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">~9.75–11.25 MT @ ₹64,000–₹70,000/MT (12-pillar
-                    frame, full 4,095 sft slabs &amp; cantilevers)</td>
-                  <td class="px-4 py-2 text-right">₹6.24 L</td>
-                  <td class="px-4 py-2 text-right">₹7.88 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Sand / M-Sand, Jelly &amp; Moorum</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">River/M-sand, 20mm/12mm aggregates &amp;
-                    plinth moorum filling</td>
-                  <td class="px-4 py-2 text-right">₹3.70 L</td>
-                  <td class="px-4 py-2 text-right">₹4.52 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Red Clay Bricks (1st Class)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">~48,000–55,000 bricks @ ₹9–₹11/brick (house,
-                    5" compound wall &amp; parapets)</td>
-                  <td class="px-4 py-2 text-right">₹4.32 L</td>
-                  <td class="px-4 py-2 text-right">₹6.05 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Dr. Fixit Waterproofing &amp; DPM</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">200-micron DPM sheet, anti-termite, Pidifin
-                    2K &amp; Raincoat terrace membrane</td>
-                  <td class="px-4 py-2 text-right">₹0.55 L</td>
-                  <td class="px-4 py-2 text-right">₹0.75 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Tiles + Weber Adhesive</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Somany GVT/anti-skid tiles + Weber tile
-                    adhesive &amp; epoxy grout</td>
-                  <td class="px-4 py-2 text-right">₹2.10 L</td>
-                  <td class="px-4 py-2 text-right">₹2.80 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Granite (Stairs &amp; Counters)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Flamed stair treads/risers, Black
-                    Pearl/Galaxy kitchen counters &amp; window sills</td>
-                  <td class="px-4 py-2 text-right">₹1.15 L</td>
-                  <td class="px-4 py-2 text-right">₹1.55 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Doors (3 CP Teak + 13 Designer UPVC/WPC)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">3 Seasoned 1st-Quality CP Teak (GF Main, GF
-                    North, 1F Main) + Designer UPVC Pooja + Quality UPVC/WPC</td>
-                  <td class="px-4 py-2 text-right">₹2.85 L</td>
-                  <td class="px-4 py-2 text-right">₹3.85 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Windows &amp; Grills (Fenesta UPVC)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">9 Fenesta 3-track UPVC windows w/ mesh + 3
-                    bath vents + 10 mm MS grills</td>
-                  <td class="px-4 py-2 text-right">₹2.10 L</td>
-                  <td class="px-4 py-2 text-right">₹2.80 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Plumbing &amp; Sanitary (Ashirvad + Hindware)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Ashirvad CPVC/SWR pipes + Hindware
-                    sanitary/CP + 2 × 1,000 L Vectus OHT</td>
-                  <td class="px-4 py-2 text-right">₹2.10 L</td>
-                  <td class="px-4 py-2 text-right">₹2.75 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Electrical (Finolex + Legrand)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Finolex FRLS coils, conduits, Legrand modular
-                    switches, MCB/RCCB &amp; earthing</td>
-                  <td class="px-4 py-2 text-right">₹1.65 L</td>
-                  <td class="px-4 py-2 text-right">₹2.15 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Paints (Berger)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">JK/Birla putty, primer, Berger Silk interior
-                    &amp; WeatherCoat exterior emulsions</td>
-                  <td class="px-4 py-2 text-right">₹1.15 L</td>
-                  <td class="px-4 py-2 text-right">₹1.50 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Gate, SS Railings &amp; Store Sheet</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Sliding MS gate, SS 304 stair/balcony
-                    railings &amp; 9'×9' Everest/Charminar sheets</td>
-                  <td class="px-4 py-2 text-right">₹1.25 L</td>
-                  <td class="px-4 py-2 text-right">₹1.70 L</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-
-        <!-- 3. Extras -->
-        <details>
-          <summary
-            class="subtle-box px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 hover:opacity-90 transition">
-            <div class="flex items-center gap-2">
-              <span class="chev inline-block transition-transform text-[10px] font-mono-tech">▶</span>
-              <span class="text-xs font-bold tracking-tight">3. SITE, APPROVALS &amp; OWNER-SCOPE EXTRAS</span>
-            </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-sky-700">₹7.90 L – ₹12.06 L</span>
-          </summary>
-          <div class="overflow-x-auto border-t border-slate-200/60">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
-                  <th class="px-4 py-2 font-semibold">Item</th>
-                  <th class="px-4 py-2 font-semibold">Basis / Scope</th>
-                  <th class="px-4 py-2 font-semibold text-right">Low Estimate</th>
-                  <th class="px-4 py-2 font-semibold text-right">High Estimate</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200/60 font-mono-tech">
-                <tr>
-                  <td class="px-4 py-2 font-sans">Borewell, Pump &amp; Panel</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">~250–450 ft drilling, casing, submersible
-                    pump &amp; starter</td>
-                  <td class="px-4 py-2 text-right">₹1.20 L</td>
-                  <td class="px-4 py-2 text-right">₹2.20 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">3.3 kW Waaree Solar (6' Rack)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">6 × 550W TOPCon/Mono-PERC panels, inverter,
-                    6' HDG rack, net meter (net of subsidy)</td>
-                  <td class="px-4 py-2 text-right">₹1.40 L</td>
-                  <td class="px-4 py-2 text-right">₹2.10 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Approvals, SE Drawings &amp; EB</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">G+1 sanction, PE/SE soft-soil structural
-                    drawings &amp; dual EB meter panel</td>
-                  <td class="px-4 py-2 text-right">₹1.50 L</td>
-                  <td class="px-4 py-2 text-right">₹2.50 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">GF Modular Kitchen + Nirali</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Modular base/wall cabinets, Nirali SS 304
-                    sink &amp; chimney (granite in Sec. 2)</td>
-                  <td class="px-4 py-2 text-right">₹1.40 L</td>
-                  <td class="px-4 py-2 text-right">₹2.20 L</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-2 font-sans">Contingency &amp; Site Misc. (5%)</td>
-                  <td class="px-4 py-2 font-sans text-[11px] muted-text">Unloading, scaffolding hire, curing, price
-                  swings (5% of 1 + 2)</td>
-                  <td class="px-4 py-2 text-right">₹2.40 L</td>
-                  <td class="px-4 py-2 text-right">₹3.06 L</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-
-      </div>
-
-      <!-- Grand Total Below Collapsible Sections -->
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Cost Component</th>
+              <th class="px-4 py-2 font-semibold">Rate / Basis / Scope</th>
+              <th class="px-4 py-2 font-semibold text-right w-32">Mid Estimate</th>
+              <th class="px-4 py-2 font-semibold text-right w-32">High Estimate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+
+            <!-- 1. Labour Header Row -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(1)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-1" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                1. LABOUR COSTS (MESTRI + SPECIALIST SUB-TRADES)
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹15.84 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹17.31 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans font-semibold">Slab / RCC Centring &amp; Steel</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹100 / sq.ft</strong> × <strong>4,095 sft all 3 full-plot RCC slabs</strong> (GF 1,347 + 1F 1,347 + Roof 1,401 incl. Mumty, no 6" gap/stair deduction) + footing/column prep</td>
+              <td class="px-4 py-2 text-right">₹4.23 L</td>
+              <td class="px-4 py-2 text-right">₹4.35 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans font-semibold">Masonry &amp; Plastering (Walls)</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹320 – ₹350 / sq.ft</strong> × 2,018 – 2,259 sft (incl. 9"/4.5" walls, 5" compound wall, parapets, sump, septic &amp; store)</td>
+              <td class="px-4 py-2 text-right">₹7.19 L</td>
+              <td class="px-4 py-2 text-right">₹7.91 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans">Tile &amp; Granite Laying</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">~2,600 sft floor/wall tiles + granite stair treads &amp; kitchen counters (₹30–₹40/sft)</td>
+              <td class="px-4 py-2 text-right">₹0.93 L</td>
+              <td class="px-4 py-2 text-right">₹1.05 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans">Plumbing Labour</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">2 kitchens, 4 baths, 3 basins, sump/septic/OHT connections &amp; 4 rainwater stacks</td>
+              <td class="px-4 py-2 text-right">₹0.88 L</td>
+              <td class="px-4 py-2 text-right">₹1.00 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans">Electrical Labour</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Dual-meter FRLS wiring, 2 DBs, earthing pits, inverter &amp; point terminations</td>
+              <td class="px-4 py-2 text-right">₹0.83 L</td>
+              <td class="px-4 py-2 text-right">₹0.95 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans">Painting Labour</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">2-coat putty + primer + 2 coats Berger Silk / WeatherCoat (interior + exterior)</td>
+              <td class="px-4 py-2 text-right">₹1.00 L</td>
+              <td class="px-4 py-2 text-right">₹1.15 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden">
+              <td class="px-4 py-2 pl-8 font-sans">Door, Window &amp; Grill Fitting</td>
+              <td class="px-4 py-2 font-sans text-[11px] muted-text">Fixing 16 doors, 9 UPVC windows/grills, polish &amp; SS handrails</td>
+              <td class="px-4 py-2 text-right">₹0.78 L</td>
+              <td class="px-4 py-2 text-right">₹0.90 L</td>
+            </tr>
+
+            <!-- 2. Direct Materials Header Row -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(2)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-2" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                2. DIRECT MATERIAL PURCHASES (PREFERRED CUSTOM SCHEDULE)
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹38.77 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹43.83 L</td>
+            </tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Cement (Bharathi / Dalmia OPC 53 &amp; PPC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~1,285–1,435 fresh bags (&lt;30 days) @ ₹350–₹385/bag (incl. full 1,347 sft plinth &amp; upper slabs)</td><td class="px-4 py-2 text-right">₹5.02 L</td><td class="px-4 py-2 text-right">₹5.53 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">TMT Steel (JSW Neosteel Fe 550D)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~9.75–11.25 MT @ ₹64,000–₹70,000/MT (12-pillar frame, full 4,095 sft slabs &amp; cantilevers)</td><td class="px-4 py-2 text-right">₹7.06 L</td><td class="px-4 py-2 text-right">₹7.88 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Sand / M-Sand, Jelly &amp; Moorum</td><td class="px-4 py-2 font-sans text-[11px] muted-text">River/M-sand, 20mm/12mm aggregates &amp; plinth moorum filling</td><td class="px-4 py-2 text-right">₹4.11 L</td><td class="px-4 py-2 text-right">₹4.52 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Red Clay Bricks (1st Class)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~48,000–55,000 bricks @ ₹9–₹11/brick (house, 5" compound wall &amp; parapets)</td><td class="px-4 py-2 text-right">₹5.19 L</td><td class="px-4 py-2 text-right">₹6.05 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Dr. Fixit Waterproofing &amp; DPM</td><td class="px-4 py-2 font-sans text-[11px] muted-text">200-micron DPM sheet, anti-termite, Pidifin 2K &amp; Raincoat terrace membrane</td><td class="px-4 py-2 text-right">₹0.65 L</td><td class="px-4 py-2 text-right">₹0.75 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Tiles + Weber Adhesive</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Somany GVT/anti-skid tiles + Weber tile adhesive &amp; epoxy grout</td><td class="px-4 py-2 text-right">₹2.45 L</td><td class="px-4 py-2 text-right">₹2.80 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Granite (Stairs &amp; Counters)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Flamed stair treads/risers, Black Pearl/Galaxy kitchen counters &amp; window sills</td><td class="px-4 py-2 text-right">₹1.35 L</td><td class="px-4 py-2 text-right">₹1.55 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Doors (3 CP Teak + 13 Designer UPVC/WPC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">3 Seasoned 1st-Quality CP Teak (GF Main, GF North, 1F Main) + Designer UPVC Pooja + Quality UPVC/WPC</td><td class="px-4 py-2 text-right">₹3.35 L</td><td class="px-4 py-2 text-right">₹3.85 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Windows &amp; Grills (Fenesta UPVC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">9 Fenesta 3-track UPVC windows w/ mesh + 3 bath vents + 10 mm MS grills</td><td class="px-4 py-2 text-right">₹2.45 L</td><td class="px-4 py-2 text-right">₹2.80 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Plumbing &amp; Sanitary (Ashirvad + Hindware)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Ashirvad CPVC/SWR pipes + Hindware sanitary/CP + 2 × 1,000 L Vectus OHT</td><td class="px-4 py-2 text-right">₹2.43 L</td><td class="px-4 py-2 text-right">₹2.75 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Electrical (Finolex + Legrand)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Finolex FRLS coils, conduits, Legrand modular switches, MCB/RCCB &amp; earthing</td><td class="px-4 py-2 text-right">₹1.90 L</td><td class="px-4 py-2 text-right">₹2.15 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Paints (Berger)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">JK/Birla putty, primer, Berger Silk interior &amp; WeatherCoat exterior emulsions</td><td class="px-4 py-2 text-right">₹1.33 L</td><td class="px-4 py-2 text-right">₹1.50 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Gate, SS Railings &amp; Store Sheet</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Sliding MS gate, SS 304 stair/balcony railings &amp; 9'×9' Everest/Charminar sheets</td><td class="px-4 py-2 text-right">₹1.48 L</td><td class="px-4 py-2 text-right">₹1.70 L</td></tr>
+
+            <!-- 3. Extras Header Row -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(3)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-3" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                3. SITE, APPROVALS &amp; OWNER-SCOPE EXTRAS
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹9.98 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹12.06 L</td>
+            </tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Borewell, Pump &amp; Panel</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~250–450 ft drilling, casing, submersible pump &amp; starter</td><td class="px-4 py-2 text-right">₹1.70 L</td><td class="px-4 py-2 text-right">₹2.20 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">3.3 kW Waaree Solar (6' Rack)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">6 × 550W TOPCon/Mono-PERC panels, inverter, 6' HDG rack, net meter (net of subsidy)</td><td class="px-4 py-2 text-right">₹1.75 L</td><td class="px-4 py-2 text-right">₹2.10 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Approvals, SE Drawings &amp; EB</td><td class="px-4 py-2 font-sans text-[11px] muted-text">G+1 sanction, PE/SE soft-soil structural drawings &amp; dual EB meter panel</td><td class="px-4 py-2 text-right">₹2.00 L</td><td class="px-4 py-2 text-right">₹2.50 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">GF Modular Kitchen + Nirali</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Modular base/wall cabinets, Nirali SS 304 sink &amp; chimney (granite in Sec. 2)</td><td class="px-4 py-2 text-right">₹1.80 L</td><td class="px-4 py-2 text-right">₹2.20 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Contingency &amp; Site Misc. (5%)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Unloading, scaffolding hire, curing, price swings (5% of 1 + 2)</td><td class="px-4 py-2 text-right">₹2.73 L</td><td class="px-4 py-2 text-right">₹3.06 L</td></tr>
+
+          </tbody>
           <tfoot>
             <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
-              <td class="px-4 py-2.5 font-sans">GRAND TOTAL (1 + 2 + 3) — Mestri Build (Preferred Custom)</td>
-              <td class="px-4 py-2.5 text-right text-emerald-700 w-32">₹55.88 L</td>
-              <td class="px-4 py-2.5 text-right text-red-700 w-32">₹73.20 L</td>
+              <td class="px-4 py-2.5 font-sans" colspan="2">GRAND TOTAL (1 + 2 + 3) — Mestri Build (Preferred Custom)</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700">₹64.59 L</td>
+              <td class="px-4 py-2.5 text-right text-red-700">₹73.20 L</td>
             </tr>
           </tfoot>
         </table>
       </div>
     </section>
 
-    <!-- Preferred Custom Schedule (Moved here so everything is in one place!) -->
+    <!-- Preferred Custom Schedule -->
     <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
       <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs sm:text-sm font-bold tracking-tight">PREFERRED CUSTOM SCHEDULE (VALUE STRUCTURE + SELECTED
-            UPGRADES)</h2>
-          <p class="text-[11px] muted-text">Basis for Mestri material estimates above: Bharathi/Dalmia fresh cement, Red
-            Clay Bricks, CP Teak main doors, Fenesta UPVC, Finolex, Waaree + Option 2 value finishes</p>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">PREFERRED CUSTOM SCHEDULE (VALUE STRUCTURE + SELECTED UPGRADES)</h2>
+          <p class="text-[11px] muted-text">Basis for Mestri material estimates above: Bharathi/Dalmia fresh cement, Red Clay Bricks, CP Teak main doors, Fenesta UPVC, Finolex, Waaree + Option 2 value finishes</p>
         </div>
-        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">OWNER
-          PICK</span>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">OWNER PICK</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -452,78 +225,24 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200/60">
-            <tr>
-              <td class="px-4 py-2 font-semibold">Cement (RCC — Slabs &amp; Columns)</td>
-              <td class="px-4 py-2">Bharathi / Dalmia OPC 53 Grade (&lt;30 days fresh)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Cement (Walls &amp; Plastering)</td>
-              <td class="px-4 py-2">Bharathi / Dalmia PPC (&lt;30 days fresh)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">TMT Steel (Fe 550D)</td>
-              <td class="px-4 py-2">JSW Neosteel</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Masonry Blocks</td>
-              <td class="px-4 py-2">Red Clay Bricks (1st Class)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Waterproofing</td>
-              <td class="px-4 py-2">Dr. Fixit (Pidifin 2K / Raincoat)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Floor &amp; Wall Tiles</td>
-              <td class="px-4 py-2">Somany</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Tile Adhesive &amp; Grout</td>
-              <td class="px-4 py-2">Weber (Saint-Gobain)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Kitchen Sink (SS 304)</td>
-              <td class="px-4 py-2">Nirali</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">CPVC &amp; SWR Pipes</td>
-              <td class="px-4 py-2">Ashirvad</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Sanitary &amp; CP Fittings</td>
-              <td class="px-4 py-2">Hindware</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Overhead Water Tanks</td>
-              <td class="px-4 py-2">Vectus</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Electrical Wires (FRLS)</td>
-              <td class="px-4 py-2">Finolex</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Switches &amp; MCB/RCCB</td>
-              <td class="px-4 py-2">Legrand</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">3 Main Doors (GF 2 + 1F 1)</td>
-              <td class="px-4 py-2">Seasoned 1st-Quality CP Teak (Indian Teak)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Pooja &amp; All Other Doors (13)</td>
-              <td class="px-4 py-2">Designer UPVC (Pooja) + Quality UPVC / WPC</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Windows &amp; Bath Vents</td>
-              <td class="px-4 py-2">Fenesta UPVC</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Solar Panels (3.3 kW)</td>
-              <td class="px-4 py-2">Waaree (TOPCon / Mono-PERC)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-2 font-semibold">Interior &amp; Exterior Paint</td>
-              <td class="px-4 py-2">Berger (Silk / WeatherCoat)</td>
-            </tr>
+            <tr><td class="px-4 py-2 font-semibold">Cement (RCC — Slabs &amp; Columns)</td><td class="px-4 py-2">Bharathi / Dalmia OPC 53 Grade (&lt;30 days fresh)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Cement (Walls &amp; Plastering)</td><td class="px-4 py-2">Bharathi / Dalmia PPC (&lt;30 days fresh)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">TMT Steel (Fe 550D)</td><td class="px-4 py-2">JSW Neosteel</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Masonry Blocks</td><td class="px-4 py-2">Red Clay Bricks (1st Class)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Waterproofing</td><td class="px-4 py-2">Dr. Fixit (Pidifin 2K / Raincoat)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Floor &amp; Wall Tiles</td><td class="px-4 py-2">Somany</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Tile Adhesive &amp; Grout</td><td class="px-4 py-2">Weber (Saint-Gobain)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Kitchen Sink (SS 304)</td><td class="px-4 py-2">Nirali</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">CPVC &amp; SWR Pipes</td><td class="px-4 py-2">Ashirvad</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Sanitary &amp; CP Fittings</td><td class="px-4 py-2">Hindware</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Overhead Water Tanks</td><td class="px-4 py-2">Vectus</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Electrical Wires (FRLS)</td><td class="px-4 py-2">Finolex</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Switches &amp; MCB/RCCB</td><td class="px-4 py-2">Legrand</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">3 Main Doors (GF 2 + 1F 1)</td><td class="px-4 py-2">Seasoned 1st-Quality CP Teak (Indian Teak)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Pooja &amp; All Other Doors (13)</td><td class="px-4 py-2">Designer UPVC (Pooja) + Quality UPVC / WPC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Windows &amp; Bath Vents</td><td class="px-4 py-2">Fenesta UPVC</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Solar Panels (3.3 kW)</td><td class="px-4 py-2">Waaree (TOPCon / Mono-PERC)</td></tr>
+            <tr><td class="px-4 py-2 font-semibold">Interior &amp; Exterior Paint</td><td class="px-4 py-2">Berger (Silk / WeatherCoat)</td></tr>
           </tbody>
         </table>
       </div>
@@ -532,6 +251,16 @@
   </main>
 
   <script>
+    function toggleSec(n) {
+      const rows = document.querySelectorAll(`.sec-${n}-sub`);
+      const chev = document.getElementById(`chev-sec-${n}`);
+      let isHidden = true;
+      rows.forEach(r => {
+        r.classList.toggle('hidden');
+        isHidden = r.classList.contains('hidden');
+      });
+      chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(90deg)';
+    }
     document.getElementById('btnPrint').addEventListener('click', () => window.print());
     document.getElementById('btnTheme').addEventListener('click', () => {
       document.body.classList.toggle('blueprint');

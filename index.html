@@ -504,7 +504,7 @@
           <p class="text-[11px] muted-text">Live count from the GF, 1F &amp; Roof CAD plans (double-leaf doors counted
             as 1 door unit)</p>
         </div>
-        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">16 DOORS • 9
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">16 DOORS • 10
           WINDOWS • 3 VENTS</span>
       </div>
       <div class="overflow-x-auto">
@@ -536,12 +536,12 @@
             <tr>
               <td class="px-4 py-2 font-sans font-semibold">First Floor (1F)</td>
               <td class="px-4 py-2 text-right font-bold">7</td>
-              <td class="px-4 py-2 text-right">4</td>
+              <td class="px-4 py-2 text-right">5</td>
               <td class="px-4 py-2 text-right">2</td>
               <td class="px-4 py-2 font-sans text-[11px] muted-text">
                 <strong>Doors:</strong> Duplex Bed 1 (3'0"), Duplex Bed 2 (3'0"), 1BHK Bed (3'0"), 1BHK Main Entry (3'0"
                 dbl), Duplex Bath (2'1"), 1BHK Bath (2'2"), 1BHK Pooja (1'10") &bull;
-                <strong>Windows:</strong> Bed 1 S (5'0"×4'0"), Bed 2 N (5'0"×4'0"), 1BHK Kitchen E (2'6"×2'0"), 1BHK
+                <strong>Windows:</strong> Bed 1 S (5'0"×4'0"), Bed 2 N (5'0"×4'0"), 1BHK Bed S (3'6"×4'0"), 1BHK Kitchen E (2'6"×2'0"), 1BHK
                 Hall N (4'0"×4'0") &bull;
                 <strong>Vents:</strong> Duplex Bath W (2'2"), 1BHK Bath S (2'3")
               </td>
@@ -561,10 +561,10 @@
             <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
               <td class="px-4 py-2.5 font-sans">TOTAL (Whole House)</td>
               <td class="px-4 py-2.5 text-right text-sky-700">16</td>
-              <td class="px-4 py-2.5 text-right text-emerald-700">8</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700">10</td>
               <td class="px-4 py-2.5 text-right text-amber-700">3</td>
-              <td class="px-4 py-2.5 font-sans text-[11px] font-semibold">28 total openings (16 doors = 19 leaves incl.
-                3 double-leaf; 12 windows + vents)</td>
+              <td class="px-4 py-2.5 font-sans text-[11px] font-semibold">29 total openings (16 doors = 19 leaves incl.
+                3 double-leaf; 13 windows + vents)</td>
             </tr>
           </tfoot>
         </table>
@@ -1470,11 +1470,6 @@
       out += `<circle cx="${sx(9.75)}" cy="${sy(r4 + 1.55)}" r="${sw(0.24)}" fill="none" stroke="#0284c7" stroke-width="0.72" />`;
       out += text(11.4, r4 + 2.18, 'EXT. SINK + LEG WASH', '#0369a1', 1.65, 700, 'middle', true);
       out += wall(wallSOut, FRONT_EDGE, 14.0, FRONT_EDGE, 0.75, p.wallOuter);
-      // Balcony Railing (front bay steps out to match extended 1F slab!)
-      out += line(14.0, FRONT_EDGE, wallNOut, FRONT_EDGE, p.wallAccent, 2.2);
-      out += line(25.625, f1EntryY, 25.625, r4, p.wallAccent, 2.2);
-      out += line(25.625, r4, wallNOut, r4, p.wallAccent, 2.2);
-      out += line(wallNOut, r4, wallNOut, FRONT_EDGE, p.wallAccent, 2.2);
 
       // Front Main Wall: Kitchen extended flush to Row 4 (7'0" A4–B4 Ext. Stair!); Main Door @ f1EntryY
       out += wall(2.375, gfKitEndY, 14.0, gfKitEndY, 0.65, p.wallOuter);
@@ -1591,7 +1586,7 @@
       const bhkHallEndY = r4;                                                  // 1BHK Hall 11'0"×10'0" flush to Row 4 -> 11'6"×7'0" NE Balcony!
       out += rect(2.375, r2, 11.625, r4 - r2, p.floorBg, 'none');                                      // 1BHK SSW Bath + Dining + SE Kitchen + Pooja
       out += rect(14.0, r2, 11.625, bhkHallEndY - r2, p.floorBg, 'none');                              // 1BHK Bed (B2-C3) + 1BHK Hall (stops @ bhkHallEndY!)
-      out += rect(2.0, r2, 8.0, 4.0, p.wetBg, 'none');                                                 // 1BHK Bath (7'6"×4'0", SSW — stacked on GF!)
+      out += rect(2.0, r3 - 4.0, 8.0, 4.0, p.wetBg, 'none');                                           // 1BHK Bath (7'6"×4'0", South-Center — out of SW!)
       out += rect(14.0, m.innerWestY, m.bathX1 - 14.0, att1Depth, p.wetBg, 'none');                    // Duplex Bath (4'11"×8'0", WNW!)
       out += rect(14.0, att1BotY, m.bathX1 - 14.0, (r3 - 11.5) - att1BotY, p.openBg, 'none');          // Duplex Stair Foyer (+1'6" extended!)
       out += rect(m.bathX1, m.flight1End, 25.25 - m.bathX1, (r3 - 11.5) - m.flight1End, p.openBg, 'none'); // Spacious Internal Stair Walkway (4'3")!
@@ -1603,7 +1598,7 @@
       if (state.showPlumbing) {
         out += rect(14.25, m.innerWestY + 0.15, m.bathX1 - 14.5, att1Depth - 0.3, 'rgba(16,185,129,0.22)', '#059669', 1.25, '3,2');
         out += badgePill(16.7, m.innerWestY + att1Depth / 2, '✓ STACKED GF', '#ecfdf5', '#10b981', '#047857', 5.0, 2.9);
-        out += rect(2.2, r2 + 0.2, 7.6, 3.6, 'rgba(217,119,6,0.18)', '#d97706', 1.25, '3,2');
+        out += rect(2.2, r3 - 3.8, 7.6, 3.6, 'rgba(217,119,6,0.18)', '#d97706', 1.25, '3,2');
       }
 
       // External A4–B4 Stair (MAIN ENTRY to 1BHK!) + Internal E→W Stair (PRIVATE Duplex Bed!)
@@ -1634,8 +1629,8 @@
         out += rect(basinCx - 1.0, att1BotY + 0.2, 2.0, 1.25, p.furnFill, p.furnStroke, 0.8);
         out += `<ellipse cx="${sx(basinCx)}" cy="${sy(att1BotY + 0.82)}" rx="${sw(0.44)}" ry="${sw(0.3)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.65" />`;
         out += text(basinCx, att1BotY + 1.85, 'BASIN', p.textMuted, 2.65, 700, 'middle', true);
-        // Front 1BHK SSW Bath + Dining + FULL SE Agni Kitchen (A2-B4)
-        out += drawToiletFixtures(2.3, r2 + 0.2, 7.5, 3.6, p, 'horiz-indian');
+        // Front 1BHK Bath (South-Center) + SW Bedroom + FULL SE Agni Kitchen (A2-B4)
+        out += drawToiletFixtures(2.3, r3 - 3.8, 7.5, 3.6, p, 'horiz-indian');
         out += rect(2.6, r3 + 0.6, 1.8, r4 - r3 - 5.15, p.furnFill, p.furnStroke, 0.8);                // Shortened South leg (exact 2'6" gap to East counter!)
         out += rect(2.6, r4 - 2.05, 7.6, 1.8, p.furnFill, p.furnStroke, 0.8);                          // SE Kitchen East leg
         out += text(3.5, r3 + 0.6 + (r4 - r3 - 5.15) / 2, '6\'4"×1\'10"', p.textMuted, 1.5, 700, 'middle', true, 90);
@@ -1645,15 +1640,15 @@
         out += text(4.53, r4 - 1.15, 'STOVE', p.textMuted, 1.85, 700, 'middle', true);
         out += rect(8.1, r3 + 0.4, 2.2, 2.2, p.furnFill, p.furnStroke, 0.75);                          // 1BHK Fridge
         out += text(9.2, r3 + 1.5, 'FRIDGE', p.textMuted, 1.9, 700, 'middle', true);
-        // 1BHK Single Bed (6'0"×4'0") flush against solid Bath wall; 3'0" Wardrobe flush on South wall facing North!
-        out += drawBed(2.9, r2 + 4.25, 6.0, 4.0, p, 'left');                                            // Single 6'0"×4'0" (fits WR + Shelf in 11'×8')
-        out += text(5.9, r2 + 6.25, 'SINGLE 6\'×4\'', p.textMuted, 1.85, 700, 'middle', true);
-        out += rect(2.9, r3 - 3.25, 1.8, 3.0, p.furnFill, p.furnStroke, 0.8);
-        out += line(2.9, r3 - 3.25, 4.7, r3 - 0.25, p.furnStroke, 0.45, '2,1.5');
-        out += text(3.8, r3 - 1.75, 'WR', p.textMuted, 2.2, 700, 'middle', true, 90);
-        // 4'0"×1'6" Shelf (1'9" clear gap from WR for easy door swing, clear of 3'0" Bed door!)
-        out += rect(6.45, r3 - 1.75, 4.05, 1.5, p.floorBg, p.furnStroke, 0.72);
-        out += text(8.48, r3 - 1.0, 'SHELF 4\'0"×1\'6"', p.textMuted, 1.65, 700, 'middle', true);
+        // 1BHK Single Bed (6'0"×4'0") in SW corner of 1BHK (r2..r3-4'0"); 3'0" Wardrobe on South wall!
+        out += drawBed(2.9, r2 + 0.5, 6.0, 4.0, p, 'left');                                            // Single 6'0"×4'0" (1BHK SW corner!)
+        out += text(5.9, r2 + 2.5, 'SINGLE 6\'×4\'', p.textMuted, 1.85, 700, 'middle', true);
+        out += rect(2.9, r2 + 5.0, 1.8, 3.0, p.furnFill, p.furnStroke, 0.8);
+        out += line(2.9, r2 + 5.0, 4.7, r2 + 8.0, p.furnStroke, 0.45, '2,1.5');
+        out += text(3.8, r2 + 6.5, 'WR', p.textMuted, 2.2, 700, 'middle', true, 90);
+        // 4'0"×1'6" Shelf along spine wall (clear of Bed, Wardrobe, Bedroom door & attached Bath door!)
+        out += rect(12.2, r2 + 0.5, 1.5, 4.0, p.floorBg, p.furnStroke, 0.72);
+        out += text(12.95, r2 + 2.5, 'SHELF 4\'0"×1\'6"', p.textMuted, 1.65, 700, 'middle', true, 90);
         // DUPLEX BED 2 (B2-C3, North — 11'0"×11'0", pushed 6" West -> 4'3" stair walkway!)
         const bed2StartY_f = r3 - 11.5;
         const bed2EndY_f = r3 - 0.5;
@@ -1713,14 +1708,16 @@
       // Front 1BHK Walls (A2-B4 Bath/Dining/SE Kitchen+Pooja flush to Row 4 + B2-C3 Bed + B3-C4 Hall!)
       const bhkBedEndY = r4;                                                   // Y = 40'0" flush against A4-B4 Ext. Stair!
       const pTop = r4 - 4.0;                                                   // 3'0"×4'0" Pooja beside SE Kitchen!
-      // 1BHK Bath (7'6"×4'0", SSW) — solid East wall + North-facing 2'2" door on X = 10.0 @ Y = r2+1.6..r2+3.8!
-      out += wall(2.375, r2 + 4.0, 10.0, r2 + 4.0, 0.45, p.wallInner);
-      out += wall(10.0, r2, 10.0, r2 + 1.6, 0.45, p.wallInner);
-      out += wall(10.0, r2 + 3.8, 10.0, r2 + 4.0, 0.45, p.wallInner);
+      const bathTopY_1bhk = r3 - 4.0;                                          // South-Center Attached Bath (Y = r3-4'0"..r3)
+      // 1BHK Bedroom-to-Bath partition @ bathTopY_1bhk with West-facing 2'2" Bath door (X = 7.4..9.6), open to 3'6" Bed foyer (X = 10.0..14.0)
+      out += wall(2.375, bathTopY_1bhk, 7.4, bathTopY_1bhk, 0.45, p.wallInner);
+      out += wall(9.6, bathTopY_1bhk, 10.0, bathTopY_1bhk, 0.45, p.wallInner);
+      // 1BHK Attached Bath (7'6"×4'0", South-Center) — solid East wall along 3'6" Bedroom foyer!
+      out += wall(10.0, bathTopY_1bhk, 10.0, r3, 0.45, p.wallInner);
       // Spine wall X = 14.0 now SOLID (seals 1BHK completely from Duplex Extra Bed!)
       out += wall(14.0, r2, 14.0, r3, 0.55, p.wallOuter);
-      // 1BHK Bed = 11'0"×7'6" (snapped flush onto Pillar A3-B3 @ Y=r3=29'0"!); 3'0" Bed door opp. Pooja!
-      const kitTopY = r3;                                                      // Y = 29'0" -> Kitchen 7'10"×11'0", 6'0" open entry!
+      // Row 3 wall closes South of Bath (X = 2.375..10.8) with 3'0" Bedroom door (X = 10.8..13.8) back in its original Row 3 position!
+      const kitTopY = r3;                                                      // Y = 29'6" -> Kitchen 7'10"×10'0"
       out += wall(2.375, kitTopY, 10.8, kitTopY, 0.45, p.wallInner);
       out += wall(13.8, kitTopY, 14.0, kitTopY, 0.45, p.wallInner);
       out += line(14.0, kitTopY, 14.0, pTop, p.dimLine, 0.85, '3,3');            // Wide 6'0" open Hall→Kitchen/Pooja entry!
@@ -1741,16 +1738,17 @@
       // Windows
       out += winSym(2.375, 6.0, 2.375, 11.0, p);            // Duplex Bed 1 South window (A1→A2, 5'0"×4'0", centered on bed!)
       out += winSym(16.0, 2.375, 18.2, 2.375, p);
-      out += winSym(2.375, r2 + 1.1, 2.375, r2 + 3.4, p);
+      out += winSym(2.375, r2 + 1.2, 2.375, r2 + 4.7, p); // 1BHK Bedroom South window (3'6"×4'0")
+      out += winSym(2.375, r3 - 2.9, 2.375, r3 - 0.6, p); // 1BHK Bath South vent (2'3")
       out += winSym(7.45, bhkBedEndY, 9.95, bhkBedEndY, p);    // 1BHK Kitchen Sink Window (2'6"×2'0" centered over Sink!)
       out += winSym(25.625, bed2StartY + 3.0, 25.625, bed2StartY + 8.0, p); // Duplex Bed 2 North window (5'0"×4'0"!)
 
       // Doors
       out += doorArc(14.0, r2 - 0.25, 3.0, 270, 180, p);                        // Duplex Bed door (3'0", 100% INDOORS!)
       out += doorArc(14.0, att1BotY - 0.25, 2.1, 270, 0, p);                    // Duplex Bath door
-      out += doorArc(9.775, r2 + 3.8, 2.2, 270, 180, p);                        // 1BHK Bath door (North-facing, inward!)
+      out += doorArc(9.6, bathTopY_1bhk + 0.225, 2.2, 180, 90, p);               // 1BHK Attached Bath door (West-facing from Bedroom, inward!)
       out += doorArc(14.6, bed2StartY + 0.25, 3.0, 0, 90, p);                   // Duplex Bed 2 door (3'0", opens from spacious stair walkway!)
-      out += doorArc(13.8, kitTopY - 0.225, 3.0, 180, 270, p);                  // 1BHK Bed door (hinged on spine wall, opens flush against wall!)
+      out += doorArc(13.8, kitTopY - 0.225, 3.0, 180, 270, p);                  // 1BHK Bed door (Row 3, hinged on spine wall, opens into Bed foyer!)
       out += doorArc(11.4, pTop + 0.225, 1.8, 0, 90, p);                        // 1BHK Pooja door (inward from Dining)
       out += doorArc(21.6, bhkHallEndY - 0.3, 1.5, 0, 270, p);                  // 1BHK MAIN DOOR split leaf 1 (1'6", 1'0" from C4)
       out += doorArc(24.6, bhkHallEndY - 0.3, 1.5, 180, 270, p);                // 1BHK MAIN DOOR split leaf 2 (1'6", inward)
@@ -1769,9 +1767,9 @@
       out += roomLabel(8.1, 2.55 + bed1D * 0.56, 'DUPLEX BED', `11'0"×${fmtFt(bed1D)}`, p, 'SW');
       out += roomLabel(16.78, m.innerWestY + att1Depth / 2 + 0.25, 'BATH', `${fmtFt(studyW)}×${fmtFt(att1Depth)}`, p, 'WNW • Indian');
       out += roomLabel(16.75, att1BotY + studyD * 0.52, 'FOYER', `${fmtFt(studyW)}×${fmtFt(studyD)}`, p);
-      out += roomLabel(6.15, r2 + 2.0, '1BHK BATH', '7\'6"×4\'0"', p, 'SSW');
+      out += roomLabel(6.15, r3 - 2.0, '1BHK ATT. BATH', '7\'6"×4\'0"', p, 'South-Center');
       out += line(2.75, r3, 13.7, r3, p.dimLine, 0.9, '3,3');                                          // Open Hall-to-Kitchen header
-      out += roomLabel(8.6, r2 + 6.0, '1BHK BEDROOM', `11'0"×${fmtFt(kitTopY - (r2 + 4.0))}`, p);
+      out += roomLabel(8.6, r2 + (bathTopY_1bhk - r2) * 0.56, '1BHK BEDROOM', `11'0"×${fmtFt(bathTopY_1bhk - r2)}`, p, '1BHK SW');
       out += roomLabel(6.5, kitTopY + (r4 - kitTopY) / 2, 'SE KITCHEN', `${fmtFt(10.6 - 2.75)}×${fmtFt(r4 - kitTopY)}`, p);
       out += roomLabel(12.3, pTop + 2.0, 'POOJA', '3\'0"×4\'0"', p);
       out += roomLabel(19.6, bed2StartY + 5.5, 'DUPLEX BED 2', `11'0"×${fmtFt(bed2EndY_1F - bed2StartY)}`, p, 'North');

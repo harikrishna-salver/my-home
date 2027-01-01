@@ -58,15 +58,16 @@
 ---
 
 ## 6. Doors, Windows & Ventilators (16 Doors • 9 Windows • 3 Vents)
-- **Main Entrance Doors:**
-  - **GF Main Door (`3'6"` single leaf):** Seasoned Teakwood frame (`5"×3"`) & solid paneled Teakwood shutter with brass/SS heavy-duty mortise lock & tower bolts.
-  - **1F 1BHK Main Door (`3'0"` split double leaf):** Seasoned Teakwood / engineered wood frame & shutters.
-- **Bedroom & Store Doors (`3'0"` & `2'6"`):**
-  - Sal / Honne / WPC frames (`4"×2.5"`) with `32 mm` waterproof flush shutters + laminate/veneer finish & SS cylindrical/mortise handles.
-- **Pooja Doors (GF `2'0"` double leaf & 1F `1'10"`):** Teakwood frame & carved/glass-paneled shutters with brass bells/hardware.
-- **Bathroom Doors (`2'1"`–`2'2"`):** Solid `WPC` / `UPVC` / `FRP` waterproof frames and shutters (zero swelling).
+- **3 Indian Teak Main Doors (GF 2 + 1F 1):**
+  - **GF Main Door (`3'6"` single leaf):** Seasoned 1st-quality CP Teak (Indian Teakwood, heartwood) frame (`5"×3"`) & solid paneled shutter with brass/SS heavy-duty mortise lock & tower bolts.
+  - **GF Living North Door (`3'0"` split double leaf):** Indian Teakwood frame & solid paneled double shutters.
+  - **1F 1BHK Main Door (`3'0"` split double leaf):** Indian Teakwood frame & solid paneled double shutters.
+- **All Other Doors (`13` units — Pooja, Bedrooms, Utility, Store, Mumty & Baths):**
+  - **Pooja Doors (GF `2'0"` double leaf & 1F `1'10"`):** Designer `UPVC` frames & decorative/glass-paneled `UPVC` shutters with brass hardware.
+  - **Bedrooms, Utility, Roof Mumty & Store (`7` units):** Quality `UPVC` / solid `WPC` frames & heavy-duty `UPVC` or waterproof `WPC`/laminated flush shutters (zero warping/termite).
+  - **Bathrooms (`4` units — `2'1"`–`2'2"`):** Waterproof `WPC` / `UPVC` door sets (zero swelling).
 - **Windows & Bath Ventilators:**
-  - **Windows (`9` units):** `UPVC` 3-track sliding windows (NCL Veka / Fenesta / Aparna or equivalent) with `5 mm` clear/tinted toughened glass, mosquito mesh track, and `10 mm` MS square-bar safety grills.
+  - **Windows (`9` units):** `UPVC` 3-track sliding windows (Fenesta / NCL Veka / Aparna or equivalent) with `5 mm` clear/tinted toughened glass, mosquito mesh track, and `10 mm` MS square-bar safety grills.
   - **Bath Ventilators (`3` units):** `UPVC` frame with frosted glass louvers + provision for `6"` exhaust fan (GF Guest Bath routed via `6"` concealed ceiling duct to West wall).
 
 ---
@@ -98,3 +99,30 @@
 - **Exterior Walls & Parapets:** `1` coat exterior primer + `2` coats weather-proof exterior emulsion (Asian Paints Apex Ultima / WeatherCoat).
 - **Wood & MS Fabrication:** Wood melamine/PU polish on Teak main/pooja doors; `2` coats red-oxide primer + `2` coats synthetic enamel on MS safety grills, pergola louvers, and sliding main gate.
 - **Handrails:** `SS 304` brushed-finish railing on Internal & External staircases and 1F Front Balcony (where open).
+
+---
+
+## 10. Builder Specification Schedule (Option 1 — Approved Baseline)
+
+*For builder agreement / BOQ attachment — single approved brand & material per category.*
+
+| Category | Approved Specification (Option 1) |
+| :--- | :--- |
+| **Cement (OPC 53 / PPC)** | UltraTech |
+| **TMT Steel (Fe 550D)** | Tata Tiscon |
+| **Masonry Blocks** | Red Clay Bricks (1st Class) |
+| **Waterproofing** | Fosroc (Brushbond / Nitoproof) |
+| **Floor & Wall Tiles** | Kajaria |
+| **Tile Adhesive & Grout** | MYK Laticrete |
+| **Kitchen Sink (SS 304)** | Carysil |
+| **CPVC & SWR Pipes** | Astral |
+| **Sanitary & CP Fittings** | Jaquar |
+| **Overhead Water Tanks** | Sintex (Triple-Layer) |
+| **Electrical Wires (FRLS)** | Finolex |
+| **Switches & MCB/RCCB** | Schneider Electric |
+| **3 Main Doors (GF 2 + 1F 1)** | Indian Teakwood (GF Main, GF North, 1F Main) |
+| **Pooja & All Other Doors (13)** | Designer UPVC (Pooja) + Quality UPVC / Solid WPC Waterproof Door Sets |
+| **Windows & Bath Vents** | Fenesta UPVC (3-Track w/ Mesh & MS Grill) |
+| **Solar Panels (3.3 kW)** | Waaree (TOPCon / Mono-PERC) |
+| **Interior & Exterior Paint** | Asian Paints (Royale / Apex Ultima) |
+

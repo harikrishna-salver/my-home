@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Architectural Plan v2 — 200 Sq.Yd (38'4" × 47'0") 3BHK + 1F 1BHK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-ui: #cbd5e1;
+      --text-ui: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.blueprint {
+      --bg-app: #071120;
+      --bg-surface: #0b192c;
+      --bg-subtle: #10233d;
+      --border-ui: #1e3a5f;
+      --text-ui: #e2e8f0;
+      --text-muted: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-ui);
+      margin: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface-card { background: var(--bg-surface); border-color: var(--border-ui); color: var(--text-ui); }
+    .subtle-box { background: var(--bg-subtle); border-color: var(--border-ui); }
+    .toggle-chip { background: var(--bg-subtle); border-color: var(--border-ui); color: var(--text-ui); }
+    .muted-text { color: var(--text-muted); }
+    .cad-svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .floor-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+  <!-- Top Toolbar -->
+  <header class="surface-card border-b sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-mono-tech text-xs font-bold shadow-sm shrink-0">
+          v2
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+            200 Sq.Yd East-Facing 2BHK + Work &amp; 1F 1BHK — 38'4" × 47'0"
+          </h1>
+          <p class="text-[11px] muted-text font-mono-tech">
+            GF: 2BHK + WORKSPACE (2 ATT. + 1 COMM. BATH + 14'×14' NE SIT-OUT) • 1F: LEFT 1BHK + OPEN TERRACE • ROOF: SOLAR &amp; OHT
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+        <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+          <input type="checkbox" id="chkGrid" checked class="rounded" />
+          <span>12-Pillar Grid</span>
+        </label>
+        <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+          <input type="checkbox" id="chkDimensions" checked class="rounded" />
+          <span>Dimensions</span>
+        </label>
+        <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+          <input type="checkbox" id="chkFurniture" checked class="rounded" />
+          <span>Furniture</span>
+        </label>
+        <label class="toggle-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer select-none">
+          <input type="checkbox" id="chkVastu" class="rounded" />
+          <span>Vastu Zones</span>
+        </label>
+        <button type="button" id="btnTheme" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">Blueprint Mode</button>
+        <a href="index.html" class="toggle-chip px-2.5 py-1.5 text-[11px] font-semibold rounded-md border hover:opacity-90 transition">v1 (150 Sq.Yd)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-5">
+
+    <!-- 3 Floor Plans -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+
+      <!-- Ground Floor -->
+      <section class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden flex flex-col">
+        <div class="subtle-box px-3.5 py-2.5 border-b flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold tracking-tight">GROUND FLOOR — 2BHK + WORKSPACE + 14'1"×14'0" NE SIT-OUT (11'6" F2F)</h2>
+            <p class="text-[11px] muted-text">2 Attached Baths (WNW) + 1 Common Bath + Open Work/Family + SE Kitchen + Ext. Stair</p>
+          </div>
+          <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">LEVEL 00</span>
+        </div>
+        <div id="mount-gf" class="p-2 flex-1"></div>
+      </section>
+
+      <!-- First Floor -->
+      <section class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden flex flex-col ring-1 ring-emerald-500/25">
+        <div class="subtle-box px-3.5 py-2.5 border-b flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-bold tracking-tight">FIRST FLOOR — LEFT 1BHK + NW GUEST SUITE &amp; OPEN TERRACE (10'6" F2F)</h2>
+            <p class="text-[11px] muted-text">1BHK Slab w/ 2' W, 2'6" S &amp; 3' N Buffer + NW Guest Bed (B1–C1–C2–B2) • Remaining GF Roof = Open Terrace</p>
+          </div>
+          <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">LEVEL 01</span>
+        </div>
+        <div id="mount-f1" class="p-2 flex-1"></div>
+      </section>
+
+    </div>
+
+    <!-- Roof Plan (On Top of 1BHK) -->
+    <section class="floor-card surface-card rounded-xl border shadow-sm overflow-hidden max-w-2xl mx-auto w-full flex flex-col">
+      <div class="subtle-box px-4 py-2.5 border-b flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">ROOF PLAN — SOLAR &amp; OHT ON TOP OF 1BHK</h2>
+          <p class="text-[11px] muted-text">2×1,000L OHT (SW) + 3.3 kW Solar on 1BHK Roof • Open Terrace Below on North</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">LEVEL 02</span>
+      </div>
+      <div id="mount-rf" class="p-2.5 flex-1"></div>
+    </section>
+
+    <!-- Built-Up Area Summary -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">BUILT-UP AREA BREAKDOWN — 200 SQ.YD (38'4" × 47'0")</h2>
+          <p class="text-[11px] muted-text">Plot: 1,802 sq.ft (200.2 sq.yd) • Setbacks: 2'6" South, 2'0" West, 0'0" East, 5'0" North • Car parking outside</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">~3,630 RCC SLABS</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Level</th>
+              <th class="px-4 py-2 font-semibold">Enclosed Interior</th>
+              <th class="px-4 py-2 font-semibold">Open / Sit-Out / Terrace / Buffer</th>
+              <th class="px-4 py-2 font-semibold text-right">Gross Slab Area</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">Ground Floor (2BHK + Work)</td>
+              <td class="px-4 py-2">~1,191 sq.ft <span class="font-sans text-[10px] muted-text">(2 Master Suites + Common Bath + Open Work/Family + Living + SE Kitchen/Pooja)</span></td>
+              <td class="px-4 py-2">~546 sq.ft <span class="font-sans text-[10px] muted-text">(14'1"×14'0" NE Sit-Out + ~349 sft W/S/N Slab to 6" Gap)</span></td>
+              <td class="px-4 py-2 text-right font-bold">1,736 sq.ft</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">First Floor (Left 1BHK + NW Guest)</td>
+              <td class="px-4 py-2">~840 sq.ft <span class="font-sans text-[10px] muted-text">(1BHK + NW Guest Bed 10'1"×13'9" + Att. Bath 4'0"×7'6")</span></td>
+              <td class="px-4 py-2">~422 sq.ft <span class="font-sans text-[10px] muted-text">(W/S to 6" Gap + 3' N/E Buffers + Ext. Stair; + ~500 sft Open Terrace)</span></td>
+              <td class="px-4 py-2 text-right font-bold">~1,262 sq.ft</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">Roof (Top of 1BHK + Guest)</td>
+              <td class="px-4 py-2">0 sq.ft <span class="font-sans text-[10px] muted-text">(Open Roofs)</span></td>
+              <td class="px-4 py-2">~1,262 sq.ft <span class="font-sans text-[10px] muted-text">(2×1,000L OHT + 3.3 kW Solar + Guest Roof w/ Buffers + Stair Canopy)</span></td>
+              <td class="px-4 py-2 text-right font-bold">~1,262 sq.ft</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
+              <td class="px-4 py-2.5 font-sans">TOTAL (3 RCC Slabs)</td>
+              <td class="px-4 py-2.5 text-emerald-700">~2,031 sq.ft</td>
+              <td class="px-4 py-2.5 text-sky-700">~2,230 sq.ft</td>
+              <td class="px-4 py-2.5 text-right text-red-700">~4,260 sq.ft</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mestri Pricing Section (3 Collapsible Line Items matching pricing.html) -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">MESTRI BUILD — COST SUMMARY (200 SQ.YD • PREFERRED CUSTOM)</h2>
+          <p class="text-[11px] muted-text">Click any section row below to expand detailed line items (~4,260 sft RCC slabs + ~2,031 sft enclosed + 9'×9' Store)</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">ESTIMATE: ₹74.97L – ₹83.36L</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Cost Component</th>
+              <th class="px-4 py-2 font-semibold">Rate / Basis / Scope</th>
+              <th class="px-4 py-2 font-semibold text-right w-32">Mid Estimate</th>
+              <th class="px-4 py-2 font-semibold text-right w-32">High Estimate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+
+            <!-- 1. Labour -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(1)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-1" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                1. LABOUR COSTS (MESTRI + SPECIALIST SUB-TRADES)
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹15.72 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹17.05 L</td>
+            </tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans font-semibold">Slab / RCC Centring &amp; Steel</td><td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹100 / sq.ft</strong> × <strong>~4,260 sft 3 RCC slabs</strong> (GF 1,736 + 1F 1,262 + Roof 1,262) + footing/column prep</td><td class="px-4 py-2 text-right">₹4.19 L</td><td class="px-4 py-2 text-right">₹4.34 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans font-semibold">Masonry &amp; Plastering (Walls)</td><td class="px-4 py-2 font-sans text-[11px] muted-text"><strong>₹320 – ₹350 / sq.ft</strong> × 2,031 – 2,190 sft + 9'×9' Store (incl. 1F NW Guest Suite, 5" compound, sump &amp; septic)</td><td class="px-4 py-2 text-right">₹7.20 L</td><td class="px-4 py-2 text-right">₹7.86 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Tile &amp; Granite Laying</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~2,700 sft floor/wall/terrace tiles + granite stair treads &amp; kitchen counters</td><td class="px-4 py-2 text-right">₹1.00 L</td><td class="px-4 py-2 text-right">₹1.10 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Plumbing Labour</td><td class="px-4 py-2 font-sans text-[11px] muted-text">2 kitchens, 5 baths, sump/septic/OHT connections &amp; rainwater stacks</td><td class="px-4 py-2 text-right">₹0.93 L</td><td class="px-4 py-2 text-right">₹1.03 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Electrical Labour</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Dual-meter FRLS wiring, 2 DBs, earthing pits, inverter &amp; points</td><td class="px-4 py-2 text-right">₹0.82 L</td><td class="px-4 py-2 text-right">₹0.92 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Painting Labour</td><td class="px-4 py-2 font-sans text-[11px] muted-text">2-coat putty + primer + 2 coats Berger Silk / WeatherCoat</td><td class="px-4 py-2 text-right">₹0.88 L</td><td class="px-4 py-2 text-right">₹1.03 L</td></tr>
+            <tr class="sec-1-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Door, Window &amp; Grill Fitting</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Fixing 18 doors, 10 UPVC windows/grills, polish &amp; SS handrails</td><td class="px-4 py-2 text-right">₹0.70 L</td><td class="px-4 py-2 text-right">₹0.77 L</td></tr>
+
+            <!-- 2. Direct Materials -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(2)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-2" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                2. DIRECT MATERIAL PURCHASES (PREFERRED CUSTOM SCHEDULE)
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹38.23 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹43.23 L</td>
+            </tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Cement (Bharathi / Dalmia OPC 53 &amp; PPC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~1,320–1,460 fresh bags (&lt;30 days) @ ₹350–₹385/bag</td><td class="px-4 py-2 text-right">₹4.86 L</td><td class="px-4 py-2 text-right">₹5.63 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">TMT Steel (JSW Neosteel Fe 550D)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~9.75–11.10 MT @ ₹64,000–₹70,000/MT (12-pillar frame, 4,260 sft slabs)</td><td class="px-4 py-2 text-right">₹6.67 L</td><td class="px-4 py-2 text-right">₹7.77 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Sand / M-Sand, Jelly &amp; Moorum</td><td class="px-4 py-2 font-sans text-[11px] muted-text">River/M-sand, 20mm/12mm aggregates &amp; plinth moorum filling</td><td class="px-4 py-2 text-right">₹3.87 L</td><td class="px-4 py-2 text-right">₹4.32 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Red Clay Bricks (1st Class)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~46,000–52,000 bricks @ ₹9–₹11/brick (house, 1F Guest Suite, 5" compound &amp; parapets)</td><td class="px-4 py-2 text-right">₹4.70 L</td><td class="px-4 py-2 text-right">₹5.68 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Dr. Fixit Waterproofing &amp; DPM</td><td class="px-4 py-2 font-sans text-[11px] muted-text">200-micron DPM sheet, anti-termite, Pidifin 2K &amp; terrace membrane</td><td class="px-4 py-2 text-right">₹0.65 L</td><td class="px-4 py-2 text-right">₹0.75 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Tiles + Weber Adhesive</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Somany GVT/anti-skid tiles (incl. Guest Suite &amp; terrace) + Weber adhesive &amp; grout</td><td class="px-4 py-2 text-right">₹2.70 L</td><td class="px-4 py-2 text-right">₹3.10 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Granite (Stairs &amp; Counters)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Stair treads/risers, Black Pearl/Galaxy kitchen counters &amp; sills</td><td class="px-4 py-2 text-right">₹1.30 L</td><td class="px-4 py-2 text-right">₹1.50 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Doors (2 CP Teak + 16 Designer UPVC/WPC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Seasoned CP Teak Main/North doors + 2 Designer UPVC Pooja + UPVC/WPC room/bath doors</td><td class="px-4 py-2 text-right">₹3.30 L</td><td class="px-4 py-2 text-right">₹3.70 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Windows &amp; Grills (Fenesta UPVC)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">10 Fenesta 3-track UPVC windows w/ mesh + 5 bath vents + 10 mm MS grills</td><td class="px-4 py-2 text-right">₹2.65 L</td><td class="px-4 py-2 text-right">₹2.98 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Plumbing &amp; Sanitary (Ashirvad + Hindware)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Ashirvad CPVC/SWR pipes + Hindware sanitary/CP (5 baths) + 2 × 1,000 L Vectus OHT</td><td class="px-4 py-2 text-right">₹2.65 L</td><td class="px-4 py-2 text-right">₹2.92 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Electrical (Finolex + Legrand)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Finolex FRLS coils, conduits, Legrand switches, MCB/RCCB &amp; earthing</td><td class="px-4 py-2 text-right">₹1.80 L</td><td class="px-4 py-2 text-right">₹2.00 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Paints (Berger)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">JK/Birla putty, primer, Berger Silk interior &amp; WeatherCoat exterior</td><td class="px-4 py-2 text-right">₹1.25 L</td><td class="px-4 py-2 text-right">₹1.40 L</td></tr>
+            <tr class="sec-2-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Gate, SS Railings, Canopy &amp; Store Sheet</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Sliding MS gate, SS 304 terrace/stair railings, pergola &amp; 9'×9' Store (bricks/sheet/door)</td><td class="px-4 py-2 text-right">₹1.83 L</td><td class="px-4 py-2 text-right">₹2.08 L</td></tr>
+
+            <!-- 3. Extras -->
+            <tr class="subtle-box cursor-pointer hover:opacity-90 transition" onclick="toggleSec(3)">
+              <td class="px-4 py-2.5 font-sans font-bold" colspan="2">
+                <span id="chev-sec-3" class="inline-block transition-transform text-[10px] mr-1.5">▶</span>
+                3. SITE, APPROVALS &amp; OWNER-SCOPE EXTRAS
+              </td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹21.02 L</td>
+              <td class="px-4 py-2.5 text-right font-bold text-sky-700">₹23.08 L</td>
+            </tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans font-semibold">Additional Plot Cost (50 Sq.Yd Upgrade)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Extra land cost to expand from 150 sq.yd to 200 sq.yd</td><td class="px-4 py-2 text-right font-semibold">₹11.00 L</td><td class="px-4 py-2 text-right font-semibold">₹11.00 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Borewell, Pump &amp; Panel</td><td class="px-4 py-2 font-sans text-[11px] muted-text">~250–450 ft drilling, casing, submersible pump &amp; starter</td><td class="px-4 py-2 text-right">₹1.70 L</td><td class="px-4 py-2 text-right">₹2.20 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">3.3 kW Waaree Solar (6' Rack)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">6 × 550W TOPCon/Mono-PERC panels on 1BHK roof, inverter, 6' HDG rack, net meter</td><td class="px-4 py-2 text-right">₹1.75 L</td><td class="px-4 py-2 text-right">₹2.10 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Approvals, SE Drawings &amp; EB</td><td class="px-4 py-2 font-sans text-[11px] muted-text">G+1 sanction, PE/SE structural drawings &amp; dual EB meter panel</td><td class="px-4 py-2 text-right">₹2.00 L</td><td class="px-4 py-2 text-right">₹2.50 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">GF Modular Kitchen + Nirali</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Modular base/wall cabinets, Nirali SS 304 sink &amp; chimney</td><td class="px-4 py-2 text-right">₹1.90 L</td><td class="px-4 py-2 text-right">₹2.30 L</td></tr>
+            <tr class="sec-3-sub hidden"><td class="px-4 py-2 pl-8 font-sans">Contingency &amp; Site Misc. (5%)</td><td class="px-4 py-2 font-sans text-[11px] muted-text">Unloading, scaffolding hire, curing, price swings (5% of 1 + 2)</td><td class="px-4 py-2 text-right">₹2.67 L</td><td class="px-4 py-2 text-right">₹2.98 L</td></tr>
+
+          </tbody>
+          <tfoot>
+            <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
+              <td class="px-4 py-2.5 font-sans" colspan="2">GRAND TOTAL (1 + 2 + 3) — Mestri Build (200 Sq.Yd)</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700">₹74.97 L</td>
+              <td class="px-4 py-2.5 text-right text-red-700">₹83.36 L</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Comparison: 200 Sq.Yd V2 vs 150 Sq.Yd Duplex (Mestri Build) -->
+    <section class="surface-card rounded-xl border shadow-sm overflow-hidden">
+      <div class="subtle-box px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight">MESTRI PRICING COMPARISON — 200 SQ.YD V2 VS. 150 SQ.YD DUPLEX</h2>
+          <p class="text-[11px] muted-text">Comparing this 200 Sq.Yd plan against the 150 Sq.Yd Duplex + 1F 1BHK (<a href="pricing.html" class="underline font-semibold">pricing.html</a>)</p>
+        </div>
+        <span class="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">CONSTRUCTION SAVING: ~₹0.62L–₹0.84L • NET W/ PLOT: +₹10.16L–₹10.38L</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="subtle-box border-b text-[10px] uppercase tracking-wider muted-text">
+              <th class="px-4 py-2 font-semibold">Cost / Area Component</th>
+              <th class="px-4 py-2 font-semibold text-right">150 Sq.Yd Duplex</th>
+              <th class="px-4 py-2 font-semibold text-right">200 Sq.Yd V2</th>
+              <th class="px-4 py-2 font-semibold text-right">Difference (V2 − Duplex)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 font-mono-tech">
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">3 RCC Slabs / Enclosed Area</td>
+              <td class="px-4 py-2 text-right">4,095 / ~2,018 sft</td>
+              <td class="px-4 py-2 text-right">~4,260 / ~2,031 sft</td>
+              <td class="px-4 py-2 text-right text-amber-700">+165 / +13 sft</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">1. Labour Costs (Mestri + Trades)</td>
+              <td class="px-4 py-2 text-right">₹15.84 L – ₹17.31 L</td>
+              <td class="px-4 py-2 text-right">₹15.72 L – ₹17.05 L</td>
+              <td class="px-4 py-2 text-right text-emerald-700">-₹0.12 L to -₹0.26 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">2. Direct Material Purchases</td>
+              <td class="px-4 py-2 text-right">₹38.77 L – ₹43.83 L</td>
+              <td class="px-4 py-2 text-right">₹38.23 L – ₹43.23 L</td>
+              <td class="px-4 py-2 text-right text-emerald-700">-₹0.54 L to -₹0.60 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">3a. Site, Approvals &amp; Extras (Excl. Plot)</td>
+              <td class="px-4 py-2 text-right">₹9.98 L – ₹12.06 L</td>
+              <td class="px-4 py-2 text-right">₹10.02 L – ₹12.08 L</td>
+              <td class="px-4 py-2 text-right text-amber-700">+₹0.04 L to +₹0.02 L</td>
+            </tr>
+            <tr class="subtle-box font-bold">
+              <td class="px-4 py-2 font-sans">Construction Subtotal (Excl. Plot)</td>
+              <td class="px-4 py-2 text-right">₹64.59 L – ₹73.20 L</td>
+              <td class="px-4 py-2 text-right">₹63.97 L – ₹72.36 L</td>
+              <td class="px-4 py-2 text-right text-emerald-700">-₹0.62 L to -₹0.84 L</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 font-sans font-semibold">3b. Additional 50 Sq.Yd Plot Cost</td>
+              <td class="px-4 py-2 text-right">₹0.00 L</td>
+              <td class="px-4 py-2 text-right">₹11.00 L</td>
+              <td class="px-4 py-2 text-right text-red-700">+₹11.00 L</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="subtle-box border-t-2 border-slate-300/80 font-mono-tech font-bold">
+              <td class="px-4 py-2.5 font-sans">GRAND TOTAL (All-In)</td>
+              <td class="px-4 py-2.5 text-right">₹64.59 L – ₹73.20 L</td>
+              <td class="px-4 py-2.5 text-right">₹74.97 L – ₹83.36 L</td>
+              <td class="px-4 py-2.5 text-right text-amber-700">+₹10.38 L to +₹10.16 L</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    'use strict';
+
+    // 200 Sq.Yd Plot: 38'4" (South->North) × 47'0" (West->East)
+    const PLOT_W = 38.333;
+    const PLOT_H = 47.0;
+    const SB_S = 2.5;
+    const SB_N = 5.0;
+    const SB_W = 2.0;
+    const SB_E = 0.0;
+    const BX0 = SB_S;                 // 2.5
+    const BX1 = PLOT_W - SB_N;        // 33.333 (30'10" built width)
+    const BY0 = SB_W;                 // 2.0
+    const BY1 = PLOT_H - SB_E;        // 47.0 (45'0" built depth)
+
+    // Extended Slab Bounds (leaves 6" padding from W/S/N plot lines for 5" compound wall + 1" clear)
+    const SLAB_GAP = 0.5;
+    const SLAB_X0 = SLAB_GAP;         // 0.5 (6" from South plot line)
+    const SLAB_X1 = PLOT_W - SLAB_GAP;// 37.833 (6" from North plot line)
+    const SLAB_Y0 = SLAB_GAP;         // 0.5 (6" from West plot line)
+    const SLAB_Y1 = 47.0;             // 0'0" East front
+
+    // 1F 1BHK Slab Buffer Bounds (leaves 6" padding on W & S for compound, + 3'0" North buffer across 1BHK wall!)
+    const BHK_X1 = 18.875;            // 1BHK North wall centerline (Col B moved 1' North)
+    const BHK_SLAB_X0 = SLAB_GAP;     // 0.5 (6" from South plot line)
+    const BHK_SLAB_X1 = BHK_X1 + 3.0; // 21.875 (3'0" buffer North of 1BHK wall)
+    const BHK_SLAB_Y0 = SLAB_GAP;     // 0.5 (6" from West plot line)
+    const BHK_SLAB_Y1 = 47.0;         // Front East edge
+
+    const SCALE = 9.0;
+    const OX = 46;
+    const OY = 40;
+    const VB_W = 445;
+    const VB_H = 510;
+
+    const COLS = [2.875, 18.875, 32.958];
+    const ROWS = [2.375, 16.5, 29.5, 39.5];
+
+    const state = {
+      showGrid: true,
+      showDimensions: true,
+      showFurniture: true,
+      showVastu: false,
+      blueprint: false
+    };
+
+    function getPalette() {
+      if (state.blueprint) {
+        return {
+          canvasBg: '#091628', plotBg: '#0c1f36', plotBorder: '#38bdf8',
+          floorBg: '#0e2440', wetBg: '#0d314d', openBg: '#0b1e36', terraceBg: '#122c4a',
+          wallOuter: '#e0f2fe', wallInner: '#93c5fd', wallAccent: '#fbbf24',
+          compoundWall: '#475569', slabParapet: '#64748b',
+          gridLine: 'rgba(56, 189, 248, 0.30)', beamLine: '#38bdf8',
+          dimLine: '#7dd3fc', dimText: '#bae6fd',
+          textPrimary: '#f0f9ff', textMuted: '#93c5fd', textSub: '#7dd3fc',
+          furnFill: 'rgba(56, 189, 248, 0.14)', furnStroke: '#7dd3fc',
+          doorStroke: '#38bdf8', doorArc: '#7dd3fc', winGlass: '#38bdf8',
+          stairStroke: '#60a5fa', stairArrow: '#fbbf24',
+          pillarFill: '#dc2626', pillarStroke: '#fecaca', pillarText: '#fde68a'
+        };
+      }
+      return {
+        canvasBg: '#f8fafc', plotBg: '#f1f5f9', plotBorder: '#64748b',
+        floorBg: '#ffffff', wetBg: '#e0f2fe', openBg: '#f1f5f9', terraceBg: '#ecfdf5',
+        wallOuter: '#0f172a', wallInner: '#334155', wallAccent: '#b45309',
+        compoundWall: '#cbd5e1', slabParapet: '#475569',
+        gridLine: 'rgba(100, 116, 139, 0.32)', beamLine: '#0284c7',
+        dimLine: '#64748b', dimText: '#334155',
+        textPrimary: '#0f172a', textMuted: '#475569', textSub: '#64748b',
+        furnFill: '#f1f5f9', furnStroke: '#64748b',
+        doorStroke: '#0284c7', doorArc: '#0284c7', winGlass: '#0284c7',
+        stairStroke: '#475569', stairArrow: '#0369a1',
+        pillarFill: '#b91c1c', pillarStroke: '#450a0a', pillarText: '#991b1b'
+      };
+    }
+
+    const sx = x => +(OX + x * SCALE).toFixed(2);
+    const sy = y => +(OY + y * SCALE).toFixed(2);
+    const sw = d => +(d * SCALE).toFixed(2);
+
+    const rect = (x, y, w, h, fill = 'none', stroke = 'none', sw0 = 1, dash = '') =>
+      `<rect x="${sx(x)}" y="${sy(y)}" width="${sw(w)}" height="${sw(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw0}"${dash ? ` stroke-dasharray="${dash}"` : ''} />`;
+    const line = (x1, y1, x2, y2, stroke, sw0 = 1, dash = '') =>
+      `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="${stroke}" stroke-width="${sw0}"${dash ? ` stroke-dasharray="${dash}"` : ''} />`;
+    const wall = (x1, y1, x2, y2, t, col) =>
+      `<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="${col}" stroke-width="${sw(t)}" stroke-linecap="square" />`;
+    const text = (x, y, str, fill, size = 5.5, weight = 600, anchor = 'middle', mono = false, rot = 0) => {
+      const ff = mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif';
+      const tr = rot ? ` transform="rotate(${rot} ${sx(x)} ${sy(y)})"` : '';
+      return `<text x="${sx(x)}" y="${sy(y)}" fill="${fill}" font-size="${size}" font-weight="${weight}" font-family="${ff}" text-anchor="${anchor}" dominant-baseline="middle"${tr}>${str}</text>`;
+    };
+    const roomLabel = (x, y, title, dim, p, note = '') =>
+      text(x, y - (note ? 0.9 : 0.5), title, p.textPrimary, 5.4, 700)
+      + text(x, y + (note ? 0.3 : 0.65), dim, p.textSub, 4.7, 600, 'middle', true)
+      + (note ? text(x, y + 1.4, note, p.textMuted, 4.1, 500) : '');
+
+    function winSym(x1, y1, x2, y2, p) {
+      const horiz = Math.abs(y2 - y1) < 0.05;
+      if (horiz) {
+        const minX = Math.min(x1, x2), w = Math.abs(x2 - x1);
+        return rect(minX, y1 - 0.32, w, 0.64, p.floorBg, p.wallOuter, 0.9) + line(minX, y1, minX + w, y1, p.winGlass, 1.3);
+      }
+      const minY = Math.min(y1, y2), h = Math.abs(y2 - y1);
+      return rect(x1 - 0.32, minY, 0.64, h, p.floorBg, p.wallOuter, 0.9) + line(x1, minY, x1, minY + h, p.winGlass, 1.3);
+    }
+
+    function doorArc(hx, hy, r, closedDeg, openDeg, p) {
+      const rad = d => (d * Math.PI) / 180;
+      const cx = hx + r * Math.cos(rad(closedDeg)), cy = hy + r * Math.sin(rad(closedDeg));
+      const ox = hx + r * Math.cos(rad(openDeg)), oy = hy + r * Math.sin(rad(openDeg));
+      const sweep = (((openDeg - closedDeg + 540) % 360) - 180) >= 0 ? 1 : 0;
+      return `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(cx)}" y2="${sy(cy)}" stroke="${p.floorBg}" stroke-width="${Math.max(4, sw(0.62))}" />`
+        + `<path d="M ${sx(cx)} ${sy(cy)} A ${sw(r)} ${sw(r)} 0 0 ${sweep} ${sx(ox)} ${sy(oy)}" fill="none" stroke="${p.doorArc}" stroke-width="0.95" stroke-dasharray="2.5,2" />`
+        + `<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(ox)}" y2="${sy(oy)}" stroke="${p.doorStroke}" stroke-width="1.35" stroke-linecap="round" />`;
+    }
+
+    function drawBed(x, y, w, h, p) {
+      return rect(x, y, w, h, p.furnFill, p.furnStroke, 0.85)
+        + rect(x + 0.35, y + 0.5, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65)
+        + rect(x + 0.35, y + h / 2 + 0.25, 1.0, h / 2 - 0.75, p.floorBg, p.furnStroke, 0.65)
+        + line(x + 2.0, y, x + 2.0, y + h, p.furnStroke, 0.6, '2,2');
+    }
+
+    function drawExtStair(p, label) {
+      const x0 = 3.25, w = 13.8, y0 = 39.9, h = 6.7, midY = y0 + h / 2;
+      let out = rect(x0, y0, w, h, p.openBg, p.wallInner, 0.8);
+      for (let i = 0; i <= 9; i++) {
+        const xx = x0 + 2.8 + i * ((w - 3.1) / 9);
+        out += line(xx, y0 + 0.2, xx, midY - 0.12, p.stairStroke, 0.75);
+        out += line(xx, midY + 0.12, xx, y0 + h - 0.2, p.stairStroke, 0.75);
+      }
+      out += line(x0 + 2.8, midY, x0 + w - 0.25, midY, p.wallOuter, 1.25);
+      out += text(x0 + w / 2 + 1.0, midY, label, p.stairArrow, 4.3, 700, 'middle', true);
+      return out;
+    }
+
+    function drawBase(p) {
+      let out = `<rect x="0" y="0" width="${VB_W}" height="${VB_H}" fill="${p.canvasBg}" />`;
+      out += rect(0, 0, PLOT_W, PLOT_H, p.plotBg, p.plotBorder, 1.1, '4,2.5');
+      // Compound wall (5" along W/S/N)
+      const cw = 5 / 12;
+      out += rect(0, 0, PLOT_W, cw, p.compoundWall, 'none');
+      out += rect(0, 0, cw, PLOT_H, p.compoundWall, 'none');
+      out += rect(PLOT_W - cw, 0, cw, PLOT_H, p.compoundWall, 'none');
+
+      // Setback labels
+      out += text(PLOT_W / 2, 1.05, 'WEST SETBACK 2\'0"', p.dimText, 4.5, 600, 'middle', true);
+      out += text(1.3, PLOT_H / 2, 'SOUTH SETBACK 2\'6"', p.dimText, 4.5, 600, 'middle', true, -90);
+      out += text(35.8, PLOT_H / 2, 'NORTH SETBACK 5\'0" (CAR PARKING)', p.dimText, 4.5, 600, 'middle', true, 90);
+      out += text(PLOT_W / 2, 48.3, 'EAST — 30\'0" ROAD (0\' FRONT SETBACK)', p.dimText, 4.8, 700, 'middle', true);
+
+      if (state.showVastu) {
+        out += rect(BX0, BY0, 15.0, 14.5, 'rgba(180,83,9,0.08)', 'rgba(100,116,139,0.25)', 0.7, '3,2');
+        out += rect(BX0, 29.5, 15.0, 10.0, 'rgba(239,68,68,0.08)', 'rgba(100,116,139,0.25)', 0.7, '3,2');
+        out += rect(19.333, 33.0, 14.0, 14.0, 'rgba(16,185,129,0.08)', 'rgba(100,116,139,0.25)', 0.7, '3,2');
+      }
+
+      if (state.showDimensions) {
+        out += line(0, -1.4, PLOT_W, -1.4, p.dimLine, 0.75);
+        out += text(PLOT_W / 2, -2.3, '38\'4" (PLOT WIDTH • 200 SQ.YD)', p.dimText, 5.0, 700, 'middle', true);
+        out += line(-2.2, 0, -2.2, PLOT_H, p.dimLine, 0.75);
+        out += text(-3.3, PLOT_H / 2, '47\'0" PLOT DEPTH', p.dimText, 4.9, 700, 'middle', true, -90);
+      }
+      return out;
+    }
+
+    function drawPillars(p, maxColIdx = 2) {
+      if (!state.showGrid) return '';
+      let out = '';
+      COLS.forEach((cx, ci) => {
+        if (ci <= maxColIdx) out += line(cx, 1.2, cx, 46.2, p.gridLine, 0.7, '4,3');
+      });
+      ROWS.forEach(ry => out += line(1.2, ry, 34.0, ry, p.gridLine, 0.7, '4,3'));
+      ROWS.forEach((ry, ri) => {
+        COLS.forEach((cx, ci) => {
+          if (ci > maxColIdx) return;
+          const id = ['A', 'B', 'C'][ci] + (ri + 1);
+          out += rect(cx - 0.45, ry - 0.55, 0.9, 1.1, p.pillarFill, p.pillarStroke, 0.85);
+          out += text(cx + 1.2, ry - 0.9, id, p.pillarText, 4.5, 700, 'middle', true);
+        });
+      });
+      return out;
+    }
+
+    function renderGF(p) {
+      let out = drawBase(p);
+      // Extended GF Slab leaving 6" padding from W/S/N plot lines (5" compound + 1" clear)
+      out += rect(SLAB_X0, SLAB_Y0, SLAB_X1 - SLAB_X0, SLAB_Y1 - SLAB_Y0, p.terraceBg, p.beamLine, 1.0, '3,2');
+      // Built GF floor
+      out += rect(BX0, BY0, BX1 - BX0, BY1 - BY0, p.floorBg, 'none');
+      // 14'1"x14'0" NE Outside Sit-Out (Col B at 18.875)
+      out += rect(18.875, 33.0, BX1 - 18.875, 14.0, p.terraceBg, p.wallAccent, 1.1, '4,2');
+      // 3 Baths in WNW (Bath 1 & C-Bath get +0.5' = 4'6")
+      out += rect(14.375, 2.375, 4.5, 7.6, p.wetBg, 'none');   // Att Bath 1 (Master SW)
+      out += rect(18.875, 2.375, 4.0, 7.6, p.wetBg, 'none');   // Att Bath 2 (Master NW)
+      out += rect(14.375, 10.4, 4.5, 6.1, p.wetBg, 'none');    // Common Bath
+
+      out += drawExtStair(p, 'EXT. STAIR UP (TO 1F 1BHK)');
+
+      if (state.showFurniture) {
+        out += drawBed(3.5, 4.2, 6.5, 6.0, p);                 // Master 1
+        out += drawBed(25.2, 4.2, 6.5, 6.0, p);                // Master 2
+        // Open Work / Family L-Desk (replaces Guest Bed 3!)
+        out += rect(3.6, 16.8, 3.1, 1.6, p.furnFill, p.furnStroke, 0.85);
+        out += rect(5.9, 18.4, 2.0, 4.0, p.furnFill, p.furnStroke, 0.85);
+        out += `<circle cx="${sx(4.9)}" cy="${sy(20.6)}" r="${sw(0.62)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.75" />`;
+        out += text(6.9, 20.4, 'L-DESK 4\'×2\'', p.textMuted, 2.1, 700, 'middle', true, 90);
+        // Living Hall Sofa
+        out += rect(20.0, 18.5, 7.0, 2.2, p.furnFill, p.furnStroke, 0.85);
+        out += rect(21.5, 22.0, 4.0, 1.8, p.floorBg, p.furnStroke, 0.75);
+        // NE 14x14 Sit-Out Furniture
+        out += rect(22.0, 38.0, 2.5, 2.5, p.furnFill, p.furnStroke, 0.8);
+        out += rect(28.0, 38.0, 2.5, 2.5, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(26.2)}" cy="${sy(39.2)}" r="${sw(1.3)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.8" />`;
+        // SE Kitchen counter
+        out += rect(3.2, 30.0, 1.8, 9.0, p.furnFill, p.furnStroke, 0.8);
+        out += rect(3.2, 37.3, 9.5, 1.8, p.furnFill, p.furnStroke, 0.8);
+      }
+
+      // Outer 9" walls (enclosing 2BHK + Work; NE 14'1"×14'0" Sit-Out stays open!)
+      out += wall(2.875, 2.375, 32.958, 2.375, 0.75, p.wallOuter);
+      out += wall(2.875, 2.375, 2.875, 46.625, 0.75, p.wallOuter);
+      out += wall(32.958, 2.375, 32.958, 17.3, 0.75, p.wallOuter);
+      out += wall(32.958, 20.3, 32.958, 33.0, 0.75, p.wallOuter); // North 3'0" door gap after C2 (17.3..20.3)
+      out += wall(2.875, 46.625, 18.875, 46.625, 0.75, p.wallOuter);
+      out += wall(18.875, 33.0, 27.458, 33.0, 0.65, p.wallOuter);
+      out += wall(30.958, 33.0, 32.958, 33.0, 0.65, p.wallOuter); // NE Main Door leaving 2'0" from North wall
+      out += wall(18.875, 29.5, 18.875, 46.625, 0.65, p.wallOuter);
+
+      // Interior walls
+      out += wall(18.875, 2.375, 18.875, 16.5, 0.5, p.wallInner);
+      out += wall(14.375, 2.375, 14.375, 16.5, 0.45, p.wallInner);
+      out += wall(22.875, 2.375, 22.875, 10.4, 0.45, p.wallInner);
+      out += wall(14.375, 10.4, 22.875, 10.4, 0.45, p.wallInner);
+      out += wall(2.875, 16.5, 14.375, 16.5, 0.45, p.wallInner);
+      out += wall(25.875, 16.5, 32.958, 16.5, 0.45, p.wallInner); // 3'0" Master Bed 2 door gap (22.875..25.875)
+      out += line(3.2, 29.5, 18.875, 29.5, p.dimLine, 0.9, '3,3'); // Open Work/Family -> Kitchen header to B3
+      out += wall(14.875, 32.5, 14.875, 39.5, 0.5, p.wallInner); // Kitchen / Pooja spine wall (only 7' to Pooja)
+      out += wall(2.875, 39.5, 18.875, 39.5, 0.65, p.wallOuter);
+      // Pooja (4'0" x 7'0") flush to Row 4 (Y = 32.5..39.5) along Sit-Out wall (X = 18.875)
+      out += wall(14.875, 32.5, 15.9, 32.5, 0.45, p.wallInner);
+      out += wall(17.9, 32.5, 18.875, 32.5, 0.45, p.wallInner);
+
+      // Windows & Doors
+      out += winSym(2.875, 6.0, 2.875, 11.0, p);
+      out += winSym(2.875, 20.5, 2.875, 25.5, p);
+      out += winSym(15.5, 2.375, 17.5, 2.375, p);
+      out += winSym(19.8, 2.375, 21.8, 2.375, p);
+      out += winSym(32.958, 6.0, 32.958, 11.0, p);
+      out += winSym(32.958, 22.5, 32.958, 27.5, p);
+      out += doorArc(27.458, 32.7, 3.5, 0, 270, p); // Main 3'6" Door in NE corner (2' from North wall)
+      out += doorArc(32.65, 17.3, 3.0, 90, 180, p); // North 3'0" Door after C2 pillar
+      out += doorArc(14.375, 16.2, 3.0, 90, 180, p);
+      out += doorArc(22.875, 16.275, 3.0, 0, 270, p); // Clear 3'0" Master Bed 2 door opening inward!
+      out += doorArc(15.9, 32.725, 1.0, 0, 90, p); // Pooja double-leaf door 1
+      out += doorArc(17.9, 32.725, 1.0, 180, 90, p); // Pooja double-leaf door 2
+      out += doorArc(14.375, 9.8, 2.2, 270, 0, p);
+      out += doorArc(22.875, 9.8, 2.2, 270, 180, p);
+      out += doorArc(18.875, 16.2, 2.2, 270, 180, p);
+
+      // Labels
+      out += roomLabel(8.6, 11.5, 'MASTER BED 1 (SW)', '11\'6"×13\'9"', p);
+      out += roomLabel(16.6, 6.0, 'ATT. BATH 1', '4\'6"×7\'6"', p);
+      out += roomLabel(20.9, 6.0, 'ATT. BATH 2', '4\'0"×7\'6"', p);
+      out += roomLabel(27.9, 11.5, 'MASTER BED 2 (NW)', '10\'1"×13\'9"', p);
+      out += roomLabel(16.6, 13.5, 'COMM. BATH', '4\'6"×6\'0"', p);
+      out += roomLabel(8.9, 25.0, 'OPEN WORK / FAMILY', '12\'0"×13\'0"', p);
+      out += roomLabel(26.0, 24.5, 'LIVING / DINING HALL', '14\'1"×16\'6"', p);
+      out += roomLabel(8.9, 34.5, 'SE KITCHEN', '12\'0"×10\'0"', p);
+      out += roomLabel(16.9, 36.0, 'POOJA', '4\'0"×7\'0"', p);
+      out += roomLabel(26.1, 41.5, 'OUTSIDE SIT-OUT', '14\'1"×14\'0"', p, 'NE Open Porch');
+
+      out += drawPillars(p, 2);
+      return `<svg class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function renderF1(p) {
+      let out = drawBase(p);
+      // Open GF Roof Terrace (North side, extended to 6" from W/N plot lines!)
+      out += rect(BHK_SLAB_X1, SLAB_Y0, SLAB_X1 - BHK_SLAB_X1, SLAB_Y1 - SLAB_Y0, p.terraceBg, p.slabParapet, 1.0);
+      // 1F 1BHK Extended Slab (covers 2' W, 2'6" S, and 3'0" N buffer!)
+      out += rect(BHK_SLAB_X0, BHK_SLAB_Y0, BHK_SLAB_X1 - BHK_SLAB_X0, BHK_SLAB_Y1 - BHK_SLAB_Y0, p.floorBg, p.beamLine, 1.2, '4,2');
+      // 3'0" North Buffer strip highlight
+      out += rect(BHK_X1, BHK_SLAB_Y0, 3.0, BHK_SLAB_Y1 - BHK_SLAB_Y0, p.openBg, 'none');
+
+      // 1F Guest Suite Roof Slab Buffer (1'6" W to 6" gap + 3'0" N + 3'0" E overhang)
+      out += rect(21.875, SLAB_Y0, 35.958 - 21.875, 19.5 - SLAB_Y0, p.openBg, p.beamLine, 1.1, '4,2');
+      // 1BHK Rooms (X = 2.875..18.875) + NW Guest Suite (B1-C1-C2-B2) + 9'x9' Sheet Store (attached to Guest Bed wall)
+      out += rect(18.875, 2.375, 14.083, 14.125, p.floorBg, 'none'); // 1F Guest Suite floor
+      out += rect(23.958, 16.5, 9.0, 9.0, p.floorBg, 'none');        // 9'x9' Store Room floor (attached to Y=16.5)
+      out += rect(14.375, 2.375, 4.5, 7.6, p.wetBg, 'none'); // 1BHK Att. Bath (4'6"x7'6")
+      out += rect(18.875, 2.375, 4.0, 7.6, p.wetBg, 'none'); // Guest Att. Bath (4'0"x7'6")
+      out += drawExtStair(p, 'EXT. STAIR DN / UP');
+
+      if (state.showFurniture) {
+        out += drawBed(3.5, 4.2, 6.5, 6.0, p);                 // 1BHK Bed
+        out += drawBed(25.2, 4.2, 6.5, 6.0, p);                // 1F NW Guest Bed
+        out += rect(3.5, 19.0, 6.0, 2.2, p.furnFill, p.furnStroke, 0.85); // 1BHK Hall Sofa
+        out += rect(3.2, 30.0, 1.8, 9.0, p.furnFill, p.furnStroke, 0.8);  // 1BHK Kitchen
+        out += rect(3.2, 37.3, 9.5, 1.8, p.furnFill, p.furnStroke, 0.8);
+        // Open Terrace Sitting on NE Open Terrace (Y = 33..42)
+        out += rect(24.0, 35.0, 2.2, 2.2, p.furnFill, p.furnStroke, 0.8);
+        out += rect(28.0, 35.0, 2.2, 2.2, p.furnFill, p.furnStroke, 0.8);
+        out += `<circle cx="${sx(27.1)}" cy="${sy(36.1)}" r="${sw(1.1)}" fill="${p.floorBg}" stroke="${p.furnStroke}" stroke-width="0.8" />`;
+      }
+
+      // 1BHK Outer Walls + 1F NW Guest Suite Walls (stacked directly over GF B1-C1-C2-B2)
+      out += wall(2.875, 2.375, 32.958, 2.375, 0.75, p.wallOuter);
+      out += wall(2.875, 2.375, 2.875, 46.625, 0.75, p.wallOuter);
+      out += wall(32.958, 2.375, 32.958, 16.5, 0.75, p.wallOuter); // Guest Bed North wall
+      out += wall(18.875, 2.375, 18.875, 25.5, 0.75, p.wallOuter);
+      out += wall(18.875, 28.5, 18.875, 39.5, 0.75, p.wallOuter); // 1BHK Entry Door from Terrace (25.5..28.5)
+      out += wall(2.875, 39.5, 18.875, 39.5, 0.65, p.wallOuter);  // Solid Kitchen East wall (Pooja replaces old door)
+      // 1BHK & Guest Suite Partitions
+      out += wall(14.375, 2.375, 14.375, 10.0, 0.45, p.wallInner);
+      out += wall(22.875, 2.375, 22.875, 10.4, 0.45, p.wallInner); // Guest Bath partition
+      out += wall(18.875, 10.4, 22.875, 10.4, 0.45, p.wallInner);
+      out += wall(18.875, 16.5, 19.875, 16.5, 0.5, p.wallOuter);  // 1'0" gap from B2 pillar, then 3'0" Guest Bed door (19.875..22.875)
+      out += wall(22.875, 16.5, 32.958, 16.5, 0.5, p.wallOuter);
+      // 9'x9' Store Room (Sheet Roof) attached to Guest Bed East wall (X = 23.958..32.958, Y = 16.5..25.5)
+      out += wall(32.958, 16.5, 32.958, 25.5, 0.45, p.wallInner);
+      out += wall(23.958, 16.5, 23.958, 25.5, 0.45, p.wallInner);
+      out += wall(23.958, 25.5, 24.8, 25.5, 0.45, p.wallInner);
+      out += wall(27.3, 25.5, 32.958, 25.5, 0.45, p.wallInner); // 2'6" Store door facing East onto NE Terrace
+      out += wall(2.875, 15.0, 11.375, 15.0, 0.45, p.wallInner);
+      out += wall(14.375, 15.0, 18.875, 15.0, 0.45, p.wallInner);
+      out += line(3.2, 29.5, 18.875, 29.5, p.dimLine, 0.9, '3,3'); // Open Kitchen header
+      // 1BHK Pooja (4'0" x 5'0") on Kitchen East wall (Y = 34.5..39.5)
+      out += wall(14.875, 34.5, 14.875, 39.5, 0.5, p.wallInner);
+      out += wall(14.875, 34.5, 15.9, 34.5, 0.45, p.wallInner);
+      out += wall(17.9, 34.5, 18.875, 34.5, 0.45, p.wallInner);
+
+      // Parapet around Open Terrace (extended to 6" from W/N plot lines)
+      out += wall(BHK_SLAB_X1, SLAB_Y0 + 0.325, SLAB_X1 - 0.325, SLAB_Y0 + 0.325, 0.65, p.slabParapet);
+      out += wall(SLAB_X1 - 0.325, SLAB_Y0 + 0.325, SLAB_X1 - 0.325, 46.675, 0.65, p.slabParapet);
+      out += wall(BHK_SLAB_X1, 46.675, SLAB_X1 - 0.325, 46.675, 0.65, p.slabParapet);
+
+      // Doors & Windows
+      out += doorArc(18.55, 25.5, 3.0, 90, 180, p); // 1BHK Entry Door from Open Terrace
+      out += doorArc(14.375, 14.7, 3.0, 180, 270, p);
+      out += doorArc(14.375, 9.5, 2.2, 270, 0, p);
+      out += doorArc(19.875, 16.275, 3.0, 0, 270, p); // Guest Bed 3'0" Door (1'0" from B2 pillar)
+      out += doorArc(24.8, 25.275, 2.5, 0, 270, p);   // Store Room 2'6" East-facing Door
+      out += doorArc(22.875, 9.8, 2.2, 270, 180, p); // Guest Att. Bath door
+      out += doorArc(15.9, 34.725, 1.0, 0, 90, p);   // 1BHK Pooja double-leaf door 1
+      out += doorArc(17.9, 34.725, 1.0, 180, 90, p); // 1BHK Pooja double-leaf door 2
+      out += winSym(2.875, 6.0, 2.875, 11.0, p);
+      out += winSym(15.5, 2.375, 17.5, 2.375, p);
+      out += winSym(19.8, 2.375, 21.8, 2.375, p);   // Guest Bath vent
+      out += winSym(32.958, 6.0, 32.958, 11.0, p); // Guest Bed North window
+      out += winSym(18.875, 18.0, 18.875, 23.0, p);
+
+      // Labels
+      out += roomLabel(8.6, 10.5, '1BHK BEDROOM', '11\'6"×12\'6"', p, 'SW');
+      out += roomLabel(16.6, 6.0, 'ATT. BATH', '4\'6"×7\'6"', p);
+      out += roomLabel(20.9, 6.0, 'ATT. BATH', '4\'0"×7\'6"', p);
+      out += roomLabel(27.9, 11.5, 'GUEST BED (NW)', '10\'1"×13\'9"', p);
+      out += roomLabel(28.5, 21.0, 'STORE ROOM', '9\'0"×9\'0"', p, 'Sheet Roof');
+      out += roomLabel(10.9, 22.5, '1BHK HALL', '16\'0"×14\'6"', p);
+      out += roomLabel(8.9, 34.5, 'OPEN KITCHEN', '12\'0"×10\'0"', p, 'SE');
+      out += roomLabel(16.9, 37.0, 'POOJA', '4\'0"×5\'0"', p);
+      out += text(20.38, 23.0, '3\'0" SLAB BUFFER', p.beamLine, 4.1, 700, 'middle', true, 90);
+      out += text(34.5, 9.5, '3\'0" N BUFFER', p.beamLine, 3.8, 700, 'middle', true, 90);
+      out += text(21.4, 18.1, '3\'0" E BUF', p.beamLine, 3.4, 700, 'middle', true);
+      out += text(1.4, 23.0, '2\'0" S EXT (6" COMP.)', p.beamLine, 3.8, 700, 'middle', true, -90);
+      out += text(10.9, 1.25, '1\'6" W EXT (6" COMP.)', p.beamLine, 3.8, 700, 'middle', true);
+      out += roomLabel(27.5, 39.5, 'NE OPEN TERRACE', '14\'1"×21\'1"', p, 'Sitting & Garden');
+
+      out += drawPillars(p, 2);
+      return `<svg class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function renderRoof(p) {
+      let out = drawBase(p);
+      // Lower Open Terrace on North (extended to 6" from W/N plot lines)
+      out += rect(BHK_SLAB_X1, SLAB_Y0, SLAB_X1 - BHK_SLAB_X1, SLAB_Y1 - SLAB_Y0, p.terraceBg, p.slabParapet, 0.9, '3,2');
+      out += roomLabel(29.3, 23.0, '1F OPEN TERRACE', '(Below)', p);
+
+      // 1BHK Roof Slab + 1F Guest Bed Roof Slab (w/ 1'6" W, 3'0" N & 3'0" E Buffers)
+      out += rect(BHK_SLAB_X0, BHK_SLAB_Y0, BHK_SLAB_X1 - BHK_SLAB_X0, BHK_SLAB_Y1 - BHK_SLAB_Y0, p.floorBg, p.slabParapet, 1.25);
+      out += rect(21.875, SLAB_Y0, 35.958 - 21.875, 19.5 - SLAB_Y0, p.floorBg, p.slabParapet, 1.25);
+      out += roomLabel(28.0, 10.0, 'GUEST BED ROOF', '14\'1"×19\'0" (w/ Buffers)', p);
+
+      // 2x1000L OHT (SW)
+      out += rect(3.2, 3.2, 7.2, 5.6, p.wetBg, '#0284c7', 1.1);
+      out += `<circle cx="${sx(5.1)}" cy="${sy(6.0)}" r="${sw(1.5)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="1.0" />`;
+      out += `<circle cx="${sx(8.5)}" cy="${sy(6.0)}" r="${sw(1.5)}" fill="${p.floorBg}" stroke="#0284c7" stroke-width="1.0" />`;
+      out += text(5.1, 6.0, '1000L', '#0369a1', 3.4, 700, 'middle', true);
+      out += text(8.5, 6.0, '1000L', '#0369a1', 3.4, 700, 'middle', true);
+      out += text(6.8, 4.0, 'OHT (SW)', '#0369a1', 3.4, 700, 'middle', true);
+
+      // 3.3 kW Solar (6x550W)
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 3; c++) {
+          out += rect(3.5 + c * 4.7, 16.0 + r * 4.0, 4.2, 3.4, '#1e3a8a', '#93c5fd', 0.7);
+        }
+      }
+      out += text(10.3, 25.0, '☀ 3.3 kW SOLAR (6×550W) • TOP OF 1BHK', '#1e40af', 4.3, 700, 'middle', true);
+
+      // Ext Stair Canopy
+      out += drawExtStair(p, 'EXT. STAIR CANOPY');
+      out += drawPillars(p, 2);
+      return `<svg class="cad-svg" viewBox="0 0 ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('blueprint', state.blueprint);
+      document.getElementById('btnTheme').textContent = state.blueprint ? 'Light CAD Paper' : 'Blueprint Mode';
+      const p = getPalette();
+      document.getElementById('mount-gf').innerHTML = renderGF(p);
+      document.getElementById('mount-f1').innerHTML = renderF1(p);
+      document.getElementById('mount-rf').innerHTML = renderRoof(p);
+    }
+
+    function toggleSec(n) {
+      const rows = document.querySelectorAll(`.sec-${n}-sub`);
+      const chev = document.getElementById(`chev-sec-${n}`);
+      let isHidden = true;
+      rows.forEach(r => {
+        r.classList.toggle('hidden');
+        isHidden = r.classList.contains('hidden');
+      });
+      chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(90deg)';
+    }
+
+    document.getElementById('btnTheme').addEventListener('click', () => { state.blueprint = !state.blueprint; renderAll(); });
+    [['chkGrid', 'showGrid'], ['chkDimensions', 'showDimensions'], ['chkFurniture', 'showFurniture'], ['chkVastu', 'showVastu']].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('change', e => { state[key] = e.target.checked; renderAll(); });
+    });
+    renderAll();
+  </script>
+</body>
+
+</html>
